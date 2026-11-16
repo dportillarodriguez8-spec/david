@@ -2,7 +2,7 @@ import React from 'react';
 import {C} from './lib';
 
 const OUT = '#1A2238';
-const SKIN = '#F2C6A6', SKIN2 = '#DDA98A', HAIR = '#3E3E40', GREY = '#B9B9B9', LINE = '#C48E6E';
+const SKIN = '#F6CDAE', SKIN2 = '#E3B293', HAIR = '#2E2E30', GREY = '#8E8E8E', LINE = '#C48E6E';
 const JACKET = '#27365F', JACKET2 = '#1E2A4A', HIVIS = '#F5D33B', PANTS = '#2B2F38', BOOT = '#3E2E22';
 const st = (w = 5) => ({stroke: OUT, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round'});
 
@@ -86,13 +86,13 @@ export const Man = ({frame, x = 0, y = 0, scale = 1, pose = 'idle', expression =
           <ellipse cx={130} cy={188} rx={11} ry={19} fill={SKIN} {...st(4)} /><ellipse cx={270} cy={188} rx={11} ry={19} fill={SKIN} {...st(4)} />
           <ellipse cx={156} cy={222} rx={18} ry={11} fill="#F0A090" opacity={0.35} /><ellipse cx={244} cy={222} rx={18} ry={11} fill="#F0A090" opacity={0.35} />
           {/* barba muy ligera y canosa */}
-          <path d="M150 230 Q160 268 200 274 Q240 268 250 230 Q236 252 200 256 Q164 252 150 230 Z" fill="#8A8A8A" opacity={0.22} />
-          <path d="M184 252 Q200 262 216 252 L214 268 Q200 274 186 268 Z" fill="#9A9A9A" opacity={0.35} />
-          {Array.from({length: 22}).map((_, i) => <circle key={i} cx={162 + ((i * 37) % 76)} cy={240 + ((i * 53) % 26)} r={1.3} fill="#777" opacity={0.4} />)}
+          <path d="M150 230 Q160 268 200 274 Q240 268 250 230 Q236 252 200 256 Q164 252 150 230 Z" fill="#6A6A6A" opacity={0.12} />
+          <path d="M184 252 Q200 262 216 252 L214 268 Q200 274 186 268 Z" fill="#6A6A6A" opacity={0.15} />
+          {Array.from({length: 22}).map((_, i) => <circle key={i} cx={162 + ((i * 37) % 76)} cy={240 + ((i * 53) % 26)} r={1.1} fill="#666" opacity={0.25} />)}
           {/* pelo corto de punta, entrecano */}
           <path d="M128 164 Q118 100 148 84 L156 64 L170 80 L184 58 L198 78 L212 56 L224 78 L240 62 L248 86 Q282 100 272 164 Q266 124 244 112 Q204 100 162 110 Q136 122 128 164 Z" fill={HAIR} {...st(4)} />
-          {[[160, 78], [176, 70], [196, 66], [214, 66], [232, 74], [150, 96], [250, 96]].map(([hx, hy], i) => <path key={i} d={`M${hx} ${hy} l${i % 2 ? 6 : -4} 22`} stroke={GREY} strokeWidth={4} strokeLinecap="round" opacity={0.85} />)}
-          <path d="M130 162 Q130 136 142 120 L148 134 Q138 146 138 164 Z M270 162 Q270 136 258 120 L252 134 Q262 146 262 164 Z" fill={GREY} />
+          {[[176, 70], [214, 66], [150, 96], [250, 96]].map(([hx, hy], i) => <path key={i} d={`M${hx} ${hy} l${i % 2 ? 6 : -4} 20`} stroke={GREY} strokeWidth={3} strokeLinecap="round" opacity={0.5} />)}
+          <path d="M131 164 Q131 146 138 134 L142 142 Q137 152 137 166 Z M269 164 Q269 146 262 134 L258 142 Q263 152 263 166 Z" fill={GREY} opacity={0.6} />
           <path d="M131 160 L133 192 L141 192 L140 158 Z M269 160 L267 192 L259 192 L260 158 Z" fill={GREY} />
           {/* gafas de sol apoyadas en la cabeza */}
           {!glasses && <g transform="rotate(-3 200 92)">
@@ -103,10 +103,8 @@ export const Man = ({frame, x = 0, y = 0, scale = 1, pose = 'idle', expression =
             <path d="M160 88 L172 88 M214 88 L226 88" stroke="#9FB4C8" strokeWidth={3} strokeLinecap="round" />
           </g>}
           {/* arrugas suaves de 50 años */}
-          <path d="M172 136 Q200 130 228 136" stroke={LINE} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} />
-          <path d="M150 194 l-9 -4 M150 200 l-9 3 M250 194 l9 -4 M250 200 l9 3" stroke={LINE} strokeWidth={3} strokeLinecap="round" opacity={0.75} />
-          <path d="M168 226 Q160 240 168 252 M232 226 Q240 240 232 252" stroke={LINE} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.6} />
-          {/* cejas gruesas */}
+                    <path d="M150 196 l-7 -2 M250 196 l7 -2" stroke={LINE} strokeWidth={2.5} strokeLinecap="round" opacity={0.4} />
+                    {/* cejas gruesas */}
           <path d={`M158 ${168 + browUp} L190 ${165 + browUp}`} stroke="#4A4A4A" strokeWidth={7} strokeLinecap="round" />
           <path d={`M210 ${165 + browUp} L242 ${168 + browUp}`} stroke="#4A4A4A" strokeWidth={7} strokeLinecap="round" />
           {eye(175, true)}{eye(225, false)}
