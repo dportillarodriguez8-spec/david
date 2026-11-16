@@ -2,20 +2,20 @@ import React from 'react';
 import {C} from './lib';
 
 const OUT = '#1A2238';
-const SKIN = '#E2A47A', SKIN2 = '#C98A62', HAIR = '#141414';
+const SKIN = '#F2C6A6', SKIN2 = '#DDA98A', HAIR = '#3E3E40', GREY = '#B9B9B9', LINE = '#C48E6E';
 const JACKET = '#27365F', JACKET2 = '#1E2A4A', HIVIS = '#F5D33B', PANTS = '#2B2F38', BOOT = '#3E2E22';
 const st = (w = 5) => ({stroke: OUT, strokeWidth: w, strokeLinejoin: 'round', strokeLinecap: 'round'});
 
 /** Brazo articulado: s = ángulo del hombro, e = ángulo del codo (0 = colgando). */
 const Arm = ({sx, sy, s, e, glove = true, tool}) => (
   <g transform={`rotate(${s} ${sx} ${sy})`}>
-    <rect x={sx - 29} y={sy - 10} width={58} height={140} rx={29} fill={JACKET} {...st()} />
-    <rect x={sx - 29} y={sy + 70} width={58} height={14} fill={HIVIS} />
+    <rect x={sx - 26} y={sy - 10} width={52} height={140} rx={26} fill={JACKET} {...st()} />
+    <rect x={sx - 26} y={sy + 70} width={52} height={14} fill={HIVIS} />
     <g transform={`rotate(${e} ${sx} ${sy + 122})`}>
-      <rect x={sx - 25} y={sy + 110} width={50} height={128} rx={25} fill={JACKET} {...st()} />
-      <rect x={sx - 25} y={sy + 200} width={50} height={12} fill={HIVIS} />
+      <rect x={sx - 23} y={sy + 110} width={46} height={128} rx={23} fill={JACKET} {...st()} />
+      <rect x={sx - 23} y={sy + 200} width={46} height={12} fill={HIVIS} />
       {tool === 'screwdriver' && <g><rect x={sx - 6} y={sy + 250} width={12} height={90} rx={4} fill="#B8C2D4" {...st(3)} /><rect x={sx - 14} y={sy + 228} width={28} height={50} rx={10} fill={C.orange} {...st(4)} /></g>}
-      <ellipse cx={sx} cy={sy + 252} rx={27} ry={28} fill={glove ? '#5D6576' : SKIN} {...st()} />
+      <ellipse cx={sx} cy={sy + 252} rx={25} ry={27} fill={glove ? '#5D6576' : SKIN} {...st()} />
       <path d={`M${sx - 22} ${sy + 246} L${sx - 30} ${sy + 230}`} {...st(10)} stroke={OUT} />
       <path d={`M${sx - 22} ${sy + 246} L${sx - 30} ${sy + 230}`} stroke={glove ? '#5D6576' : SKIN} strokeWidth={5} strokeLinecap="round" />
     </g>
@@ -48,51 +48,67 @@ export const Man = ({frame, x = 0, y = 0, scale = 1, pose = 'idle', expression =
   let mouth;
   if (expression === 'surprised') mouth = <ellipse cx={200} cy={250} rx={10} ry={12 + talk * 6} fill="#5A1E1E" {...st(4)} />;
   else if (expression === 'focus') mouth = <path d="M184 250 L216 248" {...st(5)} fill="none" />;
-  else mouth = <path d={`M176 242 Q200 ${236 + 2} 224 242 Q212 ${262 + talk * 8} 200 ${263 + talk * 8} Q188 ${262 + talk * 8} 176 242 Z`} fill="#FFFFFF" {...st(4)} />;
+  else mouth = <g><path d="M176 242 Q200 262 224 242" stroke={OUT} strokeWidth={5} fill="none" strokeLinecap="round" /><path d="M172 238 l6 6 M228 238 l-6 6" stroke={OUT} strokeWidth={3} strokeLinecap="round" /></g>;
   return (
     <svg viewBox="0 0 400 900" width={400 * scale} height={900 * scale} style={{position: 'absolute', left: x, top: y, overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, ...style}}>
       <ellipse cx={200} cy={888} rx={130} ry={14} fill="#000" opacity={0.3} />
       <g transform={`rotate(${sway} 200 880)`}>
         {/* piernas y botas */}
-        <path d="M110 520 L112 840 L190 840 L196 570 L204 570 L210 840 L288 840 L290 520 Z" fill={PANTS} {...st()} />
-        <rect x={114} y={720} width={74} height={16} fill={HIVIS} /><rect x={212} y={720} width={74} height={16} fill={HIVIS} />
+        <path d="M118 520 L118 840 L190 840 L196 568 L204 568 L210 840 L282 840 L282 520 Z" fill={PANTS} {...st()} />
+        <rect x={120} y={720} width={68} height={16} fill={HIVIS} /><rect x={212} y={720} width={68} height={16} fill={HIVIS} />
         <path d="M106 836 L192 836 L196 876 L96 876 Q92 852 106 836 Z" fill={BOOT} {...st()} />
         <path d="M208 836 L294 836 Q308 852 304 876 L204 876 Z" fill={BOOT} {...st()} />
         {/* brazo trasero */}
-        <Arm sx={72} sy={322 + breathe} s={arms.L[0]} e={arms.L[1]} />
+        {pose !== 'cross' && <Arm sx={78} sy={322 + breathe} s={arms.L[0]} e={arms.L[1]} />}
         {/* torso: chaqueta de trabajo, hombros anchos */}
         <g transform={`translate(0 ${breathe})`}>
-          <path d="M58 334 Q62 288 118 280 L166 268 L234 268 L282 280 Q338 288 342 334 Q362 450 330 536 L70 536 Q38 450 58 334 Z" fill={JACKET} {...st()} />
+          <path d="M64 332 Q68 288 118 280 L166 268 L234 268 L282 280 Q332 288 336 332 Q348 444 324 534 L76 534 Q52 444 64 332 Z" fill={JACKET} {...st()} />
           <path d="M170 270 L200 330 L230 270" fill="none" {...st(5)} />
           <path d="M200 330 Q206 440 200 534" fill="none" {...st(4)} />
-          <path d="M56 404 Q200 420 344 404 L347 428 Q200 446 53 428 Z" fill={HIVIS} {...st(3)} />
-          <path d="M54 458 Q200 476 346 458 L344 482 Q200 502 56 482 Z" fill={HIVIS} {...st(3)} />
+          <path d="M60 404 Q200 416 340 404 L342 428 Q200 442 58 428 Z" fill={HIVIS} {...st(3)} />
+          <path d="M60 458 Q200 472 340 458 L338 482 Q200 498 62 482 Z" fill={HIVIS} {...st(3)} />
           {/* parche con el logo */}
-          <g transform="translate(228 334)">
+          <g transform="translate(224 336)">
             <rect x={0} y={0} width={78} height={46} rx={8} fill={HIVIS} {...st(3)} />
             <path d="M44 6 L28 24 L38 24 L32 40 L50 20 L40 20 Z" fill={OUT} />
           </g>
           {/* cinturón y bolsa de herramientas */}
-          <path d="M68 522 Q200 540 332 522 L330 550 Q200 568 70 550 Z" fill="#5A3B22" {...st(4)} />
+          <path d="M74 522 Q200 536 326 522 L324 550 Q200 564 76 550 Z" fill="#5A3B22" {...st(4)} />
           <rect x={186} y={532} width={28} height={24} rx={4} fill="#C9A23A" {...st(3)} />
-          <path d="M270 548 L310 544 L314 616 L266 616 Z" fill="#6E4A2C" {...st(4)} />
-          <rect x={276} y={522} width={8} height={30} rx={3} fill={C.orange} {...st(2)} /><rect x={290} y={516} width={8} height={36} rx={3} fill={C.red} {...st(2)} />
+          <path d="M266 548 L306 544 L310 616 L262 616 Z" fill="#6E4A2C" {...st(4)} />
+          <rect x={272} y={522} width={8} height={30} rx={3} fill={C.orange} {...st(2)} /><rect x={286} y={516} width={8} height={36} rx={3} fill={C.red} {...st(2)} />
         </g>
         {/* cuello y cabeza */}
         <g transform={`translate(0 ${breathe * 0.8}) rotate(${Math.sin(frame / 40) * 2} 200 270)`}>
           <rect x={164} y={236} width={72} height={48} fill={SKIN2} {...st(4)} />
-          <path d="M136 156 Q134 90 200 84 Q266 90 264 156 L262 206 Q256 262 200 272 Q144 262 138 206 Z" fill={SKIN} {...st()} />
-          <ellipse cx={136} cy={186} rx={11} ry={19} fill={SKIN} {...st(4)} /><ellipse cx={264} cy={186} rx={11} ry={19} fill={SKIN} {...st(4)} />
-          {/* barba de tres días: sombra suave */}
-          <path d="M140 200 Q146 262 200 272 Q254 262 260 200 Q252 230 228 236 Q200 230 172 236 Q148 230 140 200 Z" fill={HAIR} opacity={0.22} />
-          <path d="M176 236 Q200 228 224 236 Q212 240 200 238 Q188 240 176 236 Z" fill={HAIR} opacity={0.3} />
-          {Array.from({length: 26}).map((_, i) => <circle key={i} cx={152 + ((i * 37) % 96)} cy={232 + ((i * 53) % 34)} r={1.4} fill={HAIR} opacity={0.35} />)}
-          {/* pelo corto negro */}
-          <path d="M132 160 Q122 76 200 70 Q280 76 268 160 Q264 120 240 108 Q206 96 166 106 Q140 116 132 160 Z" fill={HAIR} {...st(4)} />
-          <path d="M134 158 L136 190 L143 190 L144 156 Z M266 158 L264 190 L257 190 L256 156 Z" fill={HAIR} />
+          {/* cara redonda con mejillas llenas */}
+          <path d="M130 160 Q128 92 200 86 Q272 92 270 160 L268 206 Q262 268 200 276 Q138 268 132 206 Z" fill={SKIN} {...st()} />
+          <ellipse cx={130} cy={188} rx={11} ry={19} fill={SKIN} {...st(4)} /><ellipse cx={270} cy={188} rx={11} ry={19} fill={SKIN} {...st(4)} />
+          <ellipse cx={156} cy={222} rx={18} ry={11} fill="#F0A090" opacity={0.35} /><ellipse cx={244} cy={222} rx={18} ry={11} fill="#F0A090" opacity={0.35} />
+          {/* barba muy ligera y canosa */}
+          <path d="M150 230 Q160 268 200 274 Q240 268 250 230 Q236 252 200 256 Q164 252 150 230 Z" fill="#8A8A8A" opacity={0.22} />
+          <path d="M184 252 Q200 262 216 252 L214 268 Q200 274 186 268 Z" fill="#9A9A9A" opacity={0.35} />
+          {Array.from({length: 22}).map((_, i) => <circle key={i} cx={162 + ((i * 37) % 76)} cy={240 + ((i * 53) % 26)} r={1.3} fill="#777" opacity={0.4} />)}
+          {/* pelo corto de punta, entrecano */}
+          <path d="M128 164 Q118 100 148 84 L156 64 L170 80 L184 58 L198 78 L212 56 L224 78 L240 62 L248 86 Q282 100 272 164 Q266 124 244 112 Q204 100 162 110 Q136 122 128 164 Z" fill={HAIR} {...st(4)} />
+          {[[160, 78], [176, 70], [196, 66], [214, 66], [232, 74], [150, 96], [250, 96]].map(([hx, hy], i) => <path key={i} d={`M${hx} ${hy} l${i % 2 ? 6 : -4} 22`} stroke={GREY} strokeWidth={4} strokeLinecap="round" opacity={0.85} />)}
+          <path d="M130 162 Q130 136 142 120 L148 134 Q138 146 138 164 Z M270 162 Q270 136 258 120 L252 134 Q262 146 262 164 Z" fill={GREY} />
+          <path d="M131 160 L133 192 L141 192 L140 158 Z M269 160 L267 192 L259 192 L260 158 Z" fill={GREY} />
+          {/* gafas de sol apoyadas en la cabeza */}
+          {!glasses && <g transform="rotate(-3 200 92)">
+            <path d="M136 104 Q150 92 156 92 M264 104 Q250 92 244 92" stroke="#222" strokeWidth={5} fill="none" strokeLinecap="round" />
+            <rect x={152} y={82} width={42} height={24} rx={10} fill="#1E1E22" {...st(3)} />
+            <rect x={206} y={82} width={42} height={24} rx={10} fill="#1E1E22" {...st(3)} />
+            <path d="M194 90 Q200 86 206 90" stroke="#222" strokeWidth={4} fill="none" />
+            <path d="M160 88 L172 88 M214 88 L226 88" stroke="#9FB4C8" strokeWidth={3} strokeLinecap="round" />
+          </g>}
+          {/* arrugas suaves de 50 años */}
+          <path d="M172 136 Q200 130 228 136" stroke={LINE} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.55} />
+          <path d="M150 194 l-9 -4 M150 200 l-9 3 M250 194 l9 -4 M250 200 l9 3" stroke={LINE} strokeWidth={3} strokeLinecap="round" opacity={0.75} />
+          <path d="M168 226 Q160 240 168 252 M232 226 Q240 240 232 252" stroke={LINE} strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.6} />
           {/* cejas gruesas */}
-          <path d={`M160 ${168 + browUp} L190 ${164 + browUp}`} stroke={HAIR} strokeWidth={8} strokeLinecap="round" />
-          <path d={`M210 ${164 + browUp} L240 ${168 + browUp}`} stroke={HAIR} strokeWidth={8} strokeLinecap="round" />
+          <path d={`M158 ${168 + browUp} L190 ${165 + browUp}`} stroke="#4A4A4A" strokeWidth={7} strokeLinecap="round" />
+          <path d={`M210 ${165 + browUp} L242 ${168 + browUp}`} stroke="#4A4A4A" strokeWidth={7} strokeLinecap="round" />
           {eye(175, true)}{eye(225, false)}
           <path d="M200 192 L194 218 Q200 222 206 218" fill="none" stroke={SKIN2} strokeWidth={4} strokeLinecap="round" />
           {mouth}
@@ -101,11 +117,11 @@ export const Man = ({frame, x = 0, y = 0, scale = 1, pose = 'idle', expression =
         {/* brazo delantero / brazos cruzados */}
         {pose === 'cross' ? (
           <g transform={`translate(0 ${breathe})`}>
-            <path d="M80 396 Q84 456 156 458 L314 448 Q332 432 314 414 L168 420 Q122 420 120 376 Z" fill={JACKET2} {...st()} />
-            <path d="M320 396 Q316 452 244 452 L86 444 Q68 430 86 414 L232 414 Q278 414 280 376 Z" fill={JACKET} {...st()} />
-            <ellipse cx={80} cy={430} rx={26} ry={23} fill="#5D6576" {...st(4)} /><ellipse cx={320} cy={432} rx={26} ry={23} fill="#5D6576" {...st(4)} />
+            <path d="M86 396 Q90 454 158 456 L308 446 Q324 432 308 414 L168 420 Q126 420 124 376 Z" fill={JACKET2} {...st()} />
+            <path d="M314 396 Q310 450 242 450 L92 442 Q76 430 92 414 L232 414 Q274 414 276 376 Z" fill={JACKET} {...st()} />
+            <ellipse cx={86} cy={430} rx={24} ry={22} fill="#5D6576" {...st(4)} /><ellipse cx={314} cy={432} rx={24} ry={22} fill="#5D6576" {...st(4)} />
           </g>
-        ) : <Arm sx={328} sy={322 + breathe} s={arms.R[0]} e={arms.R[1]} tool={pose === 'work' ? 'screwdriver' : undefined} />}
+        ) : <Arm sx={322} sy={322 + breathe} s={arms.R[0]} e={arms.R[1]} tool={pose === 'work' ? 'screwdriver' : undefined} />}
       </g>
     </svg>
   );
