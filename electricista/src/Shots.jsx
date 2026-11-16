@@ -3,28 +3,26 @@ import {useCurrentFrame, AbsoluteFill} from 'remotion';
 import {C, TL, fr, ease, sp, lin, BEAT, GLOW} from './lib';
 import {TechScene, Sparks} from './Tech';
 import {Panel, Wire, MX} from './Panel';
-import {Character} from '../../src/Character';
+import {Man} from './Man';
 import {AnimatedText} from '../../src/AnimatedText';
 import {FloatingCard, Burst} from '../../src/FloatingCards';
 
-// Electricista: hombre normal, pelo negro corto, uniforme de IP Electricidad
-const ELEC = {id: 'el', hairStyle: 'short', hair: '#141414', shirt: '#3E7BFA', shirt2: C.yellow, pants: '#24304F', logo: 'IP', stubble: true,
-  style: {filter: `drop-shadow(0 0 10px ${C.cyan}aa)`}};
-const Elec = (p) => <Character {...ELEC} {...p} />;
+// Electricista adulto de pelo negro con el uniforme de IP Electricidad (contorno de neón suave)
+const Elec = (p) => <Man style={{filter: `drop-shadow(0 0 8px ${C.cyan}99)`}} {...p} />;
 const Title = (p) => <AnimatedText textColor={C.white} glow={GLOW} stagger={2} size={104} top={100} {...p} />;
 
 export const Logo = ({frame, s = 1, start = 0}) => {
   const k = sp(frame, start, {damping: 9, stiffness: 200, mass: 0.6});
   const bolt = 'M12 -50 L-22 6 L2 6 L-10 52 L26 -8 L2 -8 Z';
   return (
-    <div style={{display: 'flex', alignItems: 'center', gap: 26 * s, transform: `scale(${k * s})`, transformOrigin: 'center'}}>
-      <svg width={170} height={170} viewBox="-85 -85 170 170" style={{overflow: 'visible', filter: `drop-shadow(0 0 18px ${C.yellow})`}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 20, transform: `scale(${k * s})`, transformOrigin: 'center'}}>
+      <svg width={140} height={140} viewBox="-85 -85 170 170" style={{overflow: 'visible', filter: `drop-shadow(0 0 18px ${C.yellow})`}}>
         <circle r={78} fill={C.yellow} stroke={C.navy} strokeWidth={8} />
         <path d={bolt} transform={`scale(1.25) rotate(${Math.sin(frame / 6) * 4})`} fill={C.navy} stroke={C.navy} strokeWidth={3} strokeLinejoin="round" />
       </svg>
-      <div style={{fontFamily: 'Fredoka', fontWeight: 700, lineHeight: 0.95, color: C.white}}>
-        <div style={{fontSize: 150, color: C.orange, WebkitTextStroke: `4px ${C.navy}`, textShadow: `0 0 24px ${C.orange}aa`}}>IP</div>
-        <div style={{fontSize: 64, letterSpacing: 6, textShadow: GLOW}}>ELECTRICIDAD</div>
+      <div style={{fontFamily: 'Fredoka', fontWeight: 700, lineHeight: 1, fontSize: 92, whiteSpace: 'nowrap'}}>
+        <span style={{color: C.orange, WebkitTextStroke: `3px ${C.navy}`, textShadow: `0 0 24px ${C.orange}aa`}}>IP </span>
+        <span style={{color: C.white, textShadow: GLOW}}>ELECTRICIDAD</span>
       </div>
     </div>
   );
@@ -40,7 +38,7 @@ export const ShotView = ({name, idx}) => {
   const f = useCurrentFrame();
   const sh = TL.shots.find((s) => s.name === name);
   const len = fr(sh.end) - fr(sh.start);
-  const beatPulse = 1 + 0.025 * Math.max(0, 1 - (f % BEAT) / 6); // golpe de cámara en cada pulso
+  const beatPulse = 1 + 0.006 * Math.sin((f / BEAT) * Math.PI); // golpe de cámara en cada pulso
   const T = ['punch', 'whip', 'zoom', 'up', 'iris', 'flash', 'spin'][idx % 7];
   const scene = {frame: f, transition: idx === 0 ? 'none' : T, seed: idx + 3};
   switch (name) {
@@ -50,7 +48,7 @@ export const ShotView = ({name, idx}) => {
         <TechScene {...scene} camera={{scale: (1.06 - ease(f, 0, 10) * 0.06) * beatPulse, x: shake}}>
           <Title frame={f} start={-16} size={118} shake={16} parts={[{t: '¿TU CUADRO'}, {t: 'ESTÁ ASÍ?', hl: true, nl: true}]} />
           <PanelAt top={470} left={170} w={740}><Panel frame={f} tidy={0} width={740} /></PanelAt>
-          <Elec frame={f} x={-40} y={1420} scale={0.85} expression="surprised" armL={160} armR={-30} lookX={10} />
+          <Elec frame={f} x={-30} y={1360} scale={0.62} expression="surprised" pose="point" lookX={3} />
         </TechScene>
       );
     }
@@ -58,8 +56,8 @@ export const ShotView = ({name, idx}) => {
       return (
         <TechScene {...scene} camera={{scale: beatPulse}}>
           <div style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}><Logo frame={f} start={0} /></div>
-          <Elec frame={f} x={200} y={620 + (1 - sp(f, 4)) * 900} scale={1.6} expression="wink" glasses={f > 18} armL={20} armR={-150} />
-          <Chip f={f} at={10} x={60} y={1080} w={600} text="ELECTRICISTA CERTIFICADO" bg={C.yellow} size={44} />
+          <Elec frame={f} x={340} y={560 + (1 - sp(f, 4)) * 900} scale={1.0} expression="smile" glasses={f > 18} pose="thumb" />
+          <Chip f={f} at={10} x={40} y={1180} w={560} text="ELECTRICISTA CERTIFICADO" bg={C.yellow} size={44} />
         </TechScene>
       );
     case 'untangle':
@@ -67,7 +65,7 @@ export const ShotView = ({name, idx}) => {
         <TechScene {...scene} camera={{scale: (1 + ease(f, 0, len) * 0.08) * beatPulse, oy: 900}}>
           <Title frame={f} start={2} parts={[{t: 'ORDEN', hl: true}, {t: 'CABLE A CABLE', nl: true}]} />
           <PanelAt top={460} left={140} w={800}><Panel frame={f} tidy={ease(f, 4, len - 6, 0, 1, (t) => t)} width={800} /></PanelAt>
-          <Elec frame={f} x={720} y={1460} scale={0.75} expression="thinking" glasses armL={140} armR={-20} />
+          <Elec frame={f} x={780} y={1400} scale={0.58} expression="focus" glasses pose="work" flip />
         </TechScene>
       );
     case 'zip': {
@@ -152,18 +150,28 @@ export const ShotView = ({name, idx}) => {
           <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
             {Array.from({length: 10}).map((_, i) => { const t = (f / 24 + i / 10) % 1; return <path key={i} transform={`translate(${170 + ((i * 97) % 740)} ${470 + ((i * 173) % 900)}) scale(${Math.sin(t * Math.PI) * 1.2})`} d="M0 -26 L7 -7 L26 0 L7 7 L0 26 L-7 7 L-26 0 L-7 -7 Z" fill={C.white} style={{filter: `drop-shadow(0 0 8px ${C.cyan})`}} />; })}
           </svg>
-          <Elec frame={f} x={700} y={1430} scale={0.8} expression="excited" glasses armL={150} armR={-150} />
+          <Elec frame={f} x={760} y={1380} scale={0.6} expression="smile" pose="cross" />
         </TechScene>
       );
     }
     case 'outro':
       return (
         <TechScene {...scene}>
-          <div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', justifyContent: 'center'}}><Logo frame={f} start={4} s={1.08} /></div>
-          <Title frame={f} start={14} top={520} size={70} width={940} parts={[{t: 'Instalaciones eléctricas con'}, {t: 'ORDEN Y SEGURIDAD', hl: true, nl: true}]} />
-          <Elec frame={f} x={300} y={780} scale={1.3} expression={f < 30 ? 'happy' : 'wink'} armL={20} armR={-140} />
-          <Chip f={f} at={34} x={180} y={1560} w={720} text="¡PIDE TU PRESUPUESTO!" bg={C.orange} color={C.white} size={58} rot={-2} from="bottom" />
-          <AbsoluteFill style={{background: C.bgDark, opacity: ease(f, len - 12, len, 0, 0)}} />
+          <div style={{position: 'absolute', left: 0, right: 0, top: 150, display: 'flex', justifyContent: 'center'}}><Logo frame={f} start={4} /></div>
+          <Title frame={f} start={14} top={340} size={66} width={980} parts={[{t: 'Instalaciones eléctricas con'}, {t: 'ORDEN Y SEGURIDAD', hl: true, nl: true}]} />
+          <Elec frame={f} x={330} y={560} scale={0.92} expression={f < 40 ? 'smile' : 'wink'} pose="cross" />
+          <FloatingCard frame={f} start={30} from="left" x={90} y={1380} w={900} rot={-1.5} pad={18} bg={C.orange}>
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 22, color: C.white, fontWeight: 700}}>
+              <svg width={80} height={80} viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill={C.white} stroke={C.navy} strokeWidth={0.8} /></svg>
+              <span style={{fontSize: 104, letterSpacing: 2, WebkitTextStroke: `2px ${C.navy}`}}>696 72 81 63</span>
+            </div>
+          </FloatingCard>
+          <FloatingCard frame={f} start={40} from="right" x={250} y={1585} w={580} rot={1.5} pad={12} bg={C.white}>
+            <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, fontWeight: 700, fontSize: 58, color: C.navy}}>
+              <svg width={52} height={64} viewBox="0 0 24 30"><path d="M12 0C5.4 0 0 5.2 0 11.6 0 20.3 12 30 12 30s12-9.7 12-18.4C24 5.2 18.6 0 12 0z" fill={C.red} stroke={C.navy} strokeWidth={1.5} /><circle cx={12} cy={11.5} r={4.5} fill={C.white} /></svg>
+              CANTABRIA
+            </div>
+          </FloatingCard>
         </TechScene>
       );
     default: return null;
