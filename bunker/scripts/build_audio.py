@@ -142,6 +142,8 @@ mix = mix/np.max(np.abs(mix))*0.95
 tmp = P("scripts","mix.f32"); np.stack([mix,mix],1).astype(np.float32).tofile(tmp)
 subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","2","-i",tmp,"-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar",str(SR),"-c:a","pcm_s16le",P("public","audio.wav")],check=True)
 os.remove(tmp)
-nf = int(TOTAL*FPS)
-json.dump({"fps":FPS,"total":TOTAL,"frames":nf,"sections":secs,"shots":shots,"ev":EV}, open(P("src","timeline.json"),"w"), ensure_ascii=False)
+nf = int(TOTAL*FPS); spf = SR//FPS
+mouth = np.array([float(np.sqrt(np.mean(voice[f*spf:(f+1)*spf]**2))) for f in range(nf)])
+mouth = np.clip(mouth/np.percentile(mouth[mouth>0.005],90),0,1)
+json.dump({"fps":FPS,"total":TOTAL,"frames":nf,"sections":secs,"shots":shots,"ev":EV,"mouth":[round(float(m),2) for m in mouth]}, open(P("src","timeline.json"),"w"), ensure_ascii=False)
 for s in shots: print(s["img"], round(s["end"]-s["start"],2))

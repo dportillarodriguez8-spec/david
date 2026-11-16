@@ -11,6 +11,7 @@ import {C} from './lib';
 export const Character = ({
   frame, expression = 'happy', talk = 0, armL = 12, armR = -12, pointL = false, pointR = false,
   lookX = 0, lookY = 0, tilt = 0, x = 0, y = 0, scale = 1, flip = false, style = {},
+  hair = C.navy2, shirt = C.orange, shirt2 = C.orange2, skin = C.skin, pants = C.navy2, hat, mustache = false, logo = true, hairStyle = 'spiky', id = 'c',
 }) => {
   const bob = Math.sin(frame / 7) * 6;
   const squash = 1 + Math.sin(frame / 7) * 0.012;
@@ -23,6 +24,9 @@ export const Character = ({
   const wow = expression === 'wow' || expression === 'excited';
   const thinking = expression === 'thinking';
   const wink = expression === 'wink';
+  const sleep = expression === 'sleep';
+  const skeptic = expression === 'skeptic';
+  const zombie = expression === 'zombie';
 
   const eyeS = surprised ? 1.14 : wow ? 1.08 : 1;
   const browDy = surprised ? -20 : wow ? -12 : thinking ? -6 : 0;
@@ -30,21 +34,22 @@ export const Character = ({
   const ly = (thinking ? -12 : lookY) * 1;
 
   const Eye = ({cx, left}) => {
-    const closed = wink && left;
+    const closed = (wink && left) || sleep;
     if (closed) {
       return <path d={`M${cx - 30} ${242} Q${cx} ${212} ${cx + 30} ${242}`} stroke={C.navy} strokeWidth={8} fill="none" strokeLinecap="round" />;
     }
     return (
       <g transform={`translate(${cx} 238) scale(${eyeS} ${eyeS * blink}) translate(${-cx} -238)`}>
         <ellipse cx={cx} cy={238} rx={34} ry={42} fill={C.white} stroke={C.navy} strokeWidth={5} />
-        <ellipse cx={cx + lx} cy={242 + ly} rx={surprised ? 19 : 25} ry={surprised ? 24 : 31} fill="url(#irisGrad)" />
-        <circle cx={cx + lx} cy={246 + ly} r={surprised ? 8 : 12} fill={C.navy} />
+        {zombie ? <circle cx={cx + lx} cy={242 + ly} r={7} fill={C.navy} /> : <ellipse cx={cx + lx} cy={242 + ly} rx={surprised ? 19 : 25} ry={surprised ? 24 : 31} fill={`url(#irisGrad${id})`} />}
+        {!zombie && <circle cx={cx + lx} cy={246 + ly} r={surprised ? 8 : 12} fill={C.navy} />}
         {wow ? (
           <path transform={`translate(${cx + lx - 9} ${232 + ly})`} d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z" fill={C.white} />
         ) : (
           <circle cx={cx + lx - 9} cy={229 + ly} r={9} fill={C.white} />
         )}
-        <circle cx={cx + lx + 9} cy={254 + ly} r={4.5} fill={C.white} />
+        <circle cx={cx + lx + 9} cy={254 + ly} r={4.5} fill={C.white} opacity={zombie ? 0 : 1} />
+        {skeptic && <path d={`M${cx - 38} 236 L${cx + 38} 236 L${cx + 38} 190 L${cx - 38} 190 Z`} fill={skin} stroke={C.navy} strokeWidth={5} />}
       </g>
     );
   };
@@ -54,6 +59,10 @@ export const Character = ({
   let mouth;
   if (surprised) {
     mouth = <ellipse cx={200} cy={308} rx={14 + open * 5} ry={15 + open * 12} fill="#7A1F2B" stroke={C.navy} strokeWidth={5} />;
+  } else if ((sleep || skeptic) && open < 0.15) {
+    mouth = <path d={skeptic ? 'M178 308 L222 302' : 'M186 304 Q200 314 214 304'} stroke={C.navy} strokeWidth={6} fill="none" strokeLinecap="round" />;
+  } else if (zombie) {
+    mouth = <path d={`M172 300 L184 ${310 + open * 10} L196 300 L208 ${310 + open * 10} L220 300 L228 ${306 + open * 8}`} stroke={C.navy} strokeWidth={6} fill="none" strokeLinejoin="round" />;
   } else if (thinking && open < 0.15) {
     mouth = <path d="M182 306 Q200 300 220 310" stroke={C.navy} strokeWidth={6} fill="none" strokeLinecap="round" />;
   } else {
@@ -72,10 +81,10 @@ export const Character = ({
     const ax = side === 'L' ? 121 : 245;
     return (
       <g transform={`rotate(${angle} ${sx} 385)`}>
-        <rect x={ax} y={372} width={34} height={92} rx={17} fill={C.orange} stroke={C.navy} strokeWidth={6} />
-        <rect x={ax + 2} y={440} width={30} height={14} rx={6} fill={C.orange2} />
-        {point && <rect x={ax + 11} y={470} width={13} height={34} rx={6.5} fill={C.skin} stroke={C.navy} strokeWidth={4} />}
-        <circle cx={ax + 17} cy={472} r={19} fill={C.skin} stroke={C.navy} strokeWidth={5} />
+        <rect x={ax} y={372} width={34} height={92} rx={17} fill={shirt} stroke={C.navy} strokeWidth={6} />
+        <rect x={ax + 2} y={440} width={30} height={14} rx={6} fill={shirt2} />
+        {point && <rect x={ax + 11} y={470} width={13} height={34} rx={6.5} fill={skin} stroke={C.navy} strokeWidth={4} />}
+        <circle cx={ax + 17} cy={472} r={19} fill={skin} stroke={C.navy} strokeWidth={5} />
       </g>
     );
   };
@@ -88,7 +97,7 @@ export const Character = ({
       style={{position: 'absolute', left: x, top: y, overflow: 'visible', transform: flip ? 'scaleX(-1)' : undefined, ...style}}
     >
       <defs>
-        <linearGradient id="irisGrad" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`irisGrad${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#1E2A4A" />
           <stop offset="1" stopColor="#4F7BFF" />
         </linearGradient>
@@ -96,24 +105,25 @@ export const Character = ({
       <ellipse cx={200} cy={588} rx={115 - bob} ry={13} fill={C.navy} opacity={0.15} />
       <g transform={`translate(0 ${bob}) translate(200 580) scale(${2 - squash} ${squash}) translate(-200 -580)`}>
         {/* piernas */}
-        <rect x={160} y={498} width={34} height={70} rx={14} fill={C.navy2} stroke={C.navy} strokeWidth={5} />
-        <rect x={206} y={498} width={34} height={70} rx={14} fill={C.navy2} stroke={C.navy} strokeWidth={5} />
+        <rect x={160} y={498} width={34} height={70} rx={14} fill={pants} stroke={C.navy} strokeWidth={5} />
+        <rect x={206} y={498} width={34} height={70} rx={14} fill={pants} stroke={C.navy} strokeWidth={5} />
         <ellipse cx={172} cy={574} rx={32} ry={15} fill={C.white} stroke={C.navy} strokeWidth={5} />
         <ellipse cx={228} cy={574} rx={32} ry={15} fill={C.white} stroke={C.navy} strokeWidth={5} />
         <Arm side="L" angle={armL} point={pointL} />
         <Arm side="R" angle={armR} point={pointR} />
         {/* cuerpo (sudadera) */}
-        <path d="M140 362 Q200 342 260 362 L284 514 Q200 536 116 514 Z" fill={C.orange} stroke={C.navy} strokeWidth={6} strokeLinejoin="round" />
-        <path d="M162 458 Q200 468 238 458 L234 500 Q200 508 166 500 Z" fill={C.orange2} stroke={C.navy} strokeWidth={4} />
-        <circle cx={200} cy={412} r={22} fill={C.white} stroke={C.navy} strokeWidth={4} />
-        <path d="M200 396 Q212 412 212 418 A12 12 0 0 1 188 418 Q188 412 200 396 Z" fill={C.fuel} stroke={C.navy} strokeWidth={3} />
+        <path d="M140 362 Q200 342 260 362 L284 514 Q200 536 116 514 Z" fill={shirt} stroke={C.navy} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M162 458 Q200 468 238 458 L234 500 Q200 508 166 500 Z" fill={shirt2} stroke={C.navy} strokeWidth={4} />
+        {logo && <circle cx={200} cy={412} r={22} fill={C.white} stroke={C.navy} strokeWidth={4} />}
+        {logo && <path d="M200 396 Q212 412 212 418 A12 12 0 0 1 188 418 Q188 412 200 396 Z" fill={C.fuel} stroke={C.navy} strokeWidth={3} />}
         {/* cabeza */}
         <g transform={`rotate(${headTilt} 200 340)`}>
-          <ellipse cx={200} cy={205} rx={170} ry={160} fill={C.navy2} />
-          <path d="M40 240 Q30 330 80 350 L95 260 Z M360 240 Q370 330 320 350 L305 260 Z" fill={C.navy2} />
-          <ellipse cx={200} cy={222} rx={150} ry={138} fill={C.skin} stroke={C.navy} strokeWidth={6} />
-          <path d="M48 200 Q55 68 200 52 Q345 68 352 200 L330 156 L304 194 L276 132 L246 182 L210 118 L178 182 L146 130 L114 192 L76 152 Z" fill={C.navy2} stroke={C.navy} strokeWidth={5} strokeLinejoin="round" />
-          <path transform={`rotate(${ahoge} 205 58)`} d="M198 60 Q180 6 236 -6 Q212 22 214 60 Z" fill={C.navy2} stroke={C.navy} strokeWidth={4} strokeLinejoin="round" />
+          {hairStyle !== 'bald' && <ellipse cx={200} cy={205} rx={170} ry={160} fill={hair} />}
+          {hairStyle === 'long' && <path d="M40 240 Q20 420 90 430 L110 260 Z M360 240 Q380 420 310 430 L290 260 Z" fill={hair} stroke={C.navy} strokeWidth={4} />}
+          {hairStyle === 'spiky' && <path d="M40 240 Q30 330 80 350 L95 260 Z M360 240 Q370 330 320 350 L305 260 Z" fill={hair} />}
+          <ellipse cx={200} cy={222} rx={150} ry={138} fill={skin} stroke={C.navy} strokeWidth={6} />
+          {hairStyle === 'bald' ? <path d="M70 150 Q200 40 330 150" stroke={hair} strokeWidth={22} fill="none" strokeLinecap="round" /> : <path d="M48 200 Q55 68 200 52 Q345 68 352 200 L330 156 L304 194 L276 132 L246 182 L210 118 L178 182 L146 130 L114 192 L76 152 Z" fill={hair} stroke={C.navy} strokeWidth={5} strokeLinejoin="round" />}
+          {hairStyle === 'spiky' && <path transform={`rotate(${ahoge} 205 58)`} d="M198 60 Q180 6 236 -6 Q212 22 214 60 Z" fill={hair} stroke={C.navy} strokeWidth={4} strokeLinejoin="round" />}
           {/* cejas */}
           <path d={`M108 ${186 + browDy + (thinking ? -8 : 0)} Q140 ${170 + browDy + (thinking ? -8 : 0)} 172 ${184 + browDy}`} stroke={C.navy} strokeWidth={7} fill="none" strokeLinecap="round" />
           <path d={`M228 ${184 + browDy} Q260 ${170 + browDy} 292 ${186 + browDy}`} stroke={C.navy} strokeWidth={7} fill="none" strokeLinecap="round" />
@@ -121,7 +131,10 @@ export const Character = ({
           <Eye cx={260} />
           <ellipse cx={104} cy={290} rx={24} ry={12} fill={C.pink} opacity={0.75} />
           <ellipse cx={296} cy={290} rx={24} ry={12} fill={C.pink} opacity={0.75} />
+          {mustache && <path d="M160 286 Q180 270 200 284 Q220 270 240 286 Q220 296 200 290 Q180 296 160 286 Z" fill={hair} stroke={C.navy} strokeWidth={4} />}
           {mouth}
+          {hat === 'helmet' && <g><path d="M40 150 Q50 20 200 14 Q350 20 360 150 Z" fill={C.yellow} stroke={C.navy} strokeWidth={7} /><rect x={20} y={138} width={360} height={30} rx={14} fill={C.yellow} stroke={C.navy} strokeWidth={7} /><rect x={185} y={18} width={30} height={124} rx={10} fill="#F2C200" stroke={C.navy} strokeWidth={4} /></g>}
+          {zombie && <g opacity={0.8}><path d="M110 140 l40 30 M290 130 l-30 35" stroke="#5E8C4A" strokeWidth={8} strokeLinecap="round" /></g>}
           {surprised && (
             <g opacity={0.9}>
               <path d="M330 90 l14 -30 M352 110 l28 -14 M340 140 l30 4" stroke={C.orange} strokeWidth={7} strokeLinecap="round" />

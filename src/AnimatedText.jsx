@@ -18,8 +18,9 @@ export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, sta
         display: 'flex', flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', gap: `${size * 0.12}px ${size * 0.25}px`,
       }}
     >
-      {parts.flatMap((p, pi) =>
-        p.t.split(' ').map((w, wi) => {
+      {parts.flatMap((p, pi) => [
+        p.nl ? <div key={`nl${pi}`} style={{flexBasis: '100%', height: 0}} /> : null,
+        ...p.t.split(' ').map((w, wi) => {
           const i = idx++;
           const s = sp(frame, start + i * stagger, {damping: 10, stiffness: 170, mass: 0.6});
           const bar = p.hl ? ease(frame, start + i * stagger + 2, start + i * stagger + 9) : 0;
@@ -45,8 +46,8 @@ export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, sta
               <span style={{position: 'relative', color: p.hl ? C.white : C.navy, WebkitTextStroke: p.hl ? `2px ${C.navy}` : undefined}}>{w}</span>
             </span>
           );
-        })
-      )}
+        }),
+      ])}
     </div>
   );
 };
