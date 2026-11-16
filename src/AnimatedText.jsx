@@ -5,7 +5,7 @@ import {C, sp, ease} from './lib';
  * Texto grande en azul oscuro con entrada palabra a palabra.
  * parts: [{t:'¿CÓMO SABE'}, {t:'CUÁNDO PARAR?', hl:true}]  (hl = rectángulo naranja)
  */
-export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, stagger = 3, width = 980, exitAt, shake = 0, align = 'center', lineHeight = 1.18}) => {
+export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, stagger = 3, width = 980, exitAt, shake = 0, align = 'center', lineHeight = 1.18, textColor = C.navy, glow}) => {
   let idx = 0;
   const exit = exitAt != null ? ease(frame, exitAt, exitAt + 8) : 0;
   const shakeX = shake ? Math.sin(frame * 2.3) * shake * Math.max(0, 1 - (frame - start) / 12) : 0;
@@ -14,7 +14,7 @@ export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, sta
       style={{
         position: 'absolute', left: (1080 - width) / 2, top, width, textAlign: align,
         fontFamily: 'Fredoka, Baloo 2, sans-serif', fontWeight: 700, fontSize: size, lineHeight,
-        color: C.navy, letterSpacing: 1, opacity: 1 - exit, transform: `translate(${shakeX}px, ${-exit * 40}px)`,
+        color: textColor, letterSpacing: 1, opacity: 1 - exit, transform: `translate(${shakeX}px, ${-exit * 40}px)`,
         display: 'flex', flexWrap: 'wrap', justifyContent: align === 'center' ? 'center' : 'flex-start', gap: `${size * 0.12}px ${size * 0.25}px`,
       }}
     >
@@ -31,7 +31,7 @@ export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, sta
                 position: 'relative', display: 'inline-block', padding: p.hl ? `0 ${size * 0.12}px` : 0,
                 transform: `translateY(${(1 - s) * 60}px) scale(${0.4 + 0.6 * s}) rotate(${(1 - s) * (i % 2 ? 8 : -8)}deg)`,
                 opacity: Math.min(1, s * 1.5),
-                textShadow: p.hl ? 'none' : `0 5px 0 rgba(255,255,255,0.75)`,
+                textShadow: p.hl ? 'none' : glow || `0 5px 0 rgba(255,255,255,0.75)`,
               }}
             >
               {p.hl && (
@@ -43,7 +43,7 @@ export const AnimatedText = ({frame, parts, start = 0, size = 96, top = 150, sta
                   }}
                 />
               )}
-              <span style={{position: 'relative', color: p.hl ? C.white : C.navy, WebkitTextStroke: p.hl ? `2px ${C.navy}` : undefined}}>{w}</span>
+              <span style={{position: 'relative', color: p.hl ? C.white : textColor, WebkitTextStroke: p.hl ? `2px ${C.navy}` : undefined}}>{w}</span>
             </span>
           );
         }),
