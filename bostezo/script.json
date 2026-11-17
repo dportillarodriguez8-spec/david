@@ -1,0 +1,215 @@
+{
+ "sentences": [
+  "¿Sabías que es muy probable que bosteces viendo este vídeo?",
+  "Tranquilo, tiene explicación… o casi.",
+  "Durante mucho tiempo se pensó que bostezábamos para conseguir más oxígeno.",
+  "Pero los experimentos no lo confirmaron: respirar más oxígeno no hace que bostecemos menos.",
+  "Hoy una de las teorías más estudiadas dice que el bostezo ayuda a refrescar el cerebro.",
+  "Al abrir mucho la boca, entra aire y aumenta el flujo de sangre en la cabeza, y eso podría ayudar a regular su temperatura.",
+  "Por eso bostezamos más en momentos de cambio: al despertarnos, antes de dormir o cuando estamos aburridos.",
+  "Y lo más curioso: el bostezo es contagioso.",
+  "Ver, oír o incluso leer sobre bostezos puede hacerte bostezar.",
+  "Algunos estudios lo relacionan con la empatía y los vínculos sociales.",
+  "¡Hasta los bebés bostezan antes de nacer, y muchos animales también lo hacen!",
+  "Así que si has bostezado… ¡no es aburrimiento, es ciencia!"
+ ],
+ "groups": [
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "bosteces",
+  "bostezo",
+  "bostezos",
+  "bostezar",
+  "bostezan",
+  "bostezamos",
+  "bostezado",
+  "explicación",
+  "oxígeno",
+  "experimentos",
+  "confirmaron",
+  "teorías",
+  "refrescar",
+  "cerebro",
+  "boca",
+  "aire",
+  "sangre",
+  "temperatura",
+  "cambio",
+  "despertarnos",
+  "dormir",
+  "aburridos",
+  "curioso",
+  "contagioso",
+  "ver",
+  "oír",
+  "leer",
+  "empatía",
+  "vínculos",
+  "sociales",
+  "bebés",
+  "nacer",
+  "animales",
+  "aburrimiento",
+  "ciencia"
+ ],
+ "rate": "+12%",
+ "cues": [
+  {
+   "s": 0,
+   "w": "bosteces",
+   "fx": "yawn",
+   "g": 0.5,
+   "name": "bosteces"
+  },
+  {
+   "s": 1,
+   "w": "casi",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "casi"
+  },
+  {
+   "s": 2,
+   "w": "oxígeno",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "oxigeno"
+  },
+  {
+   "s": 3,
+   "w": "confirmaron",
+   "fx": "wrong",
+   "g": 0.4,
+   "name": "confirmaron"
+  },
+  {
+   "s": 4,
+   "w": "refrescar",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "refrescar"
+  },
+  {
+   "s": 5,
+   "w": "aire",
+   "name": "aire"
+  },
+  {
+   "s": 5,
+   "w": "sangre",
+   "name": "sangre"
+  },
+  {
+   "s": 5,
+   "w": "temperatura",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "temperatura"
+  },
+  {
+   "s": 6,
+   "w": "despertarnos",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "despertarnos"
+  },
+  {
+   "s": 6,
+   "w": "dormir",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "dormir"
+  },
+  {
+   "s": 6,
+   "w": "aburridos",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "aburridos"
+  },
+  {
+   "s": 7,
+   "w": "contagioso",
+   "fx": "yawn",
+   "g": 0.45,
+   "name": "contagioso"
+  },
+  {
+   "s": 8,
+   "w": "ver",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "ver"
+  },
+  {
+   "s": 8,
+   "w": "oír",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "oir"
+  },
+  {
+   "s": 8,
+   "w": "leer",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "leer"
+  },
+  {
+   "s": 9,
+   "w": "empatía",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "empatia"
+  },
+  {
+   "s": 10,
+   "w": "bebés",
+   "name": "bebes"
+  },
+  {
+   "s": 10,
+   "w": "animales",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "animales"
+  },
+  {
+   "s": 11,
+   "w": "ciencia",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "ciencia"
+  }
+ ]
+}

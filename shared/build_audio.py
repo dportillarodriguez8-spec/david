@@ -1,0 +1,133 @@
+"""Voz + música alegre + efectos -> <proyecto>/public/audio.wav y <proyecto>/src/timeline.json
+Uso: python3 shared/build_audio.py <proyecto>"""
+import json, subprocess, os, sys, numpy as np
+SR, FPS = 44100, 30
+proj = sys.argv[1]
+cfg = json.load(open(f"{proj}/script.json")); W = json.load(open(f"{proj}/words_raw.json"))
+def load(p):
+    raw = subprocess.run(["ffmpeg","-v","error","-i",p,"-f","f32le","-ac","1","-ar",str(SR),"-"],capture_output=True,check=True).stdout
+    return np.frombuffer(raw, np.float32).copy()
+groups = cfg["groups"]; gstart = {g[0] for g in groups}
+clips, sent = [], []; t = 0.10
+for i, s in enumerate(W):
+    c = load(f"{proj}/public/s{i}.mp3")
+    a = max(0, s["words"][0]["s"]-0.05); b = s["words"][-1]["e"]+0.14
+    clip = c[int(a*SR):int(b*SR)]
+    if i > 0: t += 0.30 + (0.18 if i in gstart else 0)
+    toks = s["text"].split()
+    sent.append({"start": round(t,3), "end": round(t+len(clip)/SR,3), "text": s["text"],
+                 "words": [{"w": toks[j] if j < len(toks) else w["w"], "s": round(t+w["s"]-a,3), "e": round(t+w["e"]-a,3)} for j, w in enumerate(s["words"])]})
+    clips.append(clip); t += len(clip)/SR
+TOTAL = round(sent[-1]["end"] + 2.3, 3); N = int(TOTAL*SR)
+voice = np.zeros(N, np.float32)
+for s, c in zip(sent, clips): a = int(s["start"]*SR); voice[a:a+len(c)] += c[:N-a]
+scenes = []
+for k, g in enumerate(groups): scenes.append({"start": 0.0 if k == 0 else round(sent[g[0]]["start"]-0.22, 3), "sentences": g})
+for k in range(len(scenes)): scenes[k]["end"] = scenes[k+1]["start"] if k+1 < len(scenes) else TOTAL
+rng = np.random.default_rng(7)
+def lp(x, fc):
+    a = np.exp(-2*np.pi*fc/SR); y = np.empty_like(x); acc = 0.0
+    for i in range(len(x)): acc = (1-a)*x[i]+a*acc; y[i] = acc
+    return y
+def env(n, a=0.002, d=0.2): tt = np.arange(n)/SR; return np.minimum(1, tt/max(a,1e-4))*np.exp(-tt/d)
+def add(buf, x, t0, g=1.0):
+    a = int(t0*SR)
+    if a < 0: x = x[-a:]; a = 0
+    if a >= len(buf): return
+    n = min(len(x), len(buf)-a); buf[a:a+n] += g*np.asarray(x[:n], np.float32)
+note = lambda m: 440*2**((m-69)/12)
+# ---- música (pop suave, 112 BPM) ----
+beat = 60/112; bar = 4*beat
+music = np.zeros(N, np.float32)
+kn = int(0.35*SR); tk = np.arange(kn)/SR
+kick = np.sin(2*np.pi*(50+90*np.exp(-tk*30))*tk)*np.exp(-tk*9)
+clap = rng.standard_normal(int(0.18*SR))*env(int(0.18*SR),0.001,0.05); clap = clap-lp(clap,900)
+hat = rng.standard_normal(int(0.05*SR)); hat = (hat-lp(hat,6000))*env(len(hat),0.0005,0.012)
+chords = [[60,64,67],[55,59,62,67],[57,60,64],[53,57,60,65]]; roots = [36,43,45,41]
+def pluck(f, dur, d=0.35):
+    n = int(dur*SR); tt = np.arange(n)/SR
+    return ((2*((tt*f) % 1)-1)*0.5 + np.sin(2*np.pi*f*tt)*0.5)*env(n,0.004,d)
+for b in range(int(TOTAL/bar)+1):
+    t0 = b*bar; ch = chords[b%4]; r = roots[b%4]
+    for q in range(4):
+        tq = t0+q*beat
+        if q in (0,2): add(music, kick, tq, 0.8)
+        if q in (1,3): add(music, clap, tq, 0.3)
+        add(music, hat, tq+beat/2, 0.16); add(music, hat, tq, 0.08)
+        add(music, pluck(note(r), beat*0.9, 0.18), tq, 0.33)
+    for off in (0, 1.5, 2.5, 3.5):
+        for m in ch: add(music, pluck(note(m+12), beat*1.2, 0.22), t0+off*beat, 0.065)
+    if b % 2 == 1:
+        for j, off in enumerate((0, 0.5, 1, 2, 2.5, 3)):
+            m = ch[j % len(ch)] + 24; n = int(0.25*SR)
+            add(music, np.sin(2*np.pi*note(m)*np.arange(n)/SR)*env(n,0.003,0.12), t0+off*beat, 0.045)
+music = lp(music, 5200).astype(np.float32)
+music[:int(0.05*SR)] *= np.linspace(0,1,int(0.05*SR)); fo = int(1.5*SR); music[-fo:] *= np.linspace(1,0,fo)
+venv = np.sqrt(np.convolve(voice**2, np.ones(1300)/1300, mode="same"))
+m = np.convolve((venv>0.01).astype(np.float32), np.ones(11000)/11000, mode="same")
+music *= (0.55-0.33*np.clip(m,0,1)).astype(np.float32)
+# ---- efectos ----
+sfx = np.zeros(N, np.float32)
+def whoosh(d=0.4):
+    n = int(d*SR); x = rng.standard_normal(n); tt = np.linspace(0,1,n)
+    return (lp(x,2500)*(1-tt)+(x-lp(x,400))*tt)*np.sin(np.pi*tt)**2*0.5
+def pop():
+    n = int(0.12*SR); tt = np.arange(n)/SR
+    return np.sin(2*np.pi*(900-600*tt/0.12)*tt)*env(n,0.001,0.03)
+def ding(f=1568):
+    n = int(1.2*SR); tt = np.arange(n)/SR
+    return (np.sin(2*np.pi*f*tt)+0.4*np.sin(2*np.pi*f*2.01*tt)+0.2*np.sin(2*np.pi*f*3*tt))*env(n,0.002,0.35)*0.5
+def boom():
+    n = int(0.8*SR); tt = np.arange(n)/SR
+    return np.sin(2*np.pi*(40+60*np.exp(-tt*12))*tt)*np.exp(-tt*4)+lp(rng.standard_normal(n),600)*np.exp(-tt*10)*0.8
+def splash():
+    n = int(0.7*SR); tt = np.arange(n)/SR; x = rng.standard_normal(n)
+    out = (x-lp(x,800))*np.exp(-tt*6)*0.6
+    for k in range(5):
+        nn = int(0.08*SR); t2 = np.arange(nn)/SR
+        add(out, np.sin(2*np.pi*(500+700*t2/0.08)*t2)*env(nn,0.003,0.02), 0.1+k*0.07, 0.4)
+    return out
+def clink():
+    n = int(0.9*SR); tt = np.arange(n)/SR
+    return (np.sin(2*np.pi*2400*tt)+0.6*np.sin(2*np.pi*3900*tt)+0.3*np.sin(2*np.pi*5600*tt))*env(n,0.0005,0.12)*0.4
+def crack():
+    n = int(0.35*SR); out = np.zeros(n, np.float32)
+    for k in range(12):
+        nn = int(0.01*SR); add(out, rng.standard_normal(nn)*env(nn,0.0002,0.003), rng.random()*0.3, 0.8)
+    return out
+def yawn_tone():
+    n = int(1.6*SR); tt = np.arange(n)/SR; f = 300-120*tt/1.6+30*np.sin(2*np.pi*3*tt)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.minimum(1,tt/0.3)*np.exp(-np.maximum(0,tt-1.0)*4)*0.35
+def boing():
+    n = int(0.6*SR); tt = np.arange(n)/SR; f = 220+180*np.sin(2*np.pi*7*tt)*np.exp(-tt*3)+tt*200
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*4)
+def wrong():
+    n = int(0.5*SR); tt = np.arange(n)/SR
+    return (np.sign(np.sin(2*np.pi*150*tt))*0.4+np.sin(2*np.pi*155*tt)*0.4)*env(n,0.005,0.3)
+def heart():
+    out = np.zeros(int(0.6*SR), np.float32)
+    for k in (0, 0.22): add(out, np.sin(2*np.pi*(60+40*np.exp(-np.arange(int(0.15*SR))/SR*30))*np.arange(int(0.15*SR))/SR)*np.exp(-np.arange(int(0.15*SR))/SR*20), k, 0.9)
+    return out
+FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart}
+norm = lambda w: w.lower().strip("¡!¿?,.:…")
+def wt(si, word, nth=0, k="s"):
+    hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]
+    return hits[nth][k]
+ev = {}
+for c in cfg.get("cues", []):
+    tt = wt(c["s"], c["w"], c.get("nth", 0), c.get("k", "s")) + c.get("off", 0)
+    if c.get("name"): ev[c["name"]] = round(tt, 3)
+    if c.get("fx"): add(sfx, FX[c["fx"]](), tt, c.get("g", 0.5))
+add(sfx, boom(), 0.0, 0.45); add(sfx, pop(), 0.05, 0.35)
+for k in range(1, len(scenes)): add(sfx, whoosh(), scenes[k]["start"]-0.15, 0.42)
+mix = voice*1.0 + music*0.9 + sfx*0.8
+mix = mix/np.max(np.abs(mix))*0.95
+tmp = f"{proj}/mix.f32"; np.stack([mix,mix],1).astype(np.float32).tofile(tmp)
+subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","2","-i",tmp,"-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar",str(SR),"-c:a","pcm_s16le",f"{proj}/public/audio.wav"],check=True)
+os.remove(tmp)
+nf = int(np.ceil(TOTAL*FPS)); spf = SR//FPS
+mouth = np.array([float(np.sqrt(np.mean(voice[f*spf:(f+1)*spf]**2))) if f*spf < N else 0 for f in range(nf)])
+mouth = np.clip(mouth/np.percentile(mouth[mouth>0.005],90),0,1)
+json.dump({"fps":FPS,"total":TOTAL,"frames":nf,"sentences":sent,"scenes":scenes,"ev":ev,"keywords":cfg.get("keywords",[]),
+           "mouth":[round(float(x),2) for x in mouth]}, open(f"{proj}/src/timeline.json","w"), ensure_ascii=False)
+print(proj, "TOTAL", TOTAL, [(round(s["start"],1), round(s["end"],1)) for s in scenes])

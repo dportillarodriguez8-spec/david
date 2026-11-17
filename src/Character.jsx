@@ -27,16 +27,17 @@ export const Character = ({
   const sleep = expression === 'sleep';
   const skeptic = expression === 'skeptic';
   const zombie = expression === 'zombie';
+  const yawn = expression === 'yawn';
 
   const eyeS = surprised ? 1.14 : wow ? 1.08 : 1;
-  const browDy = surprised ? -20 : wow ? -12 : thinking ? -6 : 0;
+  const browDy = yawn ? -14 : surprised ? -20 : wow ? -12 : thinking ? -6 : 0;
   const lx = (thinking ? -8 : lookX) * 1;
   const ly = (thinking ? -12 : lookY) * 1;
 
   const Eye = ({cx, left}) => {
-    const closed = (wink && left) || sleep;
+    const closed = (wink && left) || sleep || yawn;
     if (closed) {
-      return <path d={`M${cx - 30} ${242} Q${cx} ${212} ${cx + 30} ${242}`} stroke={C.navy} strokeWidth={8} fill="none" strokeLinecap="round" />;
+      return yawn ? <path d={`M${cx - 30} 236 Q${cx} 252 ${cx + 30} 236`} stroke={C.navy} strokeWidth={8} fill="none" strokeLinecap="round" /> : <path d={`M${cx - 30} ${242} Q${cx} ${212} ${cx + 30} ${242}`} stroke={C.navy} strokeWidth={8} fill="none" strokeLinecap="round" />;
     }
     return (
       <g transform={`translate(${cx} 238) scale(${eyeS} ${eyeS * blink}) translate(${-cx} -238)`}>
@@ -57,7 +58,9 @@ export const Character = ({
   // boca
   const open = talk;
   let mouth;
-  if (surprised) {
+  if (yawn) {
+    mouth = <g><ellipse cx={200} cy={318} rx={34 + open * 6} ry={30 + open * 26} fill="#7A1F2B" stroke={C.navy} strokeWidth={6} /><ellipse cx={200} cy={334 + open * 18} rx={22} ry={10} fill="#FF7B8A" /></g>;
+  } else if (surprised) {
     mouth = <ellipse cx={200} cy={308} rx={14 + open * 5} ry={15 + open * 12} fill="#7A1F2B" stroke={C.navy} strokeWidth={5} />;
   } else if ((sleep || skeptic) && open < 0.15) {
     mouth = <path d={skeptic ? 'M178 308 L222 302' : 'M186 304 Q200 314 214 304'} stroke={C.navy} strokeWidth={6} fill="none" strokeLinecap="round" />;

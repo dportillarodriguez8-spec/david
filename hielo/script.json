@@ -1,0 +1,201 @@
+{
+ "sentences": [
+  "¿Te has fijado en que el hielo flota en tu vaso? ¡Pues no debería!",
+  "Casi todas las sustancias son más densas cuando están sólidas, y por eso se hunden en su propio líquido.",
+  "Pero el agua es una rebelde.",
+  "Sus moléculas están formadas por un átomo de oxígeno y dos de hidrógeno, y se atraen entre sí mediante unos enlaces llamados puentes de hidrógeno.",
+  "Cuando el agua se congela, esos enlaces colocan las moléculas en una estructura ordenada, como un panal de hexágonos, con mucho espacio vacío en medio.",
+  "Resultado: el hielo ocupa aproximadamente un nueve por ciento más que el agua líquida. Es menos denso… ¡y por eso flota!",
+  "Y esto es muy importante para la vida: cuando un lago se congela, el hielo se queda arriba y actúa como una manta que protege el agua de debajo.",
+  "Así los peces pueden sobrevivir al invierno.",
+  "Así que la próxima vez que pongas hielo en un refresco, recuerda: ¡estás viendo una de las rarezas más importantes del planeta!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8
+  ]
+ ],
+ "keywords": [
+  "hielo",
+  "flota",
+  "vaso",
+  "debería",
+  "densas",
+  "sólidas",
+  "hunden",
+  "líquido",
+  "rebelde",
+  "moléculas",
+  "oxígeno",
+  "hidrógeno",
+  "enlaces",
+  "puentes",
+  "congela",
+  "ordenada",
+  "panal",
+  "hexágonos",
+  "vacío",
+  "nueve",
+  "ciento",
+  "denso",
+  "vida",
+  "lago",
+  "manta",
+  "protege",
+  "peces",
+  "invierno",
+  "refresco",
+  "rarezas",
+  "planeta"
+ ],
+ "rate": "+12%",
+ "cues": [
+  {
+   "s": 0,
+   "w": "flota",
+   "fx": "splash",
+   "g": 0.5,
+   "name": "flota0"
+  },
+  {
+   "s": 0,
+   "w": "debería",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "deberia"
+  },
+  {
+   "s": 1,
+   "w": "sólidas",
+   "name": "solidas"
+  },
+  {
+   "s": 1,
+   "w": "hunden",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "hunden"
+  },
+  {
+   "s": 2,
+   "w": "rebelde",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "rebelde"
+  },
+  {
+   "s": 3,
+   "w": "oxígeno",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "oxigeno"
+  },
+  {
+   "s": 3,
+   "w": "hidrógeno",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "hidrogeno"
+  },
+  {
+   "s": 3,
+   "w": "puentes",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "puentes"
+  },
+  {
+   "s": 4,
+   "w": "congela",
+   "fx": "crack",
+   "g": 0.6,
+   "name": "congela"
+  },
+  {
+   "s": 4,
+   "w": "panal",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "panal"
+  },
+  {
+   "s": 4,
+   "w": "vacío",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "vacio"
+  },
+  {
+   "s": 5,
+   "w": "nueve",
+   "fx": "pop",
+   "g": 0.4,
+   "name": "nueve"
+  },
+  {
+   "s": 5,
+   "w": "denso",
+   "name": "denso"
+  },
+  {
+   "s": 5,
+   "w": "flota",
+   "fx": "splash",
+   "g": 0.5,
+   "name": "flota5"
+  },
+  {
+   "s": 6,
+   "w": "lago",
+   "name": "lago"
+  },
+  {
+   "s": 6,
+   "w": "manta",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "manta"
+  },
+  {
+   "s": 7,
+   "w": "peces",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "peces"
+  },
+  {
+   "s": 8,
+   "w": "refresco",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "refresco"
+  },
+  {
+   "s": 8,
+   "w": "rarezas",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "rarezas"
+  }
+ ]
+}
