@@ -1,0 +1,198 @@
+{
+ "rate": "+22%",
+ "pause_after": {
+  "5": 2.6
+ },
+ "sentences": [
+  "En mil novecientos noventa y siete, el océano hizo un ruido… que nadie supo explicar.",
+  "Lo captaron micrófonos submarinos de la NOAA en el Pacífico Sur, una red heredada de la Marina de Estados Unidos para detectar submarinos.",
+  "Duró un minuto.",
+  "Era tan potente que lo registraron sensores separados por más de cinco mil kilómetros.",
+  "Su frecuencia recordaba a la de algunos animales, pero ningún animal conocido es tan ruidoso.",
+  "Acelerado dieciséis veces, sonaba así.",
+  "Lo bautizaron: Bloop.",
+  "Se habló de un calamar gigante. De un monstruo que nadie había visto.",
+  "Durante años, nadie pudo descartarlo. Hasta que los científicos colocaron micrófonos cerca de la Antártida…",
+  "…y escucharon sonidos muy parecidos.",
+  "El monstruo era hielo. Icebergs gigantes agrietándose y rompiéndose de los glaciares: un terremoto de hielo.",
+  "Y según la NOAA, ahora ocurren cada vez más. Vuelve al principio… y escúchalo otra vez sabiendo lo que es."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "océano",
+  "ruido",
+  "explicar",
+  "micrófonos",
+  "submarinos",
+  "noaa",
+  "pacífico",
+  "marina",
+  "minuto",
+  "potente",
+  "sensores",
+  "cinco",
+  "mil",
+  "kilómetros",
+  "frecuencia",
+  "animales",
+  "ruidoso",
+  "dieciséis",
+  "bloop",
+  "calamar",
+  "gigante",
+  "monstruo",
+  "antártida",
+  "parecidos",
+  "hielo",
+  "icebergs",
+  "glaciares",
+  "terremoto",
+  "principio",
+  "escúchalo"
+ ],
+ "gap": 0.22,
+ "group_gap": 0.12,
+ "tail": 1.8,
+ "cues": [
+  {
+   "s": 0,
+   "w": "ruido",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "ruido"
+  },
+  {
+   "s": 1,
+   "w": "micrófonos",
+   "fx": "sonar",
+   "g": 0.35,
+   "name": "micros"
+  },
+  {
+   "s": 1,
+   "w": "marina",
+   "name": "marina"
+  },
+  {
+   "s": 2,
+   "w": "minuto",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "minuto"
+  },
+  {
+   "s": 3,
+   "w": "cinco",
+   "fx": "sonar",
+   "g": 0.3,
+   "name": "km"
+  },
+  {
+   "s": 4,
+   "w": "animales",
+   "name": "animales"
+  },
+  {
+   "s": 4,
+   "w": "ruidoso",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "ruidoso"
+  },
+  {
+   "s": 5,
+   "w": "así",
+   "k": "e",
+   "off": 0.25,
+   "fx": "bloop",
+   "g": 0.9,
+   "name": "sonido"
+  },
+  {
+   "s": 6,
+   "w": "bloop",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "bautizo"
+  },
+  {
+   "s": 7,
+   "w": "calamar",
+   "fx": "bubbles",
+   "g": 0.4,
+   "name": "calamar"
+  },
+  {
+   "s": 7,
+   "w": "monstruo",
+   "name": "monstruo"
+  },
+  {
+   "s": 8,
+   "w": "antártida",
+   "fx": "sonar",
+   "g": 0.35,
+   "name": "antartida"
+  },
+  {
+   "s": 9,
+   "w": "parecidos",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "parecidos"
+  },
+  {
+   "s": 10,
+   "w": "hielo",
+   "fx": "icecrack",
+   "g": 0.7,
+   "name": "hielo"
+  },
+  {
+   "s": 10,
+   "w": "terremoto",
+   "fx": "icecrack",
+   "g": 0.5,
+   "name": "terremoto"
+  },
+  {
+   "s": 11,
+   "w": "más",
+   "name": "masmas"
+  },
+  {
+   "s": 11,
+   "w": "principio",
+   "fx": "whoosh",
+   "g": 0.4,
+   "name": "principio"
+  }
+ ]
+}

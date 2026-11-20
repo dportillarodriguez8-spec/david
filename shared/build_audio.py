@@ -13,12 +13,12 @@ for i, s in enumerate(W):
     c = load(f"{proj}/public/s{i}.mp3")
     a = max(0, s["words"][0]["s"]-0.05); b = s["words"][-1]["e"]+0.14
     clip = c[int(a*SR):int(b*SR)]
-    if i > 0: t += 0.30 + (0.18 if i in gstart else 0)
+    if i > 0: t += cfg.get("gap", 0.30) + (cfg.get("group_gap", 0.18) if i in gstart else 0) + cfg.get("pause_after", {}).get(str(i-1), 0)
     toks = s["text"].split()
     sent.append({"start": round(t,3), "end": round(t+len(clip)/SR,3), "text": s["text"],
                  "words": [{"w": toks[j] if j < len(toks) else w["w"], "s": round(t+w["s"]-a,3), "e": round(t+w["e"]-a,3)} for j, w in enumerate(s["words"])]})
     clips.append(clip); t += len(clip)/SR
-TOTAL = round(sent[-1]["end"] + 2.3, 3); N = int(TOTAL*SR)
+TOTAL = round(sent[-1]["end"] + cfg.get("tail", 2.3), 3); N = int(TOTAL*SR)
 voice = np.zeros(N, np.float32)
 for s, c in zip(sent, clips): a = int(s["start"]*SR); voice[a:a+len(c)] += c[:N-a]
 scenes = []
@@ -108,7 +108,36 @@ def heart():
     out = np.zeros(int(0.6*SR), np.float32)
     for k in (0, 0.22): add(out, np.sin(2*np.pi*(60+40*np.exp(-np.arange(int(0.15*SR))/SR*30))*np.arange(int(0.15*SR))/SR)*np.exp(-np.arange(int(0.15*SR))/SR*20), k, 0.9)
     return out
-FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart}
+def sonar():
+    n = int(1.6*SR); tt = np.arange(n)/SR
+    return np.sin(2*np.pi*1400*tt)*env(n,0.002,0.25)*0.6 + np.sin(2*np.pi*1400*tt)*env(n,0.002,0.25)*0.25*np.roll(np.ones(n),0)
+def bloopfx():
+    # recreación (no es el audio real de la NOAA): barrido grave ascendente con ruido
+    n = int(2.4*SR); tt = np.arange(n)/SR; f = 70+160*(tt/2.4)**1.5
+    x = np.sin(2*np.pi*np.cumsum(f)/SR) + 0.5*np.sin(2*np.pi*np.cumsum(f*2.01)/SR)
+    x += lp(rng.standard_normal(n).astype(np.float32), 400)*1.5
+    return (x*np.minimum(1,tt/0.3)*np.minimum(1,(2.4-tt)/0.5)*0.7)
+def hiss():
+    n = int(1.4*SR); x = rng.standard_normal(n); tt = np.arange(n)/SR
+    return (x-lp(x,3000))*np.minimum(1,tt/0.2)*np.exp(-np.maximum(0,tt-0.8)*4)*0.5
+def bubbles():
+    out = np.zeros(int(1.2*SR), np.float32)
+    for k in range(9):
+        nn = int(0.07*SR); t2 = np.arange(nn)/SR
+        add(out, np.sin(2*np.pi*(300+500*t2/0.07+rng.random()*200)*t2)*env(nn,0.003,0.02), k*0.12+rng.random()*0.05, 0.5)
+    return out
+def icecrack():
+    n = int(1.2*SR); out = np.zeros(n, np.float32); tt = np.arange(n)/SR
+    for k in range(25):
+        nn = int(0.012*SR); add(out, rng.standard_normal(nn)*env(nn,0.0002,0.004), rng.random()*0.5, 0.9)
+    add(out, (np.sin(2*np.pi*(45+50*np.exp(-tt*6))*tt)*np.exp(-tt*3)).astype(np.float32), 0.25, 0.9)
+    return out
+def shutter():
+    out = np.zeros(int(0.3*SR), np.float32)
+    for k in (0, 0.09):
+        nn = int(0.03*SR); add(out, rng.standard_normal(nn)*env(nn,0.0005,0.008), k, 0.9)
+    return out
+FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter}
 norm = lambda w: w.lower().strip("¡!¿?,.:…")
 def wt(si, word, nth=0, k="s"):
     hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]

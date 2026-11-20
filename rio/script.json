@@ -1,0 +1,202 @@
+{
+ "rate": "+18%",
+ "sentences": [
+  "Si caes en este río, no te ahogas. Te cueces.",
+  "Está en plena selva amazónica, en Perú. Y durante años muchos científicos pensaron que era solo una leyenda.",
+  "Un geocientífico peruano, Andrés Ruzo, la había oído de niño, contada por su abuelo.",
+  "En dos mil once fue a buscarlo. Metió el termómetro: ochenta y seis grados de media. En algunos puntos, casi cien.",
+  "Los animalillos que caen se cuecen en segundos.",
+  "Lo lógico sería un volcán: los ríos que hierven siempre están cerca de uno.",
+  "Pero aquí no hay ninguno. El más cercano está a más de setecientos kilómetros.",
+  "La explicación más aceptada: el agua se filtra muy hondo por grietas de la Tierra, se calienta con el calor interno del planeta y vuelve a subir por fallas hasta el río.",
+  "Es el mayor río geotermal sin volcán que se conoce.",
+  "Los asháninka lo llaman Shanay-Timpishka: hervido con el calor del sol. Acertaron en todo… menos en el sol. ¿Tú meterías la mano?"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "río",
+  "cueces",
+  "ahogas",
+  "selva",
+  "amazónica",
+  "perú",
+  "leyenda",
+  "geocientífico",
+  "abuelo",
+  "termómetro",
+  "ochenta",
+  "seis",
+  "grados",
+  "cien",
+  "segundos",
+  "volcán",
+  "hierven",
+  "ninguno",
+  "setecientos",
+  "kilómetros",
+  "grietas",
+  "tierra",
+  "calor",
+  "interno",
+  "fallas",
+  "geotermal",
+  "asháninka",
+  "shanay-timpishka",
+  "sol",
+  "mano"
+ ],
+ "gap": 0.22,
+ "group_gap": 0.12,
+ "tail": 1.8,
+ "cues": [
+  {
+   "s": 0,
+   "w": "río",
+   "fx": "bubbles",
+   "g": 0.4,
+   "name": "rio0"
+  },
+  {
+   "s": 0,
+   "w": "cueces",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "cueces"
+  },
+  {
+   "s": 1,
+   "w": "perú",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "peru"
+  },
+  {
+   "s": 1,
+   "w": "leyenda",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "leyenda"
+  },
+  {
+   "s": 2,
+   "w": "abuelo",
+   "name": "abuelo"
+  },
+  {
+   "s": 3,
+   "w": "termómetro",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "termo"
+  },
+  {
+   "s": 3,
+   "w": "ochenta",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "ochenta"
+  },
+  {
+   "s": 3,
+   "w": "cien",
+   "fx": "hiss",
+   "g": 0.4,
+   "name": "cien"
+  },
+  {
+   "s": 4,
+   "w": "segundos",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "segundos"
+  },
+  {
+   "s": 5,
+   "w": "volcán",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "volcan"
+  },
+  {
+   "s": 6,
+   "w": "ninguno",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "ninguno"
+  },
+  {
+   "s": 6,
+   "w": "setecientos",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "setecientos"
+  },
+  {
+   "s": 7,
+   "w": "grietas",
+   "name": "grietas"
+  },
+  {
+   "s": 7,
+   "w": "calienta",
+   "name": "calienta"
+  },
+  {
+   "s": 7,
+   "w": "subir",
+   "name": "subir"
+  },
+  {
+   "s": 8,
+   "w": "geotermal",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "geotermal"
+  },
+  {
+   "s": 9,
+   "w": "sol",
+   "name": "sol1"
+  },
+  {
+   "s": 9,
+   "w": "sol",
+   "nth": 1,
+   "fx": "boing",
+   "g": 0.35,
+   "name": "sol2"
+  },
+  {
+   "s": 9,
+   "w": "mano",
+   "fx": "hiss",
+   "g": 0.4,
+   "name": "mano"
+  }
+ ]
+}

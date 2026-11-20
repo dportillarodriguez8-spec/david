@@ -1,0 +1,224 @@
+{
+ "rate": "+20%",
+ "sentences": [
+  "Estos pájaros no están tallados en piedra. Estaban vivos.",
+  "Aparecieron en la orilla del lago Natron, en Tanzania.",
+  "Un fotógrafo los encontró así: rígidos, blancos… como si el agua los hubiera petrificado.",
+  "Y el lago da miedo de verdad.",
+  "Su agua es roja, puede superar los cuarenta grados y su pH llega a diez coma cinco: casi tan cáustico como el amoníaco.",
+  "Quema la piel y los ojos de los animales que no están adaptados.",
+  "Pero el lago no convierte nada en piedra.",
+  "El fotógrafo cree que muchos chocaron contra su superficie, que refleja el cielo como un espejo.",
+  "Después, las sales del agua los secan y los conservan como momias.",
+  "¿Y esas poses? Las colocó él mismo.",
+  "Lo más increíble es lo contrario.",
+  "Aquí nacen la mayoría de los flamencos enanos de África oriental, cerca del setenta y cinco por ciento de todos los del planeta, porque casi ningún depredador cruza esta agua.",
+  "El lugar que parece matarlo todo protege a una especie entera. ¿Qué lugar imposible investigamos mañana?"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12
+  ]
+ ],
+ "keywords": [
+  "pájaros",
+  "piedra",
+  "vivos",
+  "natron",
+  "tanzania",
+  "fotógrafo",
+  "rígidos",
+  "blancos",
+  "petrificado",
+  "miedo",
+  "roja",
+  "cuarenta",
+  "grados",
+  "ph",
+  "diez",
+  "cinco",
+  "cáustico",
+  "amoníaco",
+  "quema",
+  "piel",
+  "ojos",
+  "espejo",
+  "sales",
+  "momias",
+  "poses",
+  "él",
+  "increíble",
+  "contrario",
+  "flamencos",
+  "enanos",
+  "setenta",
+  "ciento",
+  "planeta",
+  "depredador",
+  "especie",
+  "imposible",
+  "mañana"
+ ],
+ "gap": 0.22,
+ "group_gap": 0.12,
+ "tail": 1.8,
+ "cues": [
+  {
+   "s": 0,
+   "w": "piedra",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "piedra"
+  },
+  {
+   "s": 0,
+   "w": "vivos",
+   "fx": "heart",
+   "g": 0.4,
+   "name": "vivos"
+  },
+  {
+   "s": 1,
+   "w": "natron",
+   "name": "natron"
+  },
+  {
+   "s": 2,
+   "w": "fotógrafo",
+   "fx": "shutter",
+   "g": 0.6,
+   "name": "foto"
+  },
+  {
+   "s": 2,
+   "w": "petrificado",
+   "name": "petrif"
+  },
+  {
+   "s": 4,
+   "w": "roja",
+   "name": "roja"
+  },
+  {
+   "s": 4,
+   "w": "cuarenta",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "cuarenta"
+  },
+  {
+   "s": 4,
+   "w": "ph",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "ph"
+  },
+  {
+   "s": 4,
+   "w": "amoníaco",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "amoniaco"
+  },
+  {
+   "s": 5,
+   "w": "quema",
+   "fx": "hiss",
+   "g": 0.4,
+   "name": "quema"
+  },
+  {
+   "s": 6,
+   "w": "nada",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "nada"
+  },
+  {
+   "s": 7,
+   "w": "espejo",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "espejo"
+  },
+  {
+   "s": 8,
+   "w": "sales",
+   "name": "sales"
+  },
+  {
+   "s": 8,
+   "w": "momias",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "momias"
+  },
+  {
+   "s": 9,
+   "w": "colocó",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "coloco"
+  },
+  {
+   "s": 10,
+   "w": "contrario",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "contrario"
+  },
+  {
+   "s": 11,
+   "w": "flamencos",
+   "name": "flamencos"
+  },
+  {
+   "s": 11,
+   "w": "setenta",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "setenta"
+  },
+  {
+   "s": 11,
+   "w": "depredador",
+   "name": "depredador"
+  },
+  {
+   "s": 12,
+   "w": "especie",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "especie"
+  },
+  {
+   "s": 12,
+   "w": "imposible",
+   "name": "imposible"
+  }
+ ]
+}
