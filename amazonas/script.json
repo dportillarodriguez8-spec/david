@@ -1,0 +1,237 @@
+{
+ "rate": "+0%",
+ "pitch": "-2Hz",
+ "gap": 0.3,
+ "group_gap": 0.12,
+ "tail": 2.2,
+ "sentences": [
+  "Esta comunidad vivía tranquila junto a un río del Amazonas… hasta que el río empezó a hacer algo muy extraño.",
+  "Aquí vivía Ayru, un joven curioso que cada mañana bajaba a mirar el agua.",
+  "Siempre lo acompañaba Inaya, la mejor exploradora del poblado.",
+  "Y el abuelo Tamu conocía todas las historias del río.",
+  "Pero aquella mañana, Ayru vio algo raro.",
+  "El río estaba cada día más bajo. Las piedras del fondo asomaban en la orilla.",
+  "Y lo más extraño: río arriba, el agua estaba inundando la selva.",
+  "¿Qué le estaba pasando al río?",
+  "Ayru corrió a preguntar al abuelo.",
+  "El anciano lo escuchó en silencio… y señaló hacia la selva.",
+  "Cuando un río cambia, es porque algo le corta el paso.",
+  "Ayru e Inaya siguieron la orilla entre árboles gigantes.",
+  "Y entonces lo vieron.",
+  "Una enorme barrera de troncos y ramas, arrastrada por las tormentas, bloqueaba el cauce.",
+  "El agua ya no podía pasar y buscaba otro camino a través de la selva.",
+  "Toda la comunidad se puso manos a la obra.",
+  "Con cuerdas y mucho cuidado, desde la orilla, fueron apartando los troncos uno a uno.",
+  "Y de repente… el agua empezó a moverse.",
+  "Día tras día, el río recuperó su recorrido natural, y la selva dejó de inundarse.",
+  "Desde entonces, Ayru sigue bajando cada mañana a mirar el río.",
+  "Porque la naturaleza siempre avisa… solo hay que saber escucharla."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   14
+  ],
+  [
+   15
+  ],
+  [
+   16
+  ],
+  [
+   17
+  ],
+  [
+   18
+  ],
+  [
+   19
+  ],
+  [
+   20
+  ]
+ ],
+ "keywords": [
+  "amazonas",
+  "extraño",
+  "ayru",
+  "curioso",
+  "inaya",
+  "exploradora",
+  "tamu",
+  "historias",
+  "raro",
+  "bajo",
+  "piedras",
+  "inundando",
+  "selva",
+  "abuelo",
+  "silencio",
+  "señaló",
+  "paso",
+  "gigantes",
+  "vieron",
+  "barrera",
+  "troncos",
+  "tormentas",
+  "cauce",
+  "camino",
+  "comunidad",
+  "cuerdas",
+  "cuidado",
+  "moverse",
+  "natural",
+  "naturaleza",
+  "avisa",
+  "escucharla"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "extraño",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "extrano"
+  },
+  {
+   "s": 4,
+   "w": "raro",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "raro"
+  },
+  {
+   "s": 5,
+   "w": "bajo",
+   "name": "bajo"
+  },
+  {
+   "s": 5,
+   "w": "piedras",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "piedras"
+  },
+  {
+   "s": 6,
+   "w": "inundando",
+   "fx": "splash",
+   "g": 0.5,
+   "name": "inundando"
+  },
+  {
+   "s": 7,
+   "w": "río",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "q"
+  },
+  {
+   "s": 9,
+   "w": "señaló",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "senalo"
+  },
+  {
+   "s": 10,
+   "w": "paso",
+   "name": "paso"
+  },
+  {
+   "s": 12,
+   "w": "vieron",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "vieron"
+  },
+  {
+   "s": 13,
+   "w": "bloqueaba",
+   "name": "bloqueaba"
+  },
+  {
+   "s": 14,
+   "w": "camino",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "camino"
+  },
+  {
+   "s": 15,
+   "w": "obra",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "obra"
+  },
+  {
+   "s": 16,
+   "w": "troncos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "troncos"
+  },
+  {
+   "s": 17,
+   "w": "moverse",
+   "fx": "splash",
+   "g": 0.6,
+   "name": "moverse"
+  },
+  {
+   "s": 18,
+   "w": "natural",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "natural"
+  },
+  {
+   "s": 20,
+   "w": "escucharla",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "escucharla"
+  }
+ ]
+}
