@@ -1,0 +1,363 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+8%",
+ "pitch": "+0Hz",
+ "gap": 0.26,
+ "group_gap": 0.1,
+ "tail": 2.6,
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+16%",
+   "pitch": "+0Hz"
+  },
+  "D": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+0%",
+   "pitch": "-14Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+6%",
+   "pitch": "+14Hz"
+  },
+  "G": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+24%",
+   "pitch": "+6Hz"
+  }
+ },
+ "sentences": [
+  {
+   "who": "D",
+   "text": "Construí una cárcel de la que nadie podría escapar jamás."
+  },
+  {
+   "who": "N",
+   "text": "Hace años, este hombre levantó la prisión más segura del mundo… y prometió una recompensa a quien lograra salir."
+  },
+  {
+   "who": "N",
+   "text": "Muros gigantes, puertas enormes y guardias por todas partes."
+  },
+  {
+   "who": "N",
+   "text": "Todos los presos soñaban con escapar. Ninguno lo conseguía."
+  },
+  {
+   "who": "N",
+   "text": "Hasta que llegó él: bajito, mayor, con cara de despistado… y muy listo."
+  },
+  {
+   "who": "N",
+   "text": "Mientras los demás se desesperaban, él estaba tan tranquilo… chinchando al guardia."
+  },
+  {
+   "who": "P",
+   "text": "Oiga, ¿estas llaves son suyas?"
+  },
+  {
+   "who": "G",
+   "text": "¡Devuélvamelas ahora mismo!"
+  },
+  {
+   "who": "N",
+   "text": "El director se reía de él."
+  },
+  {
+   "who": "D",
+   "text": "Ese viejo no saldrá de aquí jamás."
+  },
+  {
+   "who": "N",
+   "text": "Pero una noche… la celda apareció vacía."
+  },
+  {
+   "who": "G",
+   "text": "¿¡Dónde se ha metido!?"
+  },
+  {
+   "who": "N",
+   "text": "El guardia lo buscó por todas partes: debajo de la cama, detrás de la puerta… ¡hasta en un armario!"
+  },
+  {
+   "who": "N",
+   "text": "Y a la mañana siguiente…"
+  },
+  {
+   "who": "N",
+   "text": "el preso estaba fuera, sentado en un banco… comiéndose un bocadillo."
+  },
+  {
+   "who": "N",
+   "text": "El director no podía creérselo: acababa de perder su propia apuesta."
+  },
+  {
+   "who": "P",
+   "text": "La verdad… esperaba que fuese más difícil."
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   14
+  ],
+  [
+   15
+  ],
+  [
+   16
+  ]
+ ],
+ "keywords": [
+  "cárcel",
+  "escapar",
+  "jamás",
+  "prisión",
+  "segura",
+  "recompensa",
+  "muros",
+  "gigantes",
+  "puertas",
+  "guardias",
+  "ninguno",
+  "él",
+  "bajito",
+  "despistado",
+  "pensar",
+  "tranquilo",
+  "guardia",
+  "llaves",
+  "devuélvamelas",
+  "director",
+  "viejo",
+  "noche",
+  "vacía",
+  "metido",
+  "cama",
+  "puerta",
+  "armario",
+  "mañana",
+  "fuera",
+  "banco",
+  "bocadillo",
+  "apuesta",
+  "difícil"
+ ],
+ "music": "mystery",
+ "cues": [
+  {
+   "s": 0,
+   "w": "jamás",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "jamas0"
+  },
+  {
+   "s": 1,
+   "w": "prisión",
+   "name": "prision"
+  },
+  {
+   "s": 1,
+   "w": "recompensa",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "recompensa"
+  },
+  {
+   "s": 2,
+   "w": "muros",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "muros"
+  },
+  {
+   "s": 2,
+   "w": "puertas",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "puertas"
+  },
+  {
+   "s": 2,
+   "w": "guardias",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "guardias"
+  },
+  {
+   "s": 3,
+   "w": "ninguno",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "ninguno"
+  },
+  {
+   "s": 4,
+   "w": "él",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "el"
+  },
+  {
+   "s": 4,
+   "w": "listo",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "listo"
+  },
+  {
+   "s": 5,
+   "w": "tranquilo",
+   "name": "tranquilo"
+  },
+  {
+   "s": 5,
+   "w": "guardia",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "guardia5"
+  },
+  {
+   "s": 6,
+   "w": "llaves",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "llaves"
+  },
+  {
+   "s": 7,
+   "w": "devuélvamelas",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "devuelva"
+  },
+  {
+   "s": 8,
+   "w": "reía",
+   "name": "reia"
+  },
+  {
+   "s": 10,
+   "w": "noche",
+   "name": "noche"
+  },
+  {
+   "s": 10,
+   "w": "vacía",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "vacia"
+  },
+  {
+   "s": 11,
+   "w": "metido",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "metido"
+  },
+  {
+   "s": 12,
+   "w": "cama",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "cama"
+  },
+  {
+   "s": 12,
+   "w": "puerta",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "puerta"
+  },
+  {
+   "s": 12,
+   "w": "armario",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "armario"
+  },
+  {
+   "s": 13,
+   "w": "mañana",
+   "fx": "whoosh",
+   "g": 0.4,
+   "name": "manana"
+  },
+  {
+   "s": 14,
+   "w": "banco",
+   "name": "banco"
+  },
+  {
+   "s": 14,
+   "w": "bocadillo",
+   "fx": "pop",
+   "g": 0.4,
+   "name": "bocadillo"
+  },
+  {
+   "s": 15,
+   "w": "creérselo",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "creer"
+  },
+  {
+   "s": 15,
+   "w": "apuesta",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "apuesta"
+  },
+  {
+   "s": 16,
+   "w": "difícil",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "dificil"
+  }
+ ]
+}

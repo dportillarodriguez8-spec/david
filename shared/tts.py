@@ -6,8 +6,11 @@ PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 proj = sys.argv[1]; cfg = json.load(open(f"{proj}/script.json"))
 async def main():
     out = []
+    roles = cfg.get("roles", {})
     for i, s in enumerate(cfg["sentences"]):
-        c = edge_tts.Communicate(s, cfg.get("voice", "es-MX-JorgeNeural"), rate=cfg.get("rate", "+6%"), pitch=cfg.get("pitch", "+2Hz"), boundary="WordBoundary", proxy=PROXY)
+        r = {}
+        if isinstance(s, dict): r = roles.get(s.get("who", ""), {}); s = s["text"]
+        c = edge_tts.Communicate(s, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
         words = []
         with open(f"{proj}/public/s{i}.mp3", "wb") as f:
             async for ch in c.stream():

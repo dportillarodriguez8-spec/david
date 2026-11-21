@@ -44,6 +44,10 @@ kick = np.sin(2*np.pi*(50+90*np.exp(-tk*30))*tk)*np.exp(-tk*9)
 clap = rng.standard_normal(int(0.18*SR))*env(int(0.18*SR),0.001,0.05); clap = clap-lp(clap,900)
 hat = rng.standard_normal(int(0.05*SR)); hat = (hat-lp(hat,6000))*env(len(hat),0.0005,0.012)
 chords = [[60,64,67],[55,59,62,67],[57,60,64],[53,57,60,65]]; roots = [36,43,45,41]
+MYST = cfg.get("music") == "mystery"
+if MYST:
+    beat = 60/96; bar = 4*beat
+    chords = [[57,60,64],[50,53,57],[52,56,59],[57,60,64]]; roots = [33,38,40,33]
 def pluck(f, dur, d=0.35):
     n = int(dur*SR); tt = np.arange(n)/SR
     return ((2*((tt*f) % 1)-1)*0.5 + np.sin(2*np.pi*f*tt)*0.5)*env(n,0.004,d)
@@ -51,12 +55,18 @@ for b in range(int(TOTAL/bar)+1):
     t0 = b*bar; ch = chords[b%4]; r = roots[b%4]
     for q in range(4):
         tq = t0+q*beat
-        if q in (0,2): add(music, kick, tq, 0.8)
-        if q in (1,3): add(music, clap, tq, 0.3)
+        if q in ((0,) if MYST else (0,2)): add(music, kick, tq, 0.55 if MYST else 0.8)
+        if q in (1,3) and not MYST: add(music, clap, tq, 0.3)
         add(music, hat, tq+beat/2, 0.16); add(music, hat, tq, 0.08)
         add(music, pluck(note(r), beat*0.9, 0.18), tq, 0.33)
-    for off in (0, 1.5, 2.5, 3.5):
-        for m in ch: add(music, pluck(note(m+12), beat*1.2, 0.22), t0+off*beat, 0.065)
+    if MYST:
+        # pizzicato travieso en corcheas, saltando por el acorde
+        for j in range(8):
+            m = ch[(j * 2) % len(ch)] + (12 if j % 4 == 3 else 0)
+            add(music, pluck(note(m+12), beat*0.4, 0.07), t0+j*beat/2, 0.11 if j % 2 == 0 else 0.07)
+    else:
+        for off in (0, 1.5, 2.5, 3.5):
+            for m in ch: add(music, pluck(note(m+12), beat*1.2, 0.22), t0+off*beat, 0.065)
     if b % 2 == 1:
         for j, off in enumerate((0, 0.5, 1, 2, 2.5, 3)):
             m = ch[j % len(ch)] + 24; n = int(0.25*SR)
