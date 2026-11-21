@@ -1,6 +1,6 @@
 {
- "rate": "+0%",
- "pitch": "-2Hz",
+ "rate": "+10%",
+ "pitch": "+4Hz",
  "gap": 0.3,
  "group_gap": 0.12,
  "tail": 2.2,
@@ -233,5 +233,6 @@
    "g": 0.35,
    "name": "escucharla"
   }
- ]
+ ],
+ "voice": "es-US-AlonsoNeural"
 }
