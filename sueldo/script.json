@@ -1,0 +1,316 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.6,
+ "group_gap": 0.12,
+ "tail": 3.6,
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "-4%",
+   "pitch": "+2Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+8%",
+   "pitch": "-8Hz"
+  },
+  "M": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+0%",
+   "pitch": "-16Hz"
+  },
+  "C": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+16%",
+   "pitch": "+12Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "mystery",
+  "comic",
+  "comic",
+  "happy",
+  "happy",
+  "happy",
+  "comic",
+  "happy",
+  "comic",
+  "happy",
+  "epic",
+  "comic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "N",
+   "text": "¡Este hombre cobra un millón de euros al año por proteger a un multimillonario!"
+  },
+  {
+   "who": "N",
+   "text": "Pero… ¿sabes cuánto gana realmente cada segundo?"
+  },
+  {
+   "who": "N",
+   "text": "En un segundo gana aproximadamente tres céntimos."
+  },
+  {
+   "who": "C",
+   "text": "¿Tres céntimos? ¡Eso no da ni para un chicle!"
+  },
+  {
+   "who": "N",
+   "text": "En un minuto gana un euro con noventa."
+  },
+  {
+   "who": "N",
+   "text": "En una hora… aproximadamente ciento catorce euros."
+  },
+  {
+   "who": "N",
+   "text": "En un día, unos dos mil setecientos cuarenta euros."
+  },
+  {
+   "who": "P",
+   "text": "¡Espera! Si te está sorprendiendo este sueldo, ¡dale like y suscríbete!"
+  },
+  {
+   "who": "N",
+   "text": "En una semana… ¡unos diecinueve mil ciento setenta y ocho euros!"
+  },
+  {
+   "who": "M",
+   "text": "¡¿Cuánto?!"
+  },
+  {
+   "who": "N",
+   "text": "En un mes, aproximadamente ochenta y tres mil trescientos treinta y tres euros."
+  },
+  {
+   "who": "N",
+   "text": "Y después de trescientos sesenta y cinco días… ¡un millón de euros!"
+  },
+  {
+   "who": "M",
+   "text": "¿Y tú nunca descansas?"
+  },
+  {
+   "who": "P",
+   "text": "¡Por ese sueldo, ni parpadeo!"
+  },
+  {
+   "who": "N",
+   "text": "¿Qué trabajo quieres que calculemos después?"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   14
+  ]
+ ],
+ "keywords": [
+  "millón",
+  "euros",
+  "año",
+  "multimillonario",
+  "segundo",
+  "tres",
+  "céntimos",
+  "chicle",
+  "minuto",
+  "noventa",
+  "hora",
+  "ciento",
+  "catorce",
+  "día",
+  "setecientos",
+  "cuarenta",
+  "espera",
+  "like",
+  "suscríbete",
+  "semana",
+  "diecinueve",
+  "setenta",
+  "ocho",
+  "cuánto",
+  "mes",
+  "ochenta",
+  "trescientos",
+  "treinta",
+  "sesenta",
+  "cinco",
+  "días",
+  "descansas",
+  "sueldo",
+  "parpadeo",
+  "trabajo"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "millón",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "millon0"
+  },
+  {
+   "s": 1,
+   "w": "segundo",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "seg1"
+  },
+  {
+   "s": 2,
+   "w": "tres",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "tres"
+  },
+  {
+   "s": 3,
+   "w": "chicle",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "chicle"
+  },
+  {
+   "s": 4,
+   "w": "noventa",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "minuto"
+  },
+  {
+   "s": 5,
+   "w": "catorce",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "hora"
+  },
+  {
+   "s": 6,
+   "w": "cuarenta",
+   "fx": "clink",
+   "g": 0.55,
+   "name": "dia"
+  },
+  {
+   "s": 7,
+   "w": "espera",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "espera"
+  },
+  {
+   "s": 7,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.5,
+   "name": "like"
+  },
+  {
+   "s": 7,
+   "w": "suscríbete",
+   "fx": "ding",
+   "g": 0.45,
+   "name": "suscr"
+  },
+  {
+   "s": 8,
+   "w": "ocho",
+   "fx": "clink",
+   "g": 0.55,
+   "name": "semana"
+  },
+  {
+   "s": 9,
+   "w": "cuánto",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "cuanto"
+  },
+  {
+   "s": 10,
+   "w": "tres",
+   "nth": 1,
+   "fx": "clink",
+   "g": 0.55,
+   "name": "mes"
+  },
+  {
+   "s": 11,
+   "w": "días",
+   "name": "dias"
+  },
+  {
+   "s": 11,
+   "w": "millón",
+   "fx": "boom",
+   "g": 0.55,
+   "name": "anio"
+  },
+  {
+   "s": 12,
+   "w": "descansas",
+   "name": "descansas"
+  },
+  {
+   "s": 13,
+   "w": "parpadeo",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "parpadeo"
+  },
+  {
+   "s": 14,
+   "w": "después",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "despues"
+  }
+ ]
+}
