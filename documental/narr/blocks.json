@@ -1,0 +1,937 @@
+[
+ {
+  "story": 0,
+  "t0": "0:00",
+  "t1": "0:07",
+  "planos": [],
+  "reg": "MISTERIO",
+  "text": [
+   "¿Qué harías… / si la montaña que ves cada mañana desde tu ventana / empezara a humear? ‖"
+  ]
+ },
+ {
+  "story": 0,
+  "t0": "0:07",
+  "t1": "0:20",
+  "planos": [],
+  "reg": "TENSIÓN",
+  "text": [
+   "Un barco que no podía hundirse. / Un gigante del aire que ardió en segundos. / Un lago que, en una sola noche, / dejó en silencio varios pueblos."
+  ]
+ },
+ {
+  "story": 0,
+  "t0": "0:20",
+  "t1": "0:42",
+  "planos": [],
+  "reg": "MISTERIO",
+  "text": [
+   "¿Cómo sobrevivió un hombre a una nube ardiente que arrasó una ciudad entera… / gracias a estar encerrado en una celda? ‖",
+   "¿Qué escondían dos barcos perdidos en el Ártico durante más de 160 años? ‖",
+   "¿Y qué tienen en común todas estas tragedias… / que todavía hoy nos protege? ‖ ‖"
+  ]
+ },
+ {
+  "story": 0,
+  "t0": "0:42",
+  "t1": "1:00",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Diez historias reales. / Ninguna es una leyenda. / Y cuando algo no esté claro… te lo diré."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "1:03",
+  "t1": "1:15",
+  "planos": [
+   "1.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Durante más de 1.600 años, nadie supo que bajo aquellos campos dormía una ciudad entera. / Con sus calles, sus panaderías… / y su gente. ‖"
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "1:15",
+  "t1": "1:38",
+  "planos": [
+   "1.2",
+   "1.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Pompeya era una próspera ciudad romana junto a la bahía de Nápoles. / Sobre ella se alzaba el Vesubio: una montaña verde, cubierta de viñedos. / Para sus habitantes era solo eso… una montaña. / Hasta el año 79 después de Cristo."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "1:38",
+  "t1": "2:00",
+  "planos": [
+   "1.4",
+   "1.5"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Lo sabemos gracias a un testigo: Plinio el Joven, que tenía entonces unos diecisiete años y lo vio desde Miseno, al otro lado de la bahía. / En una carta al historiador Tácito describió una nube enorme que se alzaba como un pino: / un tronco altísimo / que se abría en ramas."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "2:00",
+  "t1": "2:28",
+  "planos": [
+   "1.6"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "Durante horas cayó piedra pómez. / Los tejados cedían bajo el peso. / Muchos huyeron. / Otros se refugiaron en sus casas, esperando que pasara. / Y entonces llegaron las corrientes piroclásticas: / nubes de gas y ceniza ardiente que bajaban por la ladera / a una velocidad imposible de esquivar. ‖ ‖"
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "2:28",
+  "t1": "2:40",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Su tío, el almirante y naturalista Plinio el Viejo, murió en la costa de Estabia, intentando acercarse con sus barcos para rescatar a la gente."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "2:40",
+  "t1": "3:05",
+  "planos": [
+   "1.7",
+   "1.8"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Las excavaciones empezaron en 1748. / En 1863, el arqueólogo Giuseppe Fiorelli tuvo una idea: / rellenar con yeso los huecos que los cuerpos habían dejado en la ceniza endurecida. / Así se recuperó la última postura de quienes no pudieron escapar."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "3:05",
+  "t1": "3:18",
+  "planos": [
+   "1.9"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Incluso la fecha sigue en debate. / Durante siglos se dijo el 24 de agosto. / Pero en 2018 apareció una inscripción a carboncillo que apunta a que la erupción ocurrió en otoño."
+  ]
+ },
+ {
+  "story": 1,
+  "t0": "3:18",
+  "t1": "3:30",
+  "planos": [
+   "1.10"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Hoy, cientos de miles de personas viven a la sombra del Vesubio. ‖ / Diecinueve siglos después de Pompeya, otros estaban convencidos de algo parecido: / de haber construido / un barco imposible de hundir."
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "3:33",
+  "t1": "3:48",
+  "planos": [
+   "2.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Era el barco más grande del mundo. / Llevaba a algunas de las personas más ricas del planeta… / y a cientos de familias que buscaban una vida nueva. / Necesitó solo cinco días para entrar en la historia."
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "3:48",
+  "t1": "4:15",
+  "planos": [
+   "2.2",
+   "2.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El RMS Titanic zarpó de Southampton el 10 de abril de 1912. / A bordo viajaban unas 2.200 personas. / Llevaba 20 botes salvavidas, / con espacio para menos de 1.200. / Y cumplía la ley de la época. ‖"
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "4:15",
+  "t1": "4:35",
+  "planos": [
+   "2.4",
+   "2.5"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Ese domingo, el barco recibió varios avisos de hielo por radio. / Navegaba a unos 22 nudos, casi a su velocidad máxima, / en una noche sin luna y con el mar tan en calma que no había olas rompiendo en la base de los icebergs."
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "4:35",
+  "t1": "5:00",
+  "planos": [
+   "2.6"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "A las 23:40 del 14 de abril, los vigías vieron una masa oscura justo delante. / Giro a babor. / No bastó. / El hielo abrió brechas en varios compartimentos a la vez. / El diseño podía soportar algunos inundados… / no tantos. ‖ ‖"
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "5:00",
+  "t1": "5:20",
+  "planos": [
+   "2.7"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "A las 2:20 de la madrugada, el Titanic desapareció bajo el agua. / Murieron más de 1.500 personas. / El Carpathia, que acudió a toda máquina, rescató a unos 700 supervivientes."
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "5:20",
+  "t1": "5:45",
+  "planos": [
+   "2.8",
+   "2.10"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Las investigaciones de Estados Unidos y del Reino Unido cambiaron las reglas del mar. / En 1914 se firmó el convenio SOLAS: botes para todos / y radio vigilada las 24 horas. / Y nació la Patrulla Internacional del Hielo, que todavía hoy vigila el Atlántico Norte."
+  ]
+ },
+ {
+  "story": 2,
+  "t0": "5:45",
+  "t1": "6:00",
+  "planos": [],
+  "reg": "MISTERIO",
+  "text": [
+   "El Titanic fue el gigante del mar. / Veinticinco años después, otro gigante dominaba el cielo. / Y su final… / quedó grabado ante las cámaras."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "6:03",
+  "t1": "6:18",
+  "planos": [
+   "3.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Medía 245 metros. / Más que tres aviones jumbo en fila. / Y en unos treinta segundos… / desapareció."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "6:18",
+  "t1": "6:45",
+  "planos": [
+   "3.2",
+   "3.4"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El LZ 129 Hindenburg era el orgullo de la aviación alemana: / un hotel volante que cruzaba el Atlántico en unos dos días y medio, con comedor, salón y paseo con ventanales. / Flotaba gracias a hidrógeno: / el gas más ligero que existe… / y uno de los más inflamables."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "6:45",
+  "t1": "7:05",
+  "planos": [
+   "3.5"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El 6 de mayo de 1937 llegaba a Lakehurst, en Nueva Jersey, con horas de retraso por las tormentas. / A las 19:25, durante la maniobra de amarre, / alguien vio una llama en la parte trasera."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "7:05",
+  "t1": "7:20",
+  "planos": [
+   "3.6",
+   "3.7"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "En unos 30 segundos, el fuego recorrió el dirigible de punta a punta. ‖ ‖"
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "7:20",
+  "t1": "7:40",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Iban a bordo 97 personas. / Murieron 36: 35 a bordo y un trabajador de tierra. / Pero, aunque cueste creerlo viendo estas imágenes, / la mayoría sobrevivió."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "7:40",
+  "t1": "8:05",
+  "planos": [
+   "3.8"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "La causa más aceptada es que una chispa de electricidad estática encendió hidrógeno que se estaba escapando. / Otras teorías, como la de un revestimiento inflamable o la de un sabotaje, se han debatido durante décadas, pero nunca se han demostrado."
+  ]
+ },
+ {
+  "story": 3,
+  "t0": "8:05",
+  "t1": "8:30",
+  "planos": [
+   "3.9"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Las imágenes recorrieron los cines del mundo, y la era de los grandes dirigibles de pasajeros terminó con ellas. ‖ / El Hindenburg ardió ante cientos de testigos. / Pero hay tragedias que no hacen ruido… / y que nadie ve llegar."
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "8:33",
+  "t1": "8:48",
+  "planos": [
+   "4.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Imagina despertar… / y descubrir que tu pueblo se ha quedado en silencio. / Sin fuego. Sin agua. Sin temblores. / Solo… silencio. ‖"
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "8:48",
+  "t1": "9:15",
+  "planos": [
+   "4.2",
+   "4.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El lago Nyos, en el noroeste de Camerún, ocupa el cráter de un antiguo volcán. / Desde las profundidades, el magma libera dióxido de carbono que se va disolviendo en el agua del fondo. / Como el gas de una botella de refresco… cerrada."
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "9:15",
+  "t1": "9:40",
+  "planos": [
+   "4.4"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "La noche del 21 de agosto de 1986, el gas atrapado escapó de golpe. / Una nube de dióxido de carbono, más pesada que el aire, / descendió en silencio por los valles / y desplazó el oxígeno. ‖ ‖"
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "9:40",
+  "t1": "9:58",
+  "planos": [
+   "4.5"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Murieron alrededor de 1.700 personas y miles de animales, / en aldeas situadas hasta a más de veinte kilómetros del lago."
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "9:58",
+  "t1": "10:30",
+  "planos": [
+   "4.6"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Los científicos lo llamaron erupción límnica, un fenómeno rarísimo. / Dos años antes, en el cercano lago Monoun, algo parecido había causado 37 víctimas. / Qué hizo que el gas escapara aquella noche, / si un desprendimiento, el agua fría de la lluvia o un pequeño temblor, / todavía se discute."
+  ]
+ },
+ {
+  "story": 4,
+  "t0": "10:30",
+  "t1": "11:00",
+  "planos": [
+   "4.7"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Desde 2001, unas tuberías extraen poco a poco el gas del fondo: / una fuente de agua que, cada día, evita que la historia se repita. ‖ / En Nyos, la amenaza era invisible. / En el Caribe, en cambio, la montaña llevaba semanas avisando. / Y casi nadie se marchó."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "11:03",
+  "t1": "11:18",
+  "planos": [
+   "5.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "En pocos minutos, una ciudad de casi 30.000 habitantes quedó prácticamente sin supervivientes. / Uno de los pocos que vivió para contarlo / estaba en una celda. ‖"
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "11:18",
+  "t1": "11:48",
+  "planos": [
+   "5.2",
+   "5.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Saint-Pierre, en la isla de Martinica, era la capital económica del Caribe francés: la llamaban la «París del Caribe». / Desde finales de abril de 1902, el monte Pelée lanzaba ceniza, olía a azufre y retumbaba. / El 5 de mayo, una avalancha de lodo arrasó un ingenio azucarero cerca de la costa."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "11:48",
+  "t1": "12:05",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Aun así, una comisión local concluyó que la ciudad no corría peligro inmediato. / Muchos vecinos de los alrededores incluso se refugiaron en ella. / Por qué no se evacuó a tiempo / es algo que los historiadores todavía debaten."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "12:05",
+  "t1": "12:25",
+  "planos": [
+   "5.4",
+   "5.5"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "El 8 de mayo, hacia las ocho de la mañana, / una nube de gas y ceniza incandescente se desprendió del volcán. / Bajó por la ladera / y en uno o dos minutos alcanzó la ciudad / y el puerto. ‖ ‖"
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "12:25",
+  "t1": "12:38",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Murieron unas 28.000 personas. / Fue el desastre volcánico más mortífero del siglo XX."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "12:38",
+  "t1": "13:05",
+  "planos": [
+   "5.6",
+   "5.7"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Uno de los pocos supervivientes fue Ludger Sylbaris, un preso encerrado en una celda de muros gruesos, casi sin ventilación. / Sufrió quemaduras graves… / pero sobrevivió. / Años después recorrió Estados Unidos con el circo Barnum & Bailey contando su historia."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "13:05",
+  "t1": "13:18",
+  "planos": [
+   "5.8"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El geólogo Alfred Lacroix estudió el desastre y popularizó el término nube ardiente. / Un fenómeno de la misma familia que el que sepultó Pompeya."
+  ]
+ },
+ {
+  "story": 5,
+  "t0": "13:18",
+  "t1": "13:30",
+  "planos": [
+   "5.9"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "A veces la nube viene de una montaña. ‖ / Y a veces… / la fabricamos nosotros mismos."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "13:33",
+  "t1": "13:48",
+  "planos": [
+   "6.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Durante cinco días, una de las mayores ciudades del mundo… / desapareció. / Sin explosiones. Sin tormentas. / Solo niebla."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "13:48",
+  "t1": "14:10",
+  "planos": [],
+  "reg": "MISTERIO",
+  "text": [
+   "Y antes de seguir, una pista: / las dos naves perdidas del Ártico de las que te hablé al principio / todavía nos esperan. / Llegaremos a ellas."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "14:10",
+  "t1": "14:35",
+  "planos": [
+   "6.2",
+   "6.4"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Londres, 5 de diciembre de 1952. / Hacía frío, y millones de hogares quemaban carbón, como también las fábricas y las centrales eléctricas de la ciudad. / Un anticiclón detuvo el viento. / Y una inversión térmica, una capa de aire cálido encima de una de aire frío, / atrapó el humo pegado al suelo, como una tapadera."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "14:35",
+  "t1": "15:00",
+  "planos": [
+   "6.5"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "La niebla se volvió amarilla y espesa. / En algunas calles, la gente no se veía los pies. / Los autobuses avanzaban guiados por personas a pie. / Se suspendieron funciones porque el público no veía el escenario. / Y los hospitales empezaron a llenarse. ‖ ‖"
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "15:00",
+  "t1": "15:30",
+  "planos": [
+   "6.6"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Al principio se calculó que habían muerto unas 4.000 personas más de lo normal. / En 2001, un nuevo estudio revisó los datos de los meses siguientes y elevó la estimación a unas 12.000. / No todos los investigadores coinciden: en su día, parte de esas muertes se atribuyó a la gripe. / Pero todos coinciden en algo: / fue uno de los peores episodios de contaminación de la historia."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "15:30",
+  "t1": "15:48",
+  "planos": [
+   "6.7"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "La consecuencia fue histórica. / En 1956, el Reino Unido aprobó la Ley de Aire Limpio, que creó zonas sin humo y cambió la forma de calentar las casas."
+  ]
+ },
+ {
+  "story": 6,
+  "t0": "15:48",
+  "t1": "16:00",
+  "planos": [
+   "6.8"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Hay leyes que nacen del aire que respiramos. ‖ / Y otras… / de una puerta cerrada con llave."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "16:03",
+  "t1": "16:18",
+  "planos": [
+   "7.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Era sábado por la tarde. / Faltaban minutos para salir del trabajo. / Y en menos de media hora, este edificio cambió la vida laboral de millones de personas."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "16:18",
+  "t1": "16:45",
+  "planos": [
+   "7.2",
+   "7.4"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Nueva York, 25 de marzo de 1911. / En las plantas octava, novena y décima del edificio Asch funcionaba la Triangle Shirtwaist Company, un taller de blusas. / Trabajaban allí unas 500 personas: / en su mayoría mujeres jóvenes inmigrantes, muchas judías e italianas, / algunas de apenas 14 años."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "16:45",
+  "t1": "17:15",
+  "planos": [
+   "7.5"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "Hacia las 16:40, el fuego prendió en la octava planta, probablemente en un cubo de retales. / Se extendió muy rápido. / En la novena, una de las puertas estaba cerrada con llave. / La escalera de incendios exterior se derrumbó. / Y las escaleras de los bomberos / no llegaban tan alto. ‖ ‖"
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "17:15",
+  "t1": "17:30",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Murieron 146 personas: / 123 mujeres y 23 hombres."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "17:30",
+  "t1": "17:55",
+  "planos": [
+   "7.6",
+   "7.7"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Los dueños fueron juzgados por homicidio… / y absueltos. / Pero la indignación llenó las calles. / Decenas de miles de personas acompañaron el cortejo en memoria de las víctimas."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "17:55",
+  "t1": "18:18",
+  "planos": [
+   "7.8",
+   "7.9"
+  ],
+  "reg": "REFLEXIÓN",
+  "text": [
+   "Nueva York creó una comisión que impulsó decenas de leyes: / salidas de emergencia, puertas que abren hacia fuera, rociadores, inspecciones. / Una testigo de aquel incendio, Frances Perkins, llegaría a ser la primera mujer en el Gabinete de Estados Unidos, como secretaria de Trabajo."
+  ]
+ },
+ {
+  "story": 7,
+  "t0": "18:18",
+  "t1": "18:30",
+  "planos": [],
+  "reg": "MISTERIO",
+  "text": [
+   "Setenta años después, en el otro extremo del país, / una montaña empezó a hincharse… / como si respirara."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "18:33",
+  "t1": "18:48",
+  "planos": [
+   "8.1",
+   "8.2"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Esta montaña perfecta perdió en un instante unos 400 metros de altura. ‖ / Así se veía… antes."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "18:48",
+  "t1": "19:15",
+  "planos": [
+   "8.3",
+   "8.4"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Estado de Washington, marzo de 1980. / El monte Santa Helena despertó tras más de un siglo de calma. / Primero, terremotos. / Después, explosiones de vapor. / Y algo inquietante: la ladera norte se hinchaba como un globo, / hasta metro y medio al día. / Se cerró la zona."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "19:15",
+  "t1": "19:35",
+  "planos": [
+   "8.5",
+   "8.6"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Un joven vulcanólogo, David Johnston, vigilaba la montaña desde un puesto a unos diez kilómetros. / Y en la orilla del lago Spirit, Harry R. Truman, de 83 años, se negaba a abandonar el albergue donde había vivido medio siglo."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "19:35",
+  "t1": "20:00",
+  "planos": [
+   "8.7"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "Domingo, 18 de mayo. 8:32 de la mañana. / Un terremoto de magnitud 5,1 desprendió toda la ladera norte: / el mayor deslizamiento de tierra jamás registrado. / Sin ese tapón, el volcán estalló… / de lado. ‖ ‖"
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "20:00",
+  "t1": "20:20",
+  "planos": [],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Johnston alcanzó a transmitir por radio: / «¡Vancouver, Vancouver! ¡Ya está aquí!». / Murieron 57 personas. / Entre ellas, él… / y Harry Truman."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "20:20",
+  "t1": "20:45",
+  "planos": [
+   "8.8"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "La explosión derribó unos 600 kilómetros cuadrados de bosque, como si fueran cerillas. / Pero Santa Helena se convirtió también en uno de los volcanes mejor estudiados del mundo, / y cambió para siempre la forma de vigilar volcanes y decidir evacuaciones."
+  ]
+ },
+ {
+  "story": 8,
+  "t0": "20:45",
+  "t1": "21:00",
+  "planos": [
+   "8.9"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Santa Helena tuvo testigos, sismógrafos y cámaras. / Pero hubo una tragedia que, durante más de un siglo, / solo dejó preguntas."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "21:03",
+  "t1": "21:18",
+  "planos": [
+   "9.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Dos de los barcos mejor equipados de su tiempo. / Comida para tres años. / 129 hombres. ‖ / Ninguno volvió."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "21:18",
+  "t1": "21:48",
+  "planos": [
+   "9.2",
+   "9.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "El 19 de mayo de 1845, Sir John Franklin zarpó de Inglaterra con el HMS Erebus y el HMS Terror. / Su misión: encontrar el Paso del Noroeste, la ruta que une el Atlántico y el Pacífico por el norte de América, que buscaban los navegantes desde hacía siglos. / Llevaban calefacción, una biblioteca y miles de latas de conserva."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "21:48",
+  "t1": "22:05",
+  "planos": [
+   "9.4"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Ese verano, unos balleneros los vieron en la bahía de Baffin, esperando a que se abriera el hielo. / Fue la última vez que alguien los vio. ‖ ‖"
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "22:05",
+  "t1": "22:40",
+  "planos": [
+   "9.5"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Durante años, nadie supo nada. / Hasta que, en 1859, una expedición encontró una nota escondida bajo un montón de piedras. / En los márgenes, otra mano había añadido el final de la historia: / los barcos llevaban atrapados en el hielo desde septiembre de 1846. / Franklin había muerto el 11 de junio de 1847. / Y el 22 de abril de 1848, los 105 supervivientes abandonaron los barcos / para intentar sobrevivir a pie."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "22:40",
+  "t1": "22:55",
+  "planos": [
+   "9.6"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "Caminaron hacia el sur, / por uno de los lugares más hostiles del planeta. / Ninguno llegó. ‖ ‖"
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "22:55",
+  "t1": "23:20",
+  "planos": [
+   "9.7",
+   "9.8"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Las primeras pistas fueron tres tumbas en la isla Beechey. / En 1854, el explorador John Rae recogió testimonios de los inuit: / habían visto a hombres blancos agotados y hambrientos caminando hacia el sur. / Los análisis de algunos restos confirmarían después que los últimos supervivientes vivieron situaciones extremas."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "23:20",
+  "t1": "23:45",
+  "planos": [
+   "9.9"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Durante más de 160 años, los barcos fueron un misterio. / En 2014, Parks Canada, guiada en parte por la tradición oral inuit, encontró el Erebus. / En 2016 apareció el Terror, tan bien conservado que aún había platos en sus estantes."
+  ]
+ },
+ {
+  "story": 9,
+  "t0": "23:45",
+  "t1": "24:00",
+  "planos": [
+   "9.10"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Franklin perdió a sus hombres en el lugar más remoto del planeta. / La última historia no ocurrió en un solo lugar. ‖ / Ocurrió en todo el mundo a la vez."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "24:03",
+  "t1": "24:18",
+  "planos": [
+   "10.1"
+  ],
+  "reg": "MISTERIO",
+  "text": [
+   "Esta tragedia no la provocó un volcán. / Ni el hielo. / Ni el fuego. / La causó algo invisible… / y mató a más personas que la guerra que se estaba librando."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "24:18",
+  "t1": "24:45",
+  "planos": [
+   "10.2"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "1918. / La Primera Guerra Mundial movía a millones de soldados en barcos y trenes. / Y con ellos viajó un virus de la gripe especialmente agresivo. / Uno de los primeros brotes documentados se registró en marzo en un campamento militar de Kansas. / En pocos meses, había llegado a casi todos los rincones del planeta."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "24:45",
+  "t1": "25:10",
+  "planos": [
+   "10.3"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "La llamaron «gripe española». / Pero no empezó en España. / España era neutral, su prensa no estaba censurada / y fue de los primeros países en hablar abiertamente de la epidemia. / Su origen exacto… sigue siendo desconocido."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "25:10",
+  "t1": "25:35",
+  "planos": [
+   "10.4",
+   "10.6"
+  ],
+  "reg": "TENSIÓN",
+  "text": [
+   "Llegó en oleadas. / La segunda, en el otoño de 1918, fue la más mortífera. / Cerraron escuelas, teatros e iglesias. / Se impusieron mascarillas. / Y tenía algo desconcertante: / golpeaba con dureza a adultos jóvenes y sanos. ‖ ‖"
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "25:35",
+  "t1": "26:00",
+  "planos": [
+   "10.7"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Se calcula que se infectó un tercio de la humanidad: unos 500 millones de personas. / Los Centros para el Control de Enfermedades de Estados Unidos estiman al menos 50 millones de muertes. / Otras estimaciones van de 17 a 100 millones, / porque en gran parte del mundo / nadie pudo contar a los muertos."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "26:00",
+  "t1": "26:25",
+  "planos": [
+   "10.8",
+   "10.9"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Durante casi un siglo, nadie supo exactamente qué virus fue. / En 2005, unos científicos lograron reconstruirlo a partir de muestras conservadas, / algunas recuperadas del suelo helado de Alaska. / Era un virus de gripe A, subtipo H1N1."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "26:25",
+  "t1": "26:55",
+  "planos": [
+   "10.10"
+  ],
+  "reg": "REFLEXIÓN",
+  "text": [
+   "Diez tragedias. Diez lugares. / Y una pregunta que dejamos pendiente al principio: / ¿qué tienen en común? ‖ / Que de cada una aprendimos algo. / Botes salvavidas para todos. / Puertas de emergencia que no se cierran con llave. / Aire más limpio. / Volcanes vigilados y lagos desgasificados. / Sistemas para detectar epidemias. / Muchas de las normas que hoy damos por normales / nacieron de estas historias."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "26:55",
+  "t1": "27:15",
+  "planos": [
+   "10.11"
+  ],
+  "reg": "REFLEXIÓN",
+  "text": [
+   "Detrás de cada cifra hubo personas que esa mañana pensaban que sería un día normal. ‖ / Recordarlas… / es también una forma de protegernos."
+  ]
+ },
+ {
+  "story": 10,
+  "t0": "27:15",
+  "t1": "27:30",
+  "planos": [
+   "10.12"
+  ],
+  "reg": "DOCUMENTAL",
+  "text": [
+   "Si este documental te ha hecho pensar, suscríbete y activa la campana: / hay muchas más historias reales esperando ser contadas. / Y cuéntame en los comentarios / cuál de estas diez no conocías."
+  ]
+ }
+]
