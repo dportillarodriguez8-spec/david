@@ -215,7 +215,8 @@ for c in cfg.get("cues", []):
     if c.get("name"): ev[c["name"]] = round(tt, 3)
     if c.get("fx"): add(sfx, FX[c["fx"]](), tt, c.get("g", 0.5))
 add(sfx, boom(), 0.0, 0.45); add(sfx, pop(), 0.05, 0.35)
-for k in range(1, len(scenes)): add(sfx, whoosh(), scenes[k]["start"]-0.15, 0.42)
+if cfg.get("scene_whoosh", True):
+    for k in range(1, len(scenes)): add(sfx, whoosh(), scenes[k]["start"]-0.15, 0.42)
 mix = voice*1.0 + music*0.9 + sfx*0.8
 mix = mix/np.max(np.abs(mix))*0.95
 tmp = f"{proj}/mix.f32"; np.stack([mix,mix],1).astype(np.float32).tofile(tmp)

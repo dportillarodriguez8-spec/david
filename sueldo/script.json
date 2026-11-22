@@ -5,9 +5,9 @@
  "tail": 2.8,
  "roles": {
   "N": {
-   "voice": "es-ES-AlvaroNeural",
-   "rate": "+14%",
-   "pitch": "+2Hz"
+   "voice": "es-ES-XimenaNeural",
+   "rate": "+12%",
+   "pitch": "+0Hz"
   },
   "P": {
    "voice": "es-ES-AlvaroNeural",
@@ -312,5 +312,6 @@
    "g": 0.35,
    "name": "despues"
   }
- ]
+ ],
+ "scene_whoosh": false
 }
