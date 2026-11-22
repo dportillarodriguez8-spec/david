@@ -1,0 +1,359 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.26,
+ "group_gap": 0.08,
+ "tail": 2.3,
+ "scene_whoosh": false,
+ "roles": {
+  "C": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+28%",
+   "pitch": "-4Hz"
+  },
+  "E": {
+   "voice": "es-ES-XimenaNeural",
+   "rate": "+24%",
+   "pitch": "+0Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "comic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "E",
+   "text": "¡Madre mía! ¡El volcán está entrando en erupción!"
+  },
+  {
+   "who": "E",
+   "text": "Pero… ¿por qué la lava baja tan despacio? ¡Parece que va a cámara lenta!"
+  },
+  {
+   "who": "C",
+   "text": "¡Buena pregunta! Para entenderlo, hay que mirar dentro del volcán."
+  },
+  {
+   "who": "C",
+   "text": "A muchos kilómetros bajo tierra, el calor es tan intenso que parte de la roca se funde: eso es el magma."
+  },
+  {
+   "who": "C",
+   "text": "Como es menos denso que la roca que lo rodea, sube poco a poco y se acumula en la cámara magmática."
+  },
+  {
+   "who": "C",
+   "text": "Cuando la presión es enorme… ¡sale a la superficie! Y desde ese momento, se llama lava."
+  },
+  {
+   "who": "E",
+   "text": "¡Espera! Dale like si te está gustando. ¿Y por qué no corre como el agua?"
+  },
+  {
+   "who": "C",
+   "text": "Por la viscosidad. La lava es roca fundida, miles de veces más espesa que el agua."
+  },
+  {
+   "who": "C",
+   "text": "Cuanta más sílice tiene, más espesa es: la basáltica fluye como miel caliente, y la rica en sílice, como pasta de dientes."
+  },
+  {
+   "who": "C",
+   "text": "Además, al tocar el aire y el suelo se enfría y forma una costra que la frena todavía más."
+  },
+  {
+   "who": "C",
+   "text": "Por eso, muchas coladas avanzan más despacio que una persona caminando."
+  },
+  {
+   "who": "E",
+   "text": "¡O sea, que podría escapar andando!"
+  },
+  {
+   "who": "C",
+   "text": "Sí, ¡pero ni se te ocurra acercarte! ¿Qué fenómeno quieres que expliquemos? ¡Suscríbete!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ]
+ ],
+ "keywords": [
+  "volcán",
+  "erupción",
+  "lava",
+  "despacio",
+  "lenta",
+  "dentro",
+  "kilómetros",
+  "calor",
+  "roca",
+  "funde",
+  "magma",
+  "denso",
+  "sube",
+  "cámara",
+  "presión",
+  "superficie",
+  "like",
+  "agua",
+  "viscosidad",
+  "miles",
+  "espesa",
+  "sílice",
+  "miel",
+  "pasta",
+  "enfría",
+  "costra",
+  "frena",
+  "despacio",
+  "caminando",
+  "andando",
+  "acercarte",
+  "suscríbete"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "volcán",
+   "fx": "rumble",
+   "g": 0.7,
+   "name": "volcan"
+  },
+  {
+   "s": 0,
+   "w": "erupción",
+   "fx": "boom",
+   "g": 0.55,
+   "name": "erup"
+  },
+  {
+   "s": 1,
+   "w": "despacio",
+   "fx": "bubbles",
+   "g": 0.3,
+   "name": "despacio"
+  },
+  {
+   "s": 1,
+   "w": "lenta",
+   "name": "lenta"
+  },
+  {
+   "s": 2,
+   "w": "dentro",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "dentro"
+  },
+  {
+   "s": 3,
+   "w": "kilómetros",
+   "fx": "rumble",
+   "g": 0.5,
+   "name": "km"
+  },
+  {
+   "s": 3,
+   "w": "funde",
+   "fx": "hiss",
+   "g": 0.3,
+   "name": "funde"
+  },
+  {
+   "s": 3,
+   "w": "magma",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "magma"
+  },
+  {
+   "s": 4,
+   "w": "sube",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "sube"
+  },
+  {
+   "s": 4,
+   "w": "cámara",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "camara"
+  },
+  {
+   "s": 5,
+   "w": "presión",
+   "fx": "rumble",
+   "g": 0.6,
+   "name": "presion"
+  },
+  {
+   "s": 5,
+   "w": "sale",
+   "fx": "boom",
+   "g": 0.6,
+   "name": "sale"
+  },
+  {
+   "s": 5,
+   "w": "lava",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "lava5"
+  },
+  {
+   "s": 6,
+   "w": "espera",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "espera"
+  },
+  {
+   "s": 6,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.5,
+   "name": "like"
+  },
+  {
+   "s": 6,
+   "w": "agua",
+   "fx": "splash",
+   "g": 0.3,
+   "name": "agua6"
+  },
+  {
+   "s": 7,
+   "w": "viscosidad",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "visc"
+  },
+  {
+   "s": 7,
+   "w": "miles",
+   "fx": "clink",
+   "g": 0.45,
+   "name": "miles"
+  },
+  {
+   "s": 8,
+   "w": "sílice",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "silice"
+  },
+  {
+   "s": 8,
+   "w": "miel",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "miel"
+  },
+  {
+   "s": 8,
+   "w": "pasta",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "pasta"
+  },
+  {
+   "s": 9,
+   "w": "enfría",
+   "fx": "hiss",
+   "g": 0.4,
+   "name": "enfria"
+  },
+  {
+   "s": 9,
+   "w": "costra",
+   "fx": "crack",
+   "g": 0.45,
+   "name": "costra"
+  },
+  {
+   "s": 10,
+   "w": "coladas",
+   "name": "coladas"
+  },
+  {
+   "s": 10,
+   "w": "caminando",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "caminando"
+  },
+  {
+   "s": 11,
+   "w": "andando",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "andando"
+  },
+  {
+   "s": 12,
+   "w": "acercarte",
+   "fx": "hiss",
+   "g": 0.35,
+   "name": "acercarte"
+  },
+  {
+   "s": 12,
+   "w": "suscríbete",
+   "k": "e",
+   "off": 0.2,
+   "fx": "boom",
+   "g": 0.45,
+   "name": "fin"
+  }
+ ]
+}

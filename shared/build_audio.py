@@ -213,7 +213,11 @@ def beep():
     out = np.zeros(int(0.5*SR), np.float32)
     for k,fq in enumerate((880,1320,1760)): nn=int(0.09*SR); add(out, np.sin(2*np.pi*fq*np.arange(nn)/SR)*env(nn,0.002,0.06), k*0.11, 0.5)
     return out
-FX = {"radio": radio, "beep": beep, "whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
+def rumble():
+    n = int(2.2*SR); tt = np.arange(n)/SR
+    x = lp(rng.standard_normal(n), 120)*6 + np.sin(2*np.pi*38*tt)*0.4
+    return (x*np.minimum(1,tt/0.15)*np.exp(-tt/1.0)).astype(np.float32)
+FX = {"rumble": rumble, "radio": radio, "beep": beep, "whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
 norm = lambda w: w.lower().strip("¡!¿?,.:…")
 def wt(si, word, nth=0, k="s"):
     hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]
