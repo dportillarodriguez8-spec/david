@@ -1,3 +1,5 @@
 node_modules
 bunker/public/img/
 documental/__pycache__/
+documental/narr/*.mp3
+documental/video/public/
