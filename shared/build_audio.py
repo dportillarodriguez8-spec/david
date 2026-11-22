@@ -71,6 +71,58 @@ for b in range(int(TOTAL/bar)+1):
         for j, off in enumerate((0, 0.5, 1, 2, 2.5, 3)):
             m = ch[j % len(ch)] + 24; n = int(0.25*SR)
             add(music, np.sin(2*np.pi*note(m)*np.arange(n)/SR)*env(n,0.003,0.12), t0+off*beat, 0.045)
+MOODS = cfg.get("moods")
+if MOODS:
+    music = np.zeros(N, np.float32)
+    def mood_at(t):
+        for k, sc in enumerate(scenes):
+            if sc["start"] <= t < sc["end"]: return MOODS[k]
+        return MOODS[-1]
+    def pianoN(f, d):
+        n = int(d*SR); tt = np.arange(n)/SR
+        return (np.sin(2*np.pi*f*tt)+0.35*np.sin(2*np.pi*2*f*tt)*np.exp(-tt*3))*np.minimum(1,tt/0.006)*np.exp(-tt*2.2)
+    def brass(f, d):
+        n = int(d*SR); tt = np.arange(n)/SR
+        x = sum((2*((tt*f*(1+0.003*k)) % 1)-1) for k in (-1,0,1))/3
+        return lp(x.astype(np.float32), 1400)*np.minimum(1,tt/0.06)*np.minimum(1,(d-tt)/0.15)
+    tom = lambda: (np.sin(2*np.pi*(90+60*np.exp(-np.arange(int(0.4*SR))/SR*15))*np.arange(int(0.4*SR))/SR)*np.exp(-np.arange(int(0.4*SR))/SR*7))
+    SET = {"epic": (100, [[50,53,57],[46,50,53],[48,52,55],[50,53,57]], [38,34,36,38]),
+           "mystery": (84, [[57,60,64],[53,57,60],[52,56,59],[57,60,64]], [33,29,28,33]),
+           "sad": (76, [[57,60,64],[53,57,60],[48,52,55],[55,59,62]], [33,29,36,31]),
+           "comic": (120, [[60,64,67],[62,65,69],[64,67,71],[60,64,67]], [36,38,40,36]),
+           "happy": (112, [[60,64,67],[55,59,62],[57,60,64],[53,57,60]], [36,43,45,41])}
+    t = 0.0; b = 0
+    while t < TOTAL:
+        md = mood_at(t); bpm, chs, rts = SET[md]; bt = 60/bpm; br = 4*bt
+        ch = chs[b % 4]; r = rts[b % 4]
+        if md == "epic":
+            for m in ch: add(music, brass(note(m+12), br*0.95), t, 0.05)
+            add(music, brass(note(r+12), br*0.95), t, 0.07)
+            for q in (0, 1.5, 2, 3, 3.5): add(music, tom(), t+q*bt, 0.45)
+            for q in range(4): add(music, hat, t+q*bt+bt/2, 0.06)
+        elif md == "mystery":
+            add(music, lp(sum(np.sin(2*np.pi*note(m)*np.arange(int(br*SR))/SR) for m in ch).astype(np.float32), 900)*np.minimum(1, np.arange(int(br*SR))/(0.4*SR)), t, 0.03)
+            for j in range(8): add(music, pluck(note(ch[(j*2) % 3]+12), bt*0.4, 0.08), t+j*bt/2, 0.09 if j % 2 == 0 else 0.05)
+            add(music, kick, t, 0.4)
+        elif md == "sad":
+            for j, m in enumerate([0,1,2,1,0,1,2,1]): add(music, pianoN(note(ch[m]+12), 1.6), t+j*bt/2, 0.08)
+            add(music, pianoN(note(r+12), 3.0), t, 0.12)
+        elif md == "comic":
+            for j in range(8):
+                m = ch[j % 3] + (12 if j % 4 == 3 else 0)
+                add(music, pluck(note(m+12), bt*0.3, 0.05), t+j*bt/2, 0.12)
+            for q in (0, 2): add(music, kick, t+q*bt, 0.6)
+            for q in (1, 3): add(music, clap, t+q*bt, 0.25)
+            add(music, pluck(note(r+12), bt*0.8, 0.1), t, 0.3); add(music, pluck(note(r+19), bt*0.8, 0.1), t+2*bt, 0.3)
+        else:
+            for q in range(4):
+                if q in (0,2): add(music, kick, t+q*bt, 0.7)
+                if q in (1,3): add(music, clap, t+q*bt, 0.25)
+                add(music, hat, t+q*bt+bt/2, 0.14)
+                add(music, pluck(note(r), bt*0.9, 0.18), t+q*bt, 0.3)
+            for off in (0, 1.5, 2.5, 3.5):
+                for m in ch: add(music, pluck(note(m+12), bt*1.2, 0.22), t+off*bt, 0.06)
+        t += br; b += 1
 music = lp(music, 5200).astype(np.float32)
 music[:int(0.05*SR)] *= np.linspace(0,1,int(0.05*SR)); fo = int(1.5*SR); music[-fo:] *= np.linspace(1,0,fo)
 venv = np.sqrt(np.convolve(voice**2, np.ones(1300)/1300, mode="same"))

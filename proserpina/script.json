@@ -1,0 +1,364 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.24,
+ "group_gap": 0.1,
+ "tail": 2.6,
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+20%",
+   "pitch": "-4Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+4%",
+   "pitch": "+14Hz"
+  },
+  "C": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+2%",
+   "pitch": "-14Hz"
+  },
+  "M": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+28%",
+   "pitch": "+6Hz"
+  }
+ },
+ "sentences": [
+  {
+   "who": "N",
+   "text": "¿Sabías que los romanos tenían una explicación muy extraña para el invierno? Según ellos… existía porque una madre estaba triste."
+  },
+  {
+   "who": "N",
+   "text": "Proserpina, hija de Ceres, la diosa de la agricultura, vivía rodeada de flores."
+  },
+  {
+   "who": "N",
+   "text": "Pero un día, mientras recogía flores… la tierra se abrió."
+  },
+  {
+   "who": "P",
+   "text": "¡Tú te vienes conmigo al inframundo!"
+  },
+  {
+   "who": "N",
+   "text": "Plutón, el dios de los muertos, se la llevó a su reino bajo tierra."
+  },
+  {
+   "who": "N",
+   "text": "Ceres buscó a su hija por todas partes."
+  },
+  {
+   "who": "C",
+   "text": "¡Proserpina! ¿Dónde estás?"
+  },
+  {
+   "who": "N",
+   "text": "Estaba tan triste que dejó de cuidar los campos."
+  },
+  {
+   "who": "N",
+   "text": "Las flores desaparecieron, los árboles perdieron sus hojas… y la Tierra se congeló."
+  },
+  {
+   "who": "N",
+   "text": "Entonces llegó Mercurio, el mensajero de los dioses."
+  },
+  {
+   "who": "M",
+   "text": "¡Mensaje urgente! ¡Los dioses quieren un acuerdo!"
+  },
+  {
+   "who": "N",
+   "text": "Proserpina pasaría una parte del año con su madre… y otra en el inframundo."
+  },
+  {
+   "who": "N",
+   "text": "Cuando volvía con Ceres, todo florecía. Cuando se marchaba, llegaba el frío."
+  },
+  {
+   "who": "N",
+   "text": "Y así, según el mito romano, nacieron las estaciones del año."
+  },
+  {
+   "who": "P",
+   "text": "¡Yo solo quería un reino tranquilo!"
+  },
+  {
+   "who": "N",
+   "text": "Así que la próxima vez que llegue el invierno… ¡ya sabes a quién echarle la culpa!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   14
+  ],
+  [
+   15
+  ]
+ ],
+ "keywords": [
+  "romanos",
+  "extraña",
+  "invierno",
+  "madre",
+  "triste",
+  "proserpina",
+  "ceres",
+  "diosa",
+  "agricultura",
+  "flores",
+  "tierra",
+  "abrió",
+  "inframundo",
+  "plutón",
+  "muertos",
+  "reino",
+  "buscó",
+  "dónde",
+  "campos",
+  "desaparecieron",
+  "árboles",
+  "hojas",
+  "congeló",
+  "mercurio",
+  "mensajero",
+  "urgente",
+  "dioses",
+  "acuerdo",
+  "año",
+  "florecía",
+  "frío",
+  "mito",
+  "estaciones",
+  "tranquilo",
+  "culpa"
+ ],
+ "moods": [
+  "epic",
+  "happy",
+  "mystery",
+  "mystery",
+  "mystery",
+  "sad",
+  "sad",
+  "sad",
+  "sad",
+  "comic",
+  "comic",
+  "happy",
+  "happy",
+  "epic",
+  "epic",
+  "epic"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "invierno",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "invierno0"
+  },
+  {
+   "s": 0,
+   "w": "triste",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "triste0"
+  },
+  {
+   "s": 1,
+   "w": "proserpina",
+   "name": "pros1"
+  },
+  {
+   "s": 1,
+   "w": "ceres",
+   "name": "ceres1"
+  },
+  {
+   "s": 1,
+   "w": "flores",
+   "fx": "ding",
+   "g": 0.25,
+   "name": "flores1"
+  },
+  {
+   "s": 2,
+   "w": "tierra",
+   "name": "tierra2"
+  },
+  {
+   "s": 2,
+   "w": "abrió",
+   "fx": "boom",
+   "g": 0.6,
+   "name": "abrio"
+  },
+  {
+   "s": 3,
+   "w": "inframundo",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "infra"
+  },
+  {
+   "s": 4,
+   "w": "reino",
+   "fx": "whoosh",
+   "g": 0.4,
+   "name": "reino"
+  },
+  {
+   "s": 5,
+   "w": "partes",
+   "name": "partes"
+  },
+  {
+   "s": 6,
+   "w": "dónde",
+   "name": "donde"
+  },
+  {
+   "s": 7,
+   "w": "campos",
+   "name": "campos"
+  },
+  {
+   "s": 8,
+   "w": "flores",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "flores8"
+  },
+  {
+   "s": 8,
+   "w": "hojas",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "hojas"
+  },
+  {
+   "s": 8,
+   "w": "congeló",
+   "fx": "icecrack",
+   "g": 0.6,
+   "name": "congelo"
+  },
+  {
+   "s": 9,
+   "w": "mercurio",
+   "fx": "whoosh",
+   "g": 0.45,
+   "name": "mercurio"
+  },
+  {
+   "s": 10,
+   "w": "urgente",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "urgente"
+  },
+  {
+   "s": 10,
+   "w": "acuerdo",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "acuerdo"
+  },
+  {
+   "s": 11,
+   "w": "madre",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "madre"
+  },
+  {
+   "s": 11,
+   "w": "inframundo",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "infra11"
+  },
+  {
+   "s": 12,
+   "w": "florecía",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "florecia"
+  },
+  {
+   "s": 12,
+   "w": "frío",
+   "fx": "icecrack",
+   "g": 0.4,
+   "name": "frio"
+  },
+  {
+   "s": 13,
+   "w": "estaciones",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "estaciones"
+  },
+  {
+   "s": 14,
+   "w": "tranquilo",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "tranquilo"
+  },
+  {
+   "s": 15,
+   "w": "culpa",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "culpa"
+  }
+ ]
+}
