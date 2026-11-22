@@ -1,0 +1,350 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.34,
+ "group_gap": 0.1,
+ "tail": 3.0,
+ "music": "mystery",
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+4%",
+   "pitch": "+0Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+4%",
+   "pitch": "+14Hz"
+  },
+  "D": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+4%",
+   "pitch": "-14Hz"
+  },
+  "G": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+20%",
+   "pitch": "+6Hz"
+  }
+ },
+ "sentences": [
+  {
+   "who": "N",
+   "text": "¡Este animal tiene tres corazones… y su sangre es azul!"
+  },
+  {
+   "who": "N",
+   "text": "Es el pulpo. Y sí: tiene tres corazones, algo que parece imposible."
+  },
+  {
+   "who": "P",
+   "text": "¿Tres corazones? ¡Yo con uno ya tengo bastante!"
+  },
+  {
+   "who": "D",
+   "text": "Dos de ellos bombean sangre hacia las branquias, para recoger oxígeno."
+  },
+  {
+   "who": "N",
+   "text": "Y el tercero envía esa sangre al resto del cuerpo."
+  },
+  {
+   "who": "N",
+   "text": "Pero espera… porque su sangre no es roja. ¡Es azul!"
+  },
+  {
+   "who": "D",
+   "text": "Usan una proteína llamada hemocianina, que lleva cobre en lugar de hierro."
+  },
+  {
+   "who": "N",
+   "text": "Y cuando transporta oxígeno… se vuelve azul."
+  },
+  {
+   "who": "G",
+   "text": "¿Entonces tiene tres corazones y encima es diferente a nosotros?"
+  },
+  {
+   "who": "P",
+   "text": "¡Este pulpo tiene más vida que yo!"
+  },
+  {
+   "who": "N",
+   "text": "Y el dato más inesperado: cuando el pulpo nada, el corazón que riega su cuerpo deja de latir."
+  },
+  {
+   "who": "N",
+   "text": "Por eso nadar le agota… y prefiere arrastrarse por el fondo."
+  },
+  {
+   "who": "P",
+   "text": "¡Definitivamente, los pulpos son de otro planeta!"
+  },
+  {
+   "who": "N",
+   "text": "¿Tú sabías que los pulpos eran así de increíbles?"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "keywords": [
+  "tres",
+  "corazones",
+  "sangre",
+  "azul",
+  "pulpo",
+  "imposible",
+  "uno",
+  "bastante",
+  "branquias",
+  "oxígeno",
+  "tercero",
+  "cuerpo",
+  "roja",
+  "proteína",
+  "hemocianina",
+  "cobre",
+  "hierro",
+  "diferente",
+  "vida",
+  "inesperado",
+  "nada",
+  "latir",
+  "agota",
+  "arrastrarse",
+  "fondo",
+  "planeta",
+  "increíbles"
+ ],
+ "moods": [
+  "mystery",
+  "mystery",
+  "comic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "comic",
+  "comic",
+  "mystery",
+  "mystery",
+  "happy",
+  "happy"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "tres",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "tres0"
+  },
+  {
+   "s": 0,
+   "w": "azul",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "azul0"
+  },
+  {
+   "s": 1,
+   "w": "pulpo",
+   "fx": "bubbles",
+   "g": 0.4,
+   "name": "pulpo1"
+  },
+  {
+   "s": 1,
+   "w": "imposible",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "imposible"
+  },
+  {
+   "s": 2,
+   "w": "bastante",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "bastante"
+  },
+  {
+   "s": 3,
+   "w": "dos",
+   "name": "dos"
+  },
+  {
+   "s": 3,
+   "w": "branquias",
+   "fx": "heart",
+   "g": 0.45,
+   "name": "branquias"
+  },
+  {
+   "s": 3,
+   "w": "oxígeno",
+   "fx": "bubbles",
+   "g": 0.3,
+   "name": "oxigeno3"
+  },
+  {
+   "s": 4,
+   "w": "tercero",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "tercero"
+  },
+  {
+   "s": 4,
+   "w": "cuerpo",
+   "name": "cuerpo4"
+  },
+  {
+   "s": 5,
+   "w": "roja",
+   "name": "roja"
+  },
+  {
+   "s": 5,
+   "w": "azul",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "azul5"
+  },
+  {
+   "s": 6,
+   "w": "hemocianina",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "hemo"
+  },
+  {
+   "s": 6,
+   "w": "cobre",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "cobre"
+  },
+  {
+   "s": 6,
+   "w": "hierro",
+   "name": "hierro"
+  },
+  {
+   "s": 7,
+   "w": "oxígeno",
+   "fx": "bubbles",
+   "g": 0.3,
+   "name": "oxigeno7"
+  },
+  {
+   "s": 7,
+   "w": "azul",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "azul7"
+  },
+  {
+   "s": 8,
+   "w": "diferente",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "diferente"
+  },
+  {
+   "s": 9,
+   "w": "vida",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "vida"
+  },
+  {
+   "s": 10,
+   "w": "inesperado",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "inesperado"
+  },
+  {
+   "s": 10,
+   "w": "nada",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "nada"
+  },
+  {
+   "s": 10,
+   "w": "latir",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "latir"
+  },
+  {
+   "s": 11,
+   "w": "agota",
+   "name": "agota"
+  },
+  {
+   "s": 11,
+   "w": "arrastrarse",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "arrastrarse"
+  },
+  {
+   "s": 12,
+   "w": "planeta",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "planeta"
+  },
+  {
+   "s": 13,
+   "w": "increíbles",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "increibles"
+  }
+ ]
+}

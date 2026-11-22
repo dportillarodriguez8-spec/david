@@ -15,6 +15,8 @@ export const OUTFITS = {
   pluton: {body: '#2B1F3A', cape: '#B3262E', cap: 'crown', trim: '#E5B93A', buttons: false, keys: false},
   ceres: {body: '#F4EFE2', cap: 'wheat', trim: '#E5B93A', buttons: false, keys: false},
   mercurio: {body: '#E9E2CF', cap: 'winged', trim: '#3B7DD8', wingFeet: true, buttons: false, keys: false},
+  cientifico: {body: '#FFFFFF', cap: null, trim: null, labcoat: true, buttons: false, keys: false},
+  visitante: {body: '#2FA39A', cap: null, buttons: false, keys: false},
 };
 
 /**
@@ -77,6 +79,7 @@ export const Stick = ({who = 'preso', x = 0, y = 0, s = 1, f = 0, eyes = 'line',
         <path d={`M136 ${neckY + 8} Q200 ${neckY - 10} 264 ${neckY + 8} L${c.trim ? 286 : 276} ${hipY + (c.trim ? 70 : 10)} L${c.trim ? 114 : 124} ${hipY + (c.trim ? 70 : 10)} Z`} fill={c.body} {...st(7)} />
         {c.trim && <><path d={`M118 ${hipY + 50} L282 ${hipY + 50}`} stroke={c.trim} strokeWidth={14} /><path d={`M150 ${neckY + 20} L250 ${hipY - 20}`} stroke={c.trim} strokeWidth={14} /></>}
         <path d={`M176 ${neckY} L200 ${neckY + 40} L224 ${neckY}`} fill="#fff" {...st(5)} />
+        {c.labcoat && <><path d={`M200 ${neckY + 40} L200 ${hipY + 10}`} stroke={K} strokeWidth={5} /><path d={`M176 ${neckY} L200 ${neckY + 70} L224 ${neckY}`} fill="#7FB2E5" stroke={K} strokeWidth={4} /><rect x={150} y={neckY + 90} width={36} height={30} fill="none" stroke={K} strokeWidth={4} /><path d={`M160 ${neckY + 84} L160 ${neckY + 104}`} stroke="#3B7DD8" strokeWidth={5} /></>}
         {c.buttons && [0, 1, 2].map((i) => <circle key={i} cx={200} cy={neckY + 70 + i * 40} r={8} fill="#E5B93A" stroke={K} strokeWidth={3} />)}
         {c.buttons && <path d={`M140 ${neckY + 20} L120 ${neckY + 30} M260 ${neckY + 20} L280 ${neckY + 30}`} stroke="#E5B93A" strokeWidth={12} strokeLinecap="round" />}
         {c.keys && <g transform={`translate(250 ${hipY - 10})`}><circle r={18} fill="none" stroke="#C9A23A" strokeWidth={7} /><rect x={6} y={10} width={8} height={30} fill="#C9A23A" stroke={K} strokeWidth={3} /></g>}
