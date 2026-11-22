@@ -1,0 +1,328 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.3,
+ "group_gap": 0.1,
+ "tail": 3.2,
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+10%",
+   "pitch": "+0Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+4%",
+   "pitch": "+14Hz"
+  },
+  "D": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+2%",
+   "pitch": "-14Hz"
+  },
+  "G": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+20%",
+   "pitch": "+6Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "mystery",
+  "comic",
+  "mystery",
+  "epic",
+  "epic",
+  "epic",
+  "epic",
+  "comic",
+  "comic",
+  "epic",
+  "mystery",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "N",
+   "text": "¡Los tiburones existían antes que los árboles!"
+  },
+  {
+   "who": "N",
+   "text": "Sí: cuando aparecieron los primeros árboles, los tiburones ya llevaban millones de años nadando."
+  },
+  {
+   "who": "P",
+   "text": "¡Eso no puede ser verdad!"
+  },
+  {
+   "who": "D",
+   "text": "Pues lo es. Viajemos al pasado."
+  },
+  {
+   "who": "N",
+   "text": "Hace más de cuatrocientos millones de años, los océanos estaban llenos de criaturas extrañas: trilobites, escorpiones marinos…"
+  },
+  {
+   "who": "N",
+   "text": "…y entre ellos ya nadaban los antepasados de los tiburones."
+  },
+  {
+   "who": "N",
+   "text": "Mientras tanto, en tierra firme no había ni un solo bosque. Solo plantas diminutas… y unos hongos gigantes."
+  },
+  {
+   "who": "N",
+   "text": "Los primeros árboles no aparecieron hasta hace unos trescientos ochenta y cinco millones de años."
+  },
+  {
+   "who": "G",
+   "text": "¡¿Entonces los tiburones ya estaban aquí antes que los bosques?!"
+  },
+  {
+   "who": "P",
+   "text": "¡Este animal lleva más tiempo aquí que los muebles de mi casa!"
+  },
+  {
+   "who": "N",
+   "text": "Poco a poco, los árboles se extendieron y la Tierra se llenó de bosques."
+  },
+  {
+   "who": "N",
+   "text": "Y los tiburones han sobrevivido a enormes cambios del planeta durante cientos de millones de años."
+  },
+  {
+   "who": "P",
+   "text": "¡Este animal es prácticamente una reliquia viviente!"
+  },
+  {
+   "who": "N",
+   "text": "¿Conocías este dato?"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "keywords": [
+  "tiburones",
+  "árboles",
+  "antes",
+  "millones",
+  "años",
+  "verdad",
+  "pasado",
+  "cuatrocientos",
+  "océanos",
+  "criaturas",
+  "trilobites",
+  "escorpiones",
+  "antepasados",
+  "bosque",
+  "diminutas",
+  "hongos",
+  "gigantes",
+  "trescientos",
+  "ochenta",
+  "cinco",
+  "bosques",
+  "muebles",
+  "extendieron",
+  "sobrevivido",
+  "planeta",
+  "reliquia",
+  "viviente",
+  "dato"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "tiburones",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "tib0"
+  },
+  {
+   "s": 0,
+   "w": "árboles",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "arb0"
+  },
+  {
+   "s": 1,
+   "w": "árboles",
+   "name": "arb1"
+  },
+  {
+   "s": 1,
+   "w": "nadando",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "nadando"
+  },
+  {
+   "s": 2,
+   "w": "verdad",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "verdad"
+  },
+  {
+   "s": 3,
+   "w": "pasado",
+   "fx": "warp",
+   "g": 0.6,
+   "name": "pasado"
+  },
+  {
+   "s": 4,
+   "w": "cuatrocientos",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "cuatro"
+  },
+  {
+   "s": 4,
+   "w": "trilobites",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "trilo"
+  },
+  {
+   "s": 4,
+   "w": "escorpiones",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "escorp"
+  },
+  {
+   "s": 5,
+   "w": "antepasados",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "antep"
+  },
+  {
+   "s": 6,
+   "w": "bosque",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "bosque6"
+  },
+  {
+   "s": 6,
+   "w": "diminutas",
+   "name": "dimin"
+  },
+  {
+   "s": 6,
+   "w": "hongos",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "hongos"
+  },
+  {
+   "s": 7,
+   "w": "trescientos",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "tres"
+  },
+  {
+   "s": 8,
+   "w": "bosques",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "bosques8"
+  },
+  {
+   "s": 9,
+   "w": "muebles",
+   "fx": "pop",
+   "g": 0.4,
+   "name": "muebles"
+  },
+  {
+   "s": 10,
+   "w": "árboles",
+   "fx": "warp",
+   "g": 0.45,
+   "name": "arb10"
+  },
+  {
+   "s": 10,
+   "w": "bosques",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "bosques10"
+  },
+  {
+   "s": 11,
+   "w": "sobrevivido",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "sobrev"
+  },
+  {
+   "s": 11,
+   "w": "cientos",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "cientos"
+  },
+  {
+   "s": 12,
+   "w": "reliquia",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "reliquia"
+  },
+  {
+   "s": 13,
+   "w": "dato",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "dato"
+  }
+ ]
+}

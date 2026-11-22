@@ -199,7 +199,12 @@ def shutter():
     for k in (0, 0.09):
         nn = int(0.03*SR); add(out, rng.standard_normal(nn)*env(nn,0.0005,0.008), k, 0.9)
     return out
-FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter}
+def warp():
+    n = int(1.6*SR); tt = np.arange(n)/SR; fq = 200 + 2400*(tt/1.6)**2
+    x = np.sin(2*np.pi*np.cumsum(fq)/SR)*0.35 + (rng.standard_normal(n)-lp(rng.standard_normal(n),2000))*0.35*(tt/1.6)
+    for k in range(6): add(x, np.sin(2*np.pi*(1800+k*300)*np.arange(int(0.2*SR))/SR)*env(int(0.2*SR),0.002,0.08), 0.2+k*0.22, 0.25)
+    return x*np.minimum(1,tt/0.1)*np.minimum(1,(1.6-tt)/0.15)
+FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
 norm = lambda w: w.lower().strip("¡!¿?,.:…")
 def wt(si, word, nth=0, k="s"):
     hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]
