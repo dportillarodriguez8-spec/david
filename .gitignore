@@ -3,3 +3,4 @@ bunker/public/img/
 documental/__pycache__/
 documental/narr/*.mp3
 documental/video/public/
+documental/narr/mix.f32
