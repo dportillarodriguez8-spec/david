@@ -12,11 +12,11 @@ for pid, spec in S.items():
             try:
                 data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read(); break
             except Exception as e:
-                time.sleep(4 * (a + 1)); data = None
+                time.sleep(15 * (a + 1)); data = None
         if not data: print('FALLO', pid); continue
         tmp = p + '.src'; open(tmp, 'wb').write(data)
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-frames:v', '1', '-q:v', '3', p], check=True); os.remove(tmp)
-        time.sleep(1.2)
+        time.sleep(4)
     w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', p]).decode().strip().split(','))
     artist = re.sub(r'\s+', ' ', c['artist']).strip() or 'Autor desconocido'
     credit = f"{artist[:60]} · {c['license']} · Wikimedia Commons"
