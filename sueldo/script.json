@@ -1,27 +1,27 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "gap": 0.6,
- "group_gap": 0.12,
- "tail": 3.6,
+ "gap": 0.3,
+ "group_gap": 0.08,
+ "tail": 2.8,
  "roles": {
   "N": {
    "voice": "es-ES-AlvaroNeural",
-   "rate": "-4%",
+   "rate": "+14%",
    "pitch": "+2Hz"
   },
   "P": {
    "voice": "es-ES-AlvaroNeural",
-   "rate": "+8%",
+   "rate": "+16%",
    "pitch": "-8Hz"
   },
   "M": {
    "voice": "es-ES-AlvaroNeural",
-   "rate": "+0%",
+   "rate": "+10%",
    "pitch": "-16Hz"
   },
   "C": {
    "voice": "es-ES-AlvaroNeural",
-   "rate": "+16%",
+   "rate": "+24%",
    "pitch": "+12Hz"
   }
  },
