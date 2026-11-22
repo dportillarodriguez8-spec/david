@@ -1,0 +1,289 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.42,
+ "group_gap": 0.08,
+ "tail": 3.0,
+ "scene_whoosh": false,
+ "roles": {
+  "N": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+12%",
+   "pitch": "+3Hz"
+  },
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+14%",
+   "pitch": "-8Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "happy",
+  "happy",
+  "comic",
+  "happy",
+  "comic",
+  "comic",
+  "happy",
+  "comic",
+  "epic",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "N",
+   "text": "¿Te has preguntado cuánto dinero gana una persona por viajar al espacio? ¡Pues un astronauta puede ganar mucho más de lo que imaginas!"
+  },
+  {
+   "who": "N",
+   "text": "Tomando como referencia un sueldo de casi setenta y nueve mil euros netos al año… ¡gana unos cero coma cero cero veinticinco euros por segundo!"
+  },
+  {
+   "who": "N",
+   "text": "Y por minuto, unos quince céntimos."
+  },
+  {
+   "who": "P",
+   "text": "¡Ni siquiera me da para un café!"
+  },
+  {
+   "who": "N",
+   "text": "Pero espera, porque por cada hora serían unos nueve euros… ¡y por cada día, casi doscientos dieciséis euros!"
+  },
+  {
+   "who": "P",
+   "text": "¡Espera! Si quieres conocer más sueldos increíbles, ¡dale like y suscríbete!"
+  },
+  {
+   "who": "N",
+   "text": "En una semana, el astronauta ganaría aproximadamente mil quinientos dieciséis euros."
+  },
+  {
+   "who": "N",
+   "text": "Y cada mes recibiría unos seis mil quinientos sesenta y ocho euros netos."
+  },
+  {
+   "who": "P",
+   "text": "¡Ahora entiendo por qué quería ser astronauta!"
+  },
+  {
+   "who": "N",
+   "text": "Y al terminar un año completo, habría ganado nada menos que setenta y ocho mil ochocientos veinte euros netos."
+  },
+  {
+   "who": "P",
+   "text": "¡Y encima puedo ver la Tierra desde el espacio!"
+  },
+  {
+   "who": "N",
+   "text": "¿Qué sueldo quieres que calculemos después? ¡Dale like y suscríbete para más curiosidades!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "dinero",
+  "espacio",
+  "astronauta",
+  "imaginas",
+  "setenta",
+  "nueve",
+  "mil",
+  "euros",
+  "netos",
+  "año",
+  "cero",
+  "veinticinco",
+  "segundo",
+  "minuto",
+  "quince",
+  "céntimos",
+  "café",
+  "hora",
+  "nueve",
+  "día",
+  "doscientos",
+  "dieciséis",
+  "espera",
+  "like",
+  "suscríbete",
+  "semana",
+  "quinientos",
+  "mes",
+  "seis",
+  "sesenta",
+  "ocho",
+  "ochocientos",
+  "veinte",
+  "tierra",
+  "sueldo",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "espacio",
+   "fx": "warp",
+   "g": 0.35,
+   "name": "espacio"
+  },
+  {
+   "s": 0,
+   "w": "astronauta",
+   "fx": "radio",
+   "g": 0.4,
+   "name": "astro0"
+  },
+  {
+   "s": 1,
+   "w": "setenta",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "sueldo"
+  },
+  {
+   "s": 1,
+   "w": "segundo",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "seg"
+  },
+  {
+   "s": 2,
+   "w": "quince",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "min"
+  },
+  {
+   "s": 3,
+   "w": "café",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "cafe"
+  },
+  {
+   "s": 4,
+   "w": "nueve",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "hora"
+  },
+  {
+   "s": 4,
+   "w": "doscientos",
+   "fx": "clink",
+   "g": 0.55,
+   "name": "dia"
+  },
+  {
+   "s": 5,
+   "w": "espera",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "espera"
+  },
+  {
+   "s": 5,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.5,
+   "name": "like"
+  },
+  {
+   "s": 5,
+   "w": "suscríbete",
+   "fx": "ding",
+   "g": 0.45,
+   "name": "suscr"
+  },
+  {
+   "s": 6,
+   "w": "mil",
+   "fx": "clink",
+   "g": 0.55,
+   "name": "semana"
+  },
+  {
+   "s": 7,
+   "w": "seis",
+   "fx": "clink",
+   "g": 0.55,
+   "name": "mes"
+  },
+  {
+   "s": 8,
+   "w": "entiendo",
+   "fx": "beep",
+   "g": 0.4,
+   "name": "entiendo"
+  },
+  {
+   "s": 9,
+   "w": "setenta",
+   "fx": "boom",
+   "g": 0.55,
+   "name": "anio"
+  },
+  {
+   "s": 10,
+   "w": "tierra",
+   "fx": "radio",
+   "g": 0.35,
+   "name": "tierra"
+  },
+  {
+   "s": 11,
+   "w": "después",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "despues"
+  },
+  {
+   "s": 11,
+   "w": "curiosidades",
+   "k": "e",
+   "off": 0.25,
+   "fx": "boing",
+   "g": 0.5,
+   "name": "fin"
+  }
+ ]
+}

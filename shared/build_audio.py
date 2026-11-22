@@ -204,7 +204,16 @@ def warp():
     x = np.sin(2*np.pi*np.cumsum(fq)/SR)*0.35 + (rng.standard_normal(n)-lp(rng.standard_normal(n),2000))*0.35*(tt/1.6)
     for k in range(6): add(x, np.sin(2*np.pi*(1800+k*300)*np.arange(int(0.2*SR))/SR)*env(int(0.2*SR),0.002,0.08), 0.2+k*0.22, 0.25)
     return x*np.minimum(1,tt/0.1)*np.minimum(1,(1.6-tt)/0.15)
-FX = {"whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
+def radio():
+    n = int(0.9*SR); tt = np.arange(n)/SR
+    x = (rng.standard_normal(n)-lp(rng.standard_normal(n),1500))*0.25*np.minimum(1,tt/0.02)*np.exp(-tt/0.5)
+    add(x, np.sin(2*np.pi*1200*np.arange(int(0.12*SR))/SR)*0.5, 0.0, 1.0); add(x, np.sin(2*np.pi*1600*np.arange(int(0.1*SR))/SR)*0.45, 0.7, 1.0)
+    return x
+def beep():
+    out = np.zeros(int(0.5*SR), np.float32)
+    for k,fq in enumerate((880,1320,1760)): nn=int(0.09*SR); add(out, np.sin(2*np.pi*fq*np.arange(nn)/SR)*env(nn,0.002,0.06), k*0.11, 0.5)
+    return out
+FX = {"radio": radio, "beep": beep, "whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
 norm = lambda w: w.lower().strip("¡!¿?,.:…")
 def wt(si, word, nth=0, k="s"):
     hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]
