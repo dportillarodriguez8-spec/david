@@ -1,0 +1,369 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.28,
+ "group_gap": 0.08,
+ "tail": 2.4,
+ "scene_whoosh": false,
+ "roles": {
+  "T": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+24%",
+   "pitch": "+2Hz"
+  },
+  "V": {
+   "voice": "es-ES-XimenaNeural",
+   "rate": "+20%",
+   "pitch": "+0Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "mystery",
+  "happy",
+  "happy",
+  "epic",
+  "comic",
+  "happy",
+  "mystery",
+  "happy",
+  "happy",
+  "mystery",
+  "happy",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "V",
+   "text": "¡Madre mía, qué pasada de parque! Toboganes, cascadas, piscinas de olas…"
+  },
+  {
+   "who": "V",
+   "text": "¿Pero cuánta agua hace falta para llenar todo esto?"
+  },
+  {
+   "who": "T",
+   "text": "¡Buena pregunta! Ven, que te lo enseño."
+  },
+  {
+   "who": "T",
+   "text": "Una piscina olímpica ya tiene unos dos millones y medio de litros. Y una piscina de olas grande, ¡todavía más!"
+  },
+  {
+   "who": "T",
+   "text": "Sumando piscinas, toboganes y circuitos, un parque grande puede guardar unos diez millones de litros."
+  },
+  {
+   "who": "V",
+   "text": "¡¿Diez millones?! ¡Dale like si tú tampoco te lo esperabas!"
+  },
+  {
+   "who": "T",
+   "text": "Eso son más de trescientos camiones cisterna llenos."
+  },
+  {
+   "who": "T",
+   "text": "Pero ojo: eso es el agua almacenada. Lo que se gasta cada día es mucho menos."
+  },
+  {
+   "who": "T",
+   "text": "Se pierde por evaporación, salpicaduras, duchas, limpieza y en el lavado de los filtros."
+  },
+  {
+   "who": "T",
+   "text": "En total, se repone cada día en torno a un tres por ciento: unos trescientos mil litros, como diez camiones."
+  },
+  {
+   "who": "V",
+   "text": "¿Y el resto del agua?"
+  },
+  {
+   "who": "T",
+   "text": "¡Se reutiliza! Pasa por filtros de arena, se desinfecta y vuelve a la piscina varias veces al día."
+  },
+  {
+   "who": "V",
+   "text": "O sea, que el agua del tobogán… ¡ha dado más vueltas que yo!"
+  },
+  {
+   "who": "T",
+   "text": "¿Qué otro lugar quieres que analicemos? ¡Dale like y suscríbete!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "keywords": [
+  "agua",
+  "parque",
+  "toboganes",
+  "cascadas",
+  "olas",
+  "llenar",
+  "olímpica",
+  "millones",
+  "litros",
+  "diez",
+  "like",
+  "trescientos",
+  "camiones",
+  "cisterna",
+  "almacenada",
+  "menos",
+  "evaporación",
+  "sol",
+  "filtros",
+  "tres",
+  "ciento",
+  "mil",
+  "reutiliza",
+  "arena",
+  "desinfecta",
+  "vueltas",
+  "suscríbete"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "toboganes",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "tob0"
+  },
+  {
+   "s": 0,
+   "w": "olas",
+   "fx": "splash",
+   "g": 0.4,
+   "name": "olas0"
+  },
+  {
+   "s": 1,
+   "w": "agua",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "agua1"
+  },
+  {
+   "s": 2,
+   "w": "ven",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "ven"
+  },
+  {
+   "s": 3,
+   "w": "dos",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "olimp"
+  },
+  {
+   "s": 3,
+   "w": "olas",
+   "fx": "splash",
+   "g": 0.45,
+   "name": "olas3"
+  },
+  {
+   "s": 4,
+   "w": "diez",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "diez"
+  },
+  {
+   "s": 5,
+   "w": "diez",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "diez5"
+  },
+  {
+   "s": 5,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.5,
+   "name": "like"
+  },
+  {
+   "s": 6,
+   "w": "trescientos",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "camiones"
+  },
+  {
+   "s": 7,
+   "w": "almacenada",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "almac"
+  },
+  {
+   "s": 7,
+   "w": "menos",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "menos"
+  },
+  {
+   "s": 8,
+   "w": "evaporación",
+   "fx": "hiss",
+   "g": 0.35,
+   "name": "evap"
+  },
+  {
+   "s": 8,
+   "w": "salpicaduras",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "salp"
+  },
+  {
+   "s": 8,
+   "w": "duchas",
+   "name": "duchas"
+  },
+  {
+   "s": 8,
+   "w": "limpieza",
+   "name": "limp"
+  },
+  {
+   "s": 8,
+   "w": "filtros",
+   "fx": "bubbles",
+   "g": 0.3,
+   "name": "filt8"
+  },
+  {
+   "s": 9,
+   "w": "tres",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "tres"
+  },
+  {
+   "s": 9,
+   "w": "trescientos",
+   "fx": "clink",
+   "g": 0.5,
+   "name": "tresc"
+  },
+  {
+   "s": 9,
+   "w": "diez",
+   "fx": "pop",
+   "g": 0.4,
+   "name": "diez9"
+  },
+  {
+   "s": 10,
+   "w": "resto",
+   "fx": "bloop",
+   "g": 0.35,
+   "name": "resto"
+  },
+  {
+   "s": 11,
+   "w": "reutiliza",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "reut"
+  },
+  {
+   "s": 11,
+   "w": "arena",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "arena"
+  },
+  {
+   "s": 11,
+   "w": "desinfecta",
+   "fx": "bloop",
+   "g": 0.35,
+   "name": "desinf"
+  },
+  {
+   "s": 11,
+   "w": "vuelve",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "vuelve"
+  },
+  {
+   "s": 12,
+   "w": "tobogán",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "tobog"
+  },
+  {
+   "s": 12,
+   "w": "vueltas",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "vueltas"
+  },
+  {
+   "s": 13,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.45,
+   "name": "like2"
+  },
+  {
+   "s": 13,
+   "w": "suscríbete",
+   "k": "e",
+   "off": 0.3,
+   "fx": "splash",
+   "g": 0.6,
+   "name": "fin"
+  }
+ ]
+}
