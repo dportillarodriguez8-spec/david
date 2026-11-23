@@ -4,3 +4,5 @@ documental/__pycache__/
 documental/narr/*.mp3
 documental/video/public/
 documental/narr/mix.f32
+output/_doc_mudo.mp4
+output/documental-*.mp4
