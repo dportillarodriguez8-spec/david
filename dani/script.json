@@ -1,0 +1,286 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+24%",
+ "pitch": "+14Hz",
+ "gap": 0.22,
+ "group_gap": 0.05,
+ "tail": 2.0,
+ "scene_whoosh": false,
+ "moods": [
+  "comic",
+  "comic",
+  "comic",
+  "happy",
+  "epic",
+  "comic",
+  "happy",
+  "mystery",
+  "sad",
+  "epic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  "Ho-hola. Soy Leo.",
+  "Diecisiete años… y es mi segunda semana en un instituto nuevo.",
+  "Y este chichón es de hoy: me caí por las escaleras delante de todo el mundo.",
+  "Ella es Nora. Mi vecina de toda la vida… y la única que me habla aquí.",
+  "Y él es Bastian. Tiene un grupo de música y medio instituto lo sigue.",
+  "Hoy han colgado un cartel: concurso de talentos en treinta días.",
+  "¡Y el premio es un viaje a Londres para toda la clase!",
+  "Yo toco la batería desde los ocho años… pero si alguien me mira, me tiemblan hasta las baquetas.",
+  "Y mi madre dice que si vuelvo a suspender mates, la batería se va al trastero.",
+  "Treinta días para aprobar, perder el miedo… y ganarle a Bastian.",
+  "Vosotros decidís: ¿me apunto solo… o le pido a Nora que toque conmigo?",
+  "El comentario con más likes decide qué hago mañana."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "leo",
+  "diecisiete",
+  "nuevo",
+  "chichón",
+  "escaleras",
+  "nora",
+  "única",
+  "bastian",
+  "música",
+  "talentos",
+  "treinta",
+  "londres",
+  "batería",
+  "tiemblan",
+  "baquetas",
+  "madre",
+  "mates",
+  "trastero",
+  "aprobar",
+  "miedo",
+  "ganarle",
+  "vosotros",
+  "solo",
+  "likes",
+  "mañana"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "leo",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "leo0"
+  },
+  {
+   "s": 1,
+   "w": "diecisiete",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "diecisiete1"
+  },
+  {
+   "s": 1,
+   "w": "nuevo",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "nuevo1"
+  },
+  {
+   "s": 2,
+   "w": "chichón",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "chichón2"
+  },
+  {
+   "s": 2,
+   "w": "escaleras",
+   "fx": "crack",
+   "g": 0.5,
+   "name": "escaleras2"
+  },
+  {
+   "s": 3,
+   "w": "nora",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "nora3"
+  },
+  {
+   "s": 3,
+   "w": "única",
+   "fx": "heart",
+   "g": 0.3,
+   "name": "única3"
+  },
+  {
+   "s": 4,
+   "w": "bastian",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "bastian4"
+  },
+  {
+   "s": 4,
+   "w": "música",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "música4"
+  },
+  {
+   "s": 5,
+   "w": "cartel",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "cartel5"
+  },
+  {
+   "s": 5,
+   "w": "treinta",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "treinta5"
+  },
+  {
+   "s": 6,
+   "w": "londres",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "londres6"
+  },
+  {
+   "s": 7,
+   "w": "batería",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "batería7"
+  },
+  {
+   "s": 7,
+   "w": "mira",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "mira7"
+  },
+  {
+   "s": 7,
+   "w": "tiemblan",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "tiemblan7"
+  },
+  {
+   "s": 8,
+   "w": "madre",
+   "fx": "beep",
+   "g": 0.45,
+   "name": "madre8"
+  },
+  {
+   "s": 8,
+   "w": "suspender",
+   "fx": "wrong",
+   "g": 0.45,
+   "name": "suspender8"
+  },
+  {
+   "s": 8,
+   "w": "trastero",
+   "fx": "crack",
+   "g": 0.45,
+   "name": "trastero8"
+  },
+  {
+   "s": 9,
+   "w": "aprobar",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "aprobar9"
+  },
+  {
+   "s": 9,
+   "w": "miedo",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "miedo9"
+  },
+  {
+   "s": 9,
+   "w": "bastian",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "bastian9"
+  },
+  {
+   "s": 10,
+   "w": "vosotros",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "vosotros10"
+  },
+  {
+   "s": 10,
+   "w": "solo",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "solo10"
+  },
+  {
+   "s": 10,
+   "w": "nora",
+   "fx": "heart",
+   "g": 0.35,
+   "name": "nora10"
+  },
+  {
+   "s": 11,
+   "w": "likes",
+   "fx": "pop",
+   "g": 0.45,
+   "name": "likes11"
+  },
+  {
+   "s": 11,
+   "w": "mañana",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "mañana11"
+  }
+ ]
+}
