@@ -1,0 +1,340 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+24%",
+ "pitch": "+0Hz",
+ "gap": 0.24,
+ "group_gap": 0.05,
+ "tail": 2.2,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "happy",
+  "happy",
+  "comic",
+  "comic",
+  "mystery",
+  "comic",
+  "epic",
+  "mystery",
+  "epic",
+  "mystery",
+  "happy"
+ ],
+ "sentences": [
+  "¿Qué le pasa a tu cuerpo si no bebes ni una gota de agua durante tres días?",
+  "Más de la mitad de ti es agua: alrededor del sesenta por ciento de tu peso.",
+  "Y aunque no te muevas, pierdes unos dos litros y medio al día: al orinar, al sudar… e incluso al respirar.",
+  "Primeras horas: con perder solo un dos por ciento, aparece la sed, te cuesta concentrarte y llega el dolor de cabeza.",
+  "Tus riñones entran en modo ahorro: orinas menos… y cada vez más oscuro.",
+  "Día uno: boca seca, cansancio y mal humor. Tu sangre se vuelve más espesa.",
+  "¡Espera! Dale like si estás bebiendo agua ahora mismo.",
+  "Día dos: circula menos sangre, así que el corazón late más rápido para compensar. Te mareas al levantarte.",
+  "Casi dejas de sudar, y te cuesta controlar la temperatura. La piel pierde elasticidad.",
+  "Día tres: si pierdes alrededor del diez por ciento del agua, llegan la confusión… y el riesgo de que fallen los riñones.",
+  "Por eso se dice que aguantamos unos tres días sin agua. Con calor, mucho menos; en reposo y con frío, algo más.",
+  "La buena noticia: tu cuerpo te avisa con la sed. Hazle caso… y bebe. ¿Qué experimento hacemos mañana? ¡Síguenos!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "agua",
+  "tres",
+  "días",
+  "sesenta",
+  "litros",
+  "orinar",
+  "sudar",
+  "respirar",
+  "dos",
+  "sed",
+  "concentrarte",
+  "cabeza",
+  "riñones",
+  "ahorro",
+  "oscuro",
+  "uno",
+  "seca",
+  "espesa",
+  "like",
+  "corazón",
+  "rápido",
+  "mareas",
+  "temperatura",
+  "elasticidad",
+  "diez",
+  "confusión",
+  "calor",
+  "frío",
+  "bebe",
+  "síguenos"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "agua",
+   "fx": "splash",
+   "g": 0.4,
+   "name": "agua0"
+  },
+  {
+   "s": 0,
+   "w": "tres",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "tres0"
+  },
+  {
+   "s": 1,
+   "w": "sesenta",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "sesenta1"
+  },
+  {
+   "s": 2,
+   "w": "litros",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "litros2"
+  },
+  {
+   "s": 2,
+   "w": "orinar",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "orinar2"
+  },
+  {
+   "s": 2,
+   "w": "sudar",
+   "fx": "hiss",
+   "g": 0.3,
+   "name": "sudar2"
+  },
+  {
+   "s": 2,
+   "w": "respirar",
+   "fx": "whoosh",
+   "g": 0.25,
+   "name": "respirar2"
+  },
+  {
+   "s": 3,
+   "w": "dos",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "dos3"
+  },
+  {
+   "s": 3,
+   "w": "sed",
+   "fx": "hiss",
+   "g": 0.3,
+   "name": "sed3"
+  },
+  {
+   "s": 3,
+   "w": "cabeza",
+   "fx": "crack",
+   "g": 0.4,
+   "name": "cabeza3"
+  },
+  {
+   "s": 4,
+   "w": "ahorro",
+   "fx": "beep",
+   "g": 0.4,
+   "name": "ahorro4"
+  },
+  {
+   "s": 4,
+   "w": "oscuro",
+   "fx": "wrong",
+   "g": 0.35,
+   "name": "oscuro4"
+  },
+  {
+   "s": 5,
+   "w": "uno",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "uno5"
+  },
+  {
+   "s": 5,
+   "w": "seca",
+   "fx": "hiss",
+   "g": 0.3,
+   "name": "seca5"
+  },
+  {
+   "s": 5,
+   "w": "espesa",
+   "fx": "bloop",
+   "g": 0.4,
+   "name": "espesa5"
+  },
+  {
+   "s": 6,
+   "w": "espera",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "espera6"
+  },
+  {
+   "s": 6,
+   "w": "like",
+   "fx": "pop",
+   "g": 0.5,
+   "name": "like6"
+  },
+  {
+   "s": 7,
+   "w": "dos",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "dos7"
+  },
+  {
+   "s": 7,
+   "w": "corazón",
+   "fx": "heart",
+   "g": 0.45,
+   "name": "corazón7"
+  },
+  {
+   "s": 7,
+   "w": "mareas",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "mareas7"
+  },
+  {
+   "s": 8,
+   "w": "sudar",
+   "fx": "hiss",
+   "g": 0.3,
+   "name": "sudar8"
+  },
+  {
+   "s": 8,
+   "w": "temperatura",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "temperatura8"
+  },
+  {
+   "s": 8,
+   "w": "elasticidad",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "elasticidad8"
+  },
+  {
+   "s": 9,
+   "w": "tres",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "tres9"
+  },
+  {
+   "s": 9,
+   "w": "diez",
+   "fx": "wrong",
+   "g": 0.45,
+   "name": "diez9"
+  },
+  {
+   "s": 9,
+   "w": "confusión",
+   "fx": "warp",
+   "g": 0.4,
+   "name": "confusión9"
+  },
+  {
+   "s": 9,
+   "w": "riñones",
+   "fx": "crack",
+   "g": 0.45,
+   "name": "riñones9"
+  },
+  {
+   "s": 10,
+   "w": "tres",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "tres10"
+  },
+  {
+   "s": 10,
+   "w": "calor",
+   "fx": "hiss",
+   "g": 0.35,
+   "name": "calor10"
+  },
+  {
+   "s": 10,
+   "w": "frío",
+   "fx": "icecrack",
+   "g": 0.35,
+   "name": "frío10"
+  },
+  {
+   "s": 11,
+   "w": "sed",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "sed11"
+  },
+  {
+   "s": 11,
+   "w": "bebe",
+   "fx": "splash",
+   "g": 0.45,
+   "name": "bebe11"
+  },
+  {
+   "s": 11,
+   "w": "síguenos",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "síguenos11"
+  }
+ ]
+}
