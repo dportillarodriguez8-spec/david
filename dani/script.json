@@ -1,7 +1,7 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+24%",
- "pitch": "+14Hz",
+ "rate": "+26%",
+ "pitch": "+4Hz",
  "gap": 0.22,
  "group_gap": 0.05,
  "tail": 2.0,
