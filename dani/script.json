@@ -1,7 +1,7 @@
 {
- "voice": "es-ES-AlvaroNeural",
- "rate": "+26%",
- "pitch": "+4Hz",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+20%",
+ "pitch": "+0Hz",
  "gap": 0.22,
  "group_gap": 0.05,
  "tail": 2.0,
@@ -282,5 +282,7 @@
    "g": 0.4,
    "name": "mañana11"
   }
- ]
+ ],
+ "lang": "es-ES",
+ "mic": true
 }

@@ -4,18 +4,25 @@ import asyncio, json, os, ssl, sys, edge_tts, edge_tts.communicate as ec
 ec._SSL_CTX = ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
 PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 proj = sys.argv[1]; cfg = json.load(open(f"{proj}/script.json"))
+if cfg.get("lang"):  # voces multilingües: forzar el idioma de lectura (p. ej. es-ES)
+    _mk = ec.mkssml; ec.mkssml = lambda tc, t: _mk(tc, t).replace("xml:lang='en-US'", f"xml:lang='{cfg['lang']}'")
 async def main():
     out = []
     roles = cfg.get("roles", {})
     for i, s in enumerate(cfg["sentences"]):
         r = {}
         if isinstance(s, dict): r = roles.get(s.get("who", ""), {}); s = s["text"]
-        c = edge_tts.Communicate(s, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
-        words = []
-        with open(f"{proj}/public/s{i}.mp3", "wb") as f:
-            async for ch in c.stream():
-                if ch["type"] == "audio": f.write(ch["data"])
-                elif ch["type"] == "WordBoundary": words.append({"w": ch["text"], "s": ch["offset"]/1e7, "e": (ch["offset"]+ch["duration"])/1e7})
+        for intento in range(5):
+            try:
+                c = edge_tts.Communicate(s, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
+                words = []
+                with open(f"{proj}/public/s{i}.mp3", "wb") as f:
+                    async for ch in c.stream():
+                        if ch["type"] == "audio": f.write(ch["data"])
+                        elif ch["type"] == "WordBoundary": words.append({"w": ch["text"], "s": ch["offset"]/1e7, "e": (ch["offset"]+ch["duration"])/1e7})
+                break
+            except edge_tts.exceptions.NoAudioReceived:
+                print("reintento frase", i); await asyncio.sleep(3)
         toks = s.split()
         if len(toks) != len(words): print("AVISO: palabras distintas en frase", i, len(toks), len(words))
         out.append({"text": s, "words": words})
