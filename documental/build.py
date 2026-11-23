@@ -96,10 +96,24 @@ for bi, b in enumerate(blocks):
         # si un plano indicado es un rango «1.2–1.3», incluir intermedios
     ids = [p for p in ids if p in picks]
     if not ids: continue
+    # variedad: si el bloque es largo, añadir las fotos menos usadas de la misma historia
+    if s > 0:
+        avail = [p for p in pool.get(s, []) if p in picks]
+        while (e - a) / len(ids) > 7.5 and len(ids) < len(avail):
+            cand = sorted([p for p in avail if p not in ids], key=lambda p: (used.get(p, 0), avail.index(p)))
+            ids.append(cand[0])
     # extender el primer plano del bloque hasta el final del plano anterior (sin huecos)
     seg = (e - a) / len(ids)
     for j, pid in enumerate(ids):
-        add_shot(pid, a + j * seg, a + (j + 1) * seg, k); used[pid] = 1; k += 1
+        add_shot(pid, a + j * seg, a + (j + 1) * seg, k); used[pid] = used.get(pid, 0) + 1; k += 1
+# encuadres distintos cuando una foto se repite (detalles de la misma imagen)
+ORI = ['50% 50%', '30% 35%', '70% 40%', '40% 70%', '65% 65%', '50% 25%']
+cnt = {}
+for sh in shots:
+    n_ = cnt.get(sh['file'], 0); cnt[sh['file']] = n_ + 1
+    if n_ and not sh.get('origin'):
+        sh['origin'] = ORI[n_ % len(ORI)]
+        if sh['move'] in ('pullout', 'panL', 'panR', 'still'): sh['move'] = 'pushin' if n_ % 2 else 'doczoom'
 # rellenar huecos entre planos (tarjetas aparte)
 shots.sort(key=lambda s: s['start'])
 for i in range(len(shots) - 1):

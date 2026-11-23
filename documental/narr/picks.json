@@ -23,18 +23,6 @@
   "license": "Public domain",
   "artist": "Francis Godolphin Osbourne Stuart"
  },
- "0.3": {
-  "file": "0.3.jpg",
-  "w": 424,
-  "h": 612,
-  "credit": "Unknown authorUnknown author · Public domain · Wikimedia Commons",
-  "archive": true,
-  "caption": null,
-  "page": "https://commons.wikimedia.org/wiki/File:Titanic_paperboy_crop.jpg",
-  "title": "File:Titanic paperboy crop.jpg",
-  "license": "Public domain",
-  "artist": "Unknown authorUnknown author"
- },
  "0.4": {
   "file": "0.4.jpg",
   "w": 768,
@@ -58,6 +46,18 @@
   "title": "File:Nelson's Column during the Great Smog of 1952.jpg",
   "license": "CC BY-SA 2.0",
   "artist": "N T Stobbs"
+ },
+ "0.7": {
+  "file": "0.7.jpg",
+  "w": 960,
+  "h": 1443,
+  "credit": "Austin Post · Public domain · Wikimedia Commons",
+  "archive": true,
+  "caption": null,
+  "page": "https://commons.wikimedia.org/wiki/File:MSH80_eruption_mount_st_helens_05-18-80-dramatic-edit.jpg",
+  "title": "File:MSH80 eruption mount st helens 05-18-80-dramatic-edit.jpg",
+  "license": "Public domain",
+  "artist": "Austin Post"
  },
  "0.8": {
   "file": "0.8.jpg",
@@ -216,6 +216,18 @@
   "license": "Public domain",
   "artist": "United States Coast Guard, photographer not specified"
  },
+ "3.3": {
+  "file": "3.3.jpg",
+  "w": 1024,
+  "h": 612,
+  "credit": "Familienarchiv · CC BY-SA 4.0 · Wikimedia Commons",
+  "archive": true,
+  "caption": null,
+  "page": "https://commons.wikimedia.org/wiki/File:LZ_129_Hindenburg_Passendorf.jpg",
+  "title": "File:LZ 129 Hindenburg Passendorf.jpg",
+  "license": "CC BY-SA 4.0",
+  "artist": "Familienarchiv"
+ },
  "3.7": {
   "file": "3.7.jpg",
   "w": 2560,
@@ -227,6 +239,18 @@
   "title": "File:Hindenburg disaster.jpg",
   "license": "Public domain",
   "artist": "Sam Shere"
+ },
+ "3.8": {
+  "file": "3.8.jpg",
+  "w": 1070,
+  "h": 1441,
+  "credit": "Wide World Photos · Public domain · Wikimedia Commons",
+  "archive": true,
+  "caption": "Restos del dirigible, 7 de mayo de 1937",
+  "page": "https://commons.wikimedia.org/wiki/File:Hindenburg_wreckage_1937.jpg",
+  "title": "File:Hindenburg wreckage 1937.jpg",
+  "license": "Public domain",
+  "artist": "Wide World Photos"
  },
  "3.9": {
   "file": "3.9.jpg",
@@ -252,6 +276,18 @@
   "license": "Public domain",
   "artist": "Jack Lockwood, USGS"
  },
+ "4.3": {
+  "file": "4.3.jpg",
+  "w": 3350,
+  "h": 2506,
+  "credit": "Holly Hudson and Bob Kirschner · CC BY 4.0 · Wikimedia Commons",
+  "archive": false,
+  "caption": "Esquema: lagos estratificados con CO₂ disuelto",
+  "page": "https://commons.wikimedia.org/wiki/File:Meromictic_stratified_Lakes.jpg",
+  "title": "File:Meromictic stratified Lakes.jpg",
+  "license": "CC BY 4.0",
+  "artist": "Holly Hudson and Bob Kirschner"
+ },
  "4.5": {
   "file": "4.5.jpg",
   "w": 1277,
@@ -263,6 +299,18 @@
   "title": "File:Tml15-16 Nc.jpg",
   "license": "Public domain",
   "artist": "United States Geological Survey"
+ },
+ "4.7": {
+  "file": "4.7.jpg",
+  "w": 1428,
+  "h": 1040,
+  "credit": "Photographer: Bill Evans, USGS · Public domain · Wikimedia Commons",
+  "archive": false,
+  "caption": "Columna de desgasificación (2006)",
+  "page": "https://commons.wikimedia.org/wiki/File:Lake_nyos_co2_vent_(cropped).jpg",
+  "title": "File:Lake nyos co2 vent (cropped).jpg",
+  "license": "Public domain",
+  "artist": "Photographer: Bill Evans, USGS"
  },
  "5.8": {
   "file": "5.8.jpg",

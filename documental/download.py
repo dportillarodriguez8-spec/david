@@ -6,6 +6,7 @@ picks = {}
 for pid, spec in S.items():
     src, idx = spec[0], spec[1]; c = C[src][idx]
     fn = f'{pid}.jpg'; p = f'{out}/{fn}'
+    if not os.path.exists(p) and os.environ.get('OFFLINE'): continue
     if not os.path.exists(p):
         orig = (c['thumb'] or '').split('?')[0]
         m = re.match(r'(https://upload\.wikimedia\.org/wikipedia/commons)/(\w/\w\w)/(.+)$', orig)
