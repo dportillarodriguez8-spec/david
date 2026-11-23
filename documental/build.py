@@ -147,12 +147,36 @@ for line in lines:
 a, e = bt[3]
 keys.append({'start': round((a + 1) * FPS), 'frames': round((e - a + 0.5) * FPS), 'text': '1000 FORMAS DE MORIR', 'style': 'big'})
 
-tl = {'fps': FPS, 'frames': round(TOTAL * FPS), 'shots': shots, 'cards': cards, 'lowers': lowers, 'keys': keys, 'audio': audio, 'silences': silences, 'chapters': chapters}
+# --- 5) Boca del narrador: volumen de la voz por fotograma (0-3)
+import numpy as np
+NF = round(TOTAL * FPS); lev = np.zeros(NF)
+for a_ in audio:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', a_['file'], '-f', 's16le', '-ac', '1', '-ar', '12000', '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768; spf = 400
+    n = len(x) // spf; r = np.sqrt((x[:n * spf].reshape(n, spf) ** 2).mean(1))
+    i0 = round(a_['t'] * FPS); lev[i0:i0 + n] = np.maximum(lev[i0:i0 + n], r[:max(0, NF - i0)])
+ref = np.percentile(lev[lev > 0.005], 80)
+mouth = ''.join('0' if v < 0.012 else '1' if v < ref * 0.45 else '2' if v < ref * 0.85 else '3' for v in lev)
+# --- 6) Subtítulos completos: frases de ≤ 2 líneas, tiempo proporcional a los caracteres
+subs = []
+def chunks(text, mx=84):
+    words = text.split(); out = []; cur = ''
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > mx: out.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+        if cur.endswith(('.', '?', '!', ';', ':')) and len(cur) > 30: out.append(cur); cur = ''
+    if cur: out.append(cur)
+    return out
+for a_ in audio:
+    cs = chunks(a_['text']); tot = sum(len(c) for c in cs); t_ = a_['t']
+    for c in cs:
+        d = a_['dur'] * len(c) / tot; subs.append({'t': round(t_, 3), 'dur': round(d, 3), 'text': c}); t_ += d
+tl = {'fps': FPS, 'frames': round(TOTAL * FPS), 'shots': shots, 'cards': cards, 'lowers': lowers, 'keys': keys, 'audio': audio, 'silences': silences, 'chapters': chapters, 'mouth': mouth, 'subs': [{'start': round(x['t'] * FPS), 'frames': max(10, round(x['dur'] * FPS)), 'text': x['text']} for x in subs]}
 json.dump(tl, open(f'{D}/video/src/timeline.json', 'w'), ensure_ascii=False)
 # Subtítulos SRT completos y capítulos para YouTube
 def ts(x): h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int((s % 1) * 1000):03d}'
 with open(f'{D}/subtitulos.srt', 'w') as f:
-    for i, a_ in enumerate(audio): f.write(f"{i + 1}\n{ts(a_['t'])} --> {ts(a_['t'] + a_['dur'])}\n{a_['text']}\n\n")
+    for i, a_ in enumerate(subs): f.write(f"{i + 1}\n{ts(a_['t'])} --> {ts(a_['t'] + a_['dur'])}\n{a_['text']}\n\n")
 with open(f'{D}/capitulos.txt', 'w') as f:
     f.write('00:00 Introducción\n')
     for c in cards:

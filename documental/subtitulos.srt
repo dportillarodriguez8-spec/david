@@ -3,358 +3,1074 @@
 ¿Qué harías… si la montaña que ves cada mañana desde tu ventana empezara a humear?
 
 2
-00:00:07,354 --> 00:00:17,170
-Un barco que no podía hundirse. Un gigante del aire que ardió en segundos. Un lago que, en una sola noche, dejó en silencio varios pueblos.
+00:00:07,354 --> 00:00:09,574
+Un barco que no podía hundirse.
 
 3
-00:00:17,620 --> 00:00:25,300
-¿Cómo sobrevivió un hombre a una nube ardiente que arrasó una ciudad entera… gracias a estar encerrado en una celda?
+00:00:09,574 --> 00:00:12,583
+Un gigante del aire que ardió en segundos.
 
 4
+00:00:12,583 --> 00:00:17,170
+Un lago que, en una sola noche, dejó en silencio varios pueblos.
+
+5
+00:00:17,620 --> 00:00:23,230
+¿Cómo sobrevivió un hombre a una nube ardiente que arrasó una ciudad entera… gracias
+
+6
+00:00:23,230 --> 00:00:25,300
+a estar encerrado en una celda?
+
+7
 00:00:26,300 --> 00:00:32,060
 ¿Qué escondían dos barcos perdidos en el Ártico durante más de 160 años?
 
-5
+8
 00:00:33,060 --> 00:00:38,508
 ¿Y qué tienen en común todas estas tragedias… que todavía hoy nos protege?
 
-6
-00:00:40,957 --> 00:00:48,805
-Diez historias reales. Ninguna es una leyenda. Y cuando algo no esté claro… te lo diré.
-
-7
-00:00:53,555 --> 00:01:04,691
-Durante más de 1.600 años, nadie supo que bajo aquellos campos dormía una ciudad entera. Con sus calles, sus panaderías… y su gente.
-
-8
-00:01:06,141 --> 00:01:22,989
-Pompeya era una próspera ciudad romana junto a la bahía de Nápoles. Sobre ella se alzaba el Vesubio: una montaña verde, cubierta de viñedos. Para sus habitantes era solo eso… una montaña. Hasta el año 79 después de Cristo.
-
 9
-00:01:23,439 --> 00:01:39,783
-Lo sabemos gracias a un testigo: Plinio el Joven, que tenía entonces unos diecisiete años y lo vio desde Miseno, al otro lado de la bahía. En una carta al historiador Tácito describió una nube enorme que se alzaba como un pino: un tronco altísimo que se abría en ramas.
+00:00:40,957 --> 00:00:45,155
+Diez historias reales. Ninguna es una leyenda.
 
 10
-00:01:40,233 --> 00:01:58,810
-Durante horas cayó piedra pómez. Los tejados cedían bajo el peso. Muchos huyeron. Otros se refugiaron en sus casas, esperando que pasara. Y entonces llegaron las corrientes piroclásticas: nubes de gas y ceniza ardiente que bajaban por la ladera a una velocidad imposible de esquivar.
+00:00:45,155 --> 00:00:48,805
+Y cuando algo no esté claro… te lo diré.
 
 11
-00:02:01,260 --> 00:02:10,596
-Su tío, el almirante y naturalista Plinio el Viejo, murió en la costa de Estabia, intentando acercarse con sus barcos para rescatar a la gente.
+00:00:53,555 --> 00:01:00,356
+Durante más de 1.600 años, nadie supo que bajo aquellos campos dormía una ciudad
 
 12
-00:02:11,045 --> 00:02:29,573
-Las excavaciones empezaron en 1748. En 1863, el arqueólogo Giuseppe Fiorelli tuvo una idea: rellenar con yeso los huecos que los cuerpos habían dejado en la ceniza endurecida. Así se recuperó la última postura de quienes no pudieron escapar.
+00:01:00,356 --> 00:01:04,691
+entera. Con sus calles, sus panaderías… y su gente.
 
 13
-00:02:30,024 --> 00:02:42,527
-Incluso la fecha sigue en debate. Durante siglos se dijo el 24 de agosto. Pero en 2018 apareció una inscripción a carboncillo que apunta a que la erupción ocurrió en otoño.
+00:01:06,141 --> 00:01:11,319
+Pompeya era una próspera ciudad romana junto a la bahía de Nápoles.
 
 14
+00:01:11,319 --> 00:01:13,792
+Sobre ella se alzaba el Vesubio:
+
+15
+00:01:13,793 --> 00:01:16,807
+una montaña verde, cubierta de viñedos.
+
+16
+00:01:16,807 --> 00:01:20,362
+Para sus habitantes era solo eso… una montaña.
+
+17
+00:01:20,361 --> 00:01:22,989
+Hasta el año 79 después de Cristo.
+
+18
+00:01:23,439 --> 00:01:25,405
+Lo sabemos gracias a un testigo:
+
+19
+00:01:25,406 --> 00:01:30,444
+Plinio el Joven, que tenía entonces unos diecisiete años y lo vio desde Miseno, al
+
+20
+00:01:30,444 --> 00:01:35,544
+otro lado de la bahía. En una carta al historiador Tácito describió una nube enorme
+
+21
+00:01:35,543 --> 00:01:39,783
+que se alzaba como un pino: un tronco altísimo que se abría en ramas.
+
+22
+00:01:40,233 --> 00:01:42,371
+Durante horas cayó piedra pómez.
+
+23
+00:01:42,371 --> 00:01:44,510
+Los tejados cedían bajo el peso.
+
+24
+00:01:44,510 --> 00:01:49,254
+Muchos huyeron. Otros se refugiaron en sus casas, esperando que pasara.
+
+25
+00:01:49,254 --> 00:01:52,528
+Y entonces llegaron las corrientes piroclásticas:
+
+26
+00:01:52,528 --> 00:01:58,007
+nubes de gas y ceniza ardiente que bajaban por la ladera a una velocidad imposible
+
+27
+00:01:58,007 --> 00:01:58,810
+de esquivar.
+
+28
+00:02:01,260 --> 00:02:06,585
+Su tío, el almirante y naturalista Plinio el Viejo, murió en la costa de Estabia,
+
+29
+00:02:06,584 --> 00:02:10,596
+intentando acercarse con sus barcos para rescatar a la gente.
+
+30
+00:02:11,045 --> 00:02:13,770
+Las excavaciones empezaron en 1748.
+
+31
+00:02:13,770 --> 00:02:18,052
+En 1863, el arqueólogo Giuseppe Fiorelli tuvo una idea:
+
+32
+00:02:18,051 --> 00:02:24,513
+rellenar con yeso los huecos que los cuerpos habían dejado en la ceniza endurecida.
+
+33
+00:02:24,514 --> 00:02:29,574
+Así se recuperó la última postura de quienes no pudieron escapar.
+
+34
+00:02:30,024 --> 00:02:32,466
+Incluso la fecha sigue en debate.
+
+35
+00:02:32,466 --> 00:02:35,352
+Durante siglos se dijo el 24 de agosto.
+
+36
+00:02:35,350 --> 00:02:41,270
+Pero en 2018 apareció una inscripción a carboncillo que apunta a que la erupción
+
+37
+00:02:41,270 --> 00:02:42,528
+ocurrió en otoño.
+
+38
 00:02:42,978 --> 00:02:47,921
 Hoy, cientos de miles de personas viven a la sombra del Vesubio.
 
-15
-00:02:48,921 --> 00:02:57,945
-Diecinueve siglos después de Pompeya, otros estaban convencidos de algo parecido: de haber construido un barco imposible de hundir.
+39
+00:02:48,921 --> 00:02:54,544
+Diecinueve siglos después de Pompeya, otros estaban convencidos de algo parecido:
 
-16
-00:03:02,695 --> 00:03:16,975
-Era el barco más grande del mundo. Llevaba a algunas de las personas más ricas del planeta… y a cientos de familias que buscaban una vida nueva. Necesitó solo cinco días para entrar en la historia.
+40
+00:02:54,544 --> 00:02:57,945
+de haber construido un barco imposible de hundir.
 
-17
-00:03:17,425 --> 00:03:33,817
-El RMS Titanic zarpó de Southampton el 10 de abril de 1912. A bordo viajaban unas 2.200 personas. Llevaba 20 botes salvavidas, con espacio para menos de 1.200. Y cumplía la ley de la época.
+41
+00:03:02,695 --> 00:03:05,186
+Era el barco más grande del mundo.
 
-18
-00:03:35,268 --> 00:03:49,475
-Ese domingo, el barco recibió varios avisos de hielo por radio. Navegaba a unos 22 nudos, casi a su velocidad máxima, en una noche sin luna y con el mar tan en calma que no había olas rompiendo en la base de los icebergs.
+42
+00:03:05,186 --> 00:03:11,337
+Llevaba a algunas de las personas más ricas del planeta… y a cientos de familias que
 
-19
-00:03:49,925 --> 00:04:06,077
-A las 23:40 del 14 de abril, los vigías vieron una masa oscura justo delante. Giro a babor. No bastó. El hielo abrió brechas en varios compartimentos a la vez. El diseño podía soportar algunos inundados… no tantos.
+43
+00:03:11,336 --> 00:03:16,975
+buscaban una vida nueva. Necesitó solo cinco días para entrar en la historia.
 
-20
-00:04:08,527 --> 00:04:22,039
-A las 2:20 de la madrugada, el Titanic desapareció bajo el agua. Murieron más de 1.500 personas. El Carpathia, que acudió a toda máquina, rescató a unos 700 supervivientes.
+44
+00:03:17,425 --> 00:03:22,625
+El RMS Titanic zarpó de Southampton el 10 de abril de 1912.
 
-21
-00:04:22,490 --> 00:04:40,322
-Las investigaciones de Estados Unidos y del Reino Unido cambiaron las reglas del mar. En 1914 se firmó el convenio SOLAS: botes para todos y radio vigilada las 24 horas. Y nació la Patrulla Internacional del Hielo, que todavía hoy vigila el Atlántico Norte.
+45
+00:03:22,626 --> 00:03:25,887
+A bordo viajaban unas 2.200 personas.
 
-22
-00:04:40,771 --> 00:04:52,483
-El Titanic fue el gigante del mar. Veinticinco años después, otro gigante dominaba el cielo. Y su final… quedó grabado ante las cámaras.
+46
+00:03:25,885 --> 00:03:31,262
+Llevaba 20 botes salvavidas, con espacio para menos de 1.200.
 
-23
-00:04:57,233 --> 00:05:07,793
-Medía 245 metros. Más que tres aviones jumbo en fila. Y en unos treinta segundos… desapareció.
+47
+00:03:31,262 --> 00:03:33,818
+Y cumplía la ley de la época.
 
-24
-00:05:08,244 --> 00:05:25,428
-El LZ 129 Hindenburg era el orgullo de la aviación alemana: un hotel volante que cruzaba el Atlántico en unos dos días y medio, con comedor, salón y paseo con ventanales. Flotaba gracias a hidrógeno: el gas más ligero que existe… y uno de los más inflamables.
+48
+00:03:35,268 --> 00:03:39,354
+Ese domingo, el barco recibió varios avisos de hielo por radio.
 
-25
-00:05:25,877 --> 00:05:39,533
-El 6 de mayo de 1937 llegaba a Lakehurst, en Nueva Jersey, con horas de retraso por las tormentas. A las 19:25, durante la maniobra de amarre, alguien vio una llama en la parte trasera.
+49
+00:03:39,354 --> 00:03:44,804
+Navegaba a unos 22 nudos, casi a su velocidad máxima, en una noche sin luna y con el
 
-26
+50
+00:03:44,805 --> 00:03:49,475
+mar tan en calma que no había olas rompiendo en la base de los icebergs.
+
+51
+00:03:49,925 --> 00:03:55,792
+A las 23:40 del 14 de abril, los vigías vieron una masa oscura justo delante.
+
+52
+00:03:55,793 --> 00:04:01,963
+Giro a babor. No bastó. El hielo abrió brechas en varios compartimentos a la vez.
+
+53
+00:04:01,963 --> 00:04:06,078
+El diseño podía soportar algunos inundados… no tantos.
+
+54
+00:04:08,527 --> 00:04:13,614
+A las 2:20 de la madrugada, el Titanic desapareció bajo el agua.
+
+55
+00:04:13,615 --> 00:04:16,079
+Murieron más de 1.500 personas.
+
+56
+00:04:16,079 --> 00:04:22,040
+El Carpathia, que acudió a toda máquina, rescató a unos 700 supervivientes.
+
+57
+00:04:22,490 --> 00:04:28,129
+Las investigaciones de Estados Unidos y del Reino Unido cambiaron las reglas del
+
+58
+00:04:28,129 --> 00:04:30,948
+mar. En 1914 se firmó el convenio SOLAS:
+
+59
+00:04:30,947 --> 00:04:34,260
+botes para todos y radio vigilada las 24 horas.
+
+60
+00:04:34,261 --> 00:04:39,900
+Y nació la Patrulla Internacional del Hielo, que todavía hoy vigila el Atlántico
+
+61
+00:04:39,899 --> 00:04:40,322
+Norte.
+
+62
+00:04:40,771 --> 00:04:43,743
+El Titanic fue el gigante del mar.
+
+63
+00:04:43,744 --> 00:04:48,726
+Veinticinco años después, otro gigante dominaba el cielo.
+
+64
+00:04:48,725 --> 00:04:52,483
+Y su final… quedó grabado ante las cámaras.
+
+65
+00:04:57,233 --> 00:05:03,251
+Medía 245 metros. Más que tres aviones jumbo en fila.
+
+66
+00:05:03,252 --> 00:05:07,793
+Y en unos treinta segundos… desapareció.
+
+67
+00:05:08,244 --> 00:05:12,204
+El LZ 129 Hindenburg era el orgullo de la aviación alemana:
+
+68
+00:05:12,204 --> 00:05:17,574
+un hotel volante que cruzaba el Atlántico en unos dos días y medio, con comedor,
+
+69
+00:05:17,574 --> 00:05:21,466
+salón y paseo con ventanales. Flotaba gracias a hidrógeno:
+
+70
+00:05:21,468 --> 00:05:25,427
+el gas más ligero que existe… y uno de los más inflamables.
+
+71
+00:05:25,877 --> 00:05:32,072
+El 6 de mayo de 1937 llegaba a Lakehurst, en Nueva Jersey, con horas de retraso por
+
+72
+00:05:32,072 --> 00:05:38,266
+las tormentas. A las 19:25, durante la maniobra de amarre, alguien vio una llama en
+
+73
+00:05:38,264 --> 00:05:39,533
+la parte trasera.
+
+74
 00:05:39,983 --> 00:05:44,591
 En unos 30 segundos, el fuego recorrió el dirigible de punta a punta.
 
-27
-00:05:47,041 --> 00:06:00,313
-Iban a bordo 97 personas. Murieron 36: 35 a bordo y un trabajador de tierra. Pero, aunque cueste creerlo viendo estas imágenes, la mayoría sobrevivió.
+75
+00:05:47,041 --> 00:05:50,449
+Iban a bordo 97 personas. Murieron 36:
 
-28
-00:06:00,764 --> 00:06:15,860
-La causa más aceptada es que una chispa de electricidad estática encendió hidrógeno que se estaba escapando. Otras teorías, como la de un revestimiento inflamable o la de un sabotaje, se han debatido durante décadas, pero nunca se han demostrado.
+76
+00:05:50,449 --> 00:05:53,767
+35 a bordo y un trabajador de tierra.
 
-29
-00:06:16,310 --> 00:06:23,725
-Las imágenes recorrieron los cines del mundo, y la era de los grandes dirigibles de pasajeros terminó con ellas.
+77
+00:05:53,767 --> 00:06:00,313
+Pero, aunque cueste creerlo viendo estas imágenes, la mayoría sobrevivió.
 
-30
-00:06:24,725 --> 00:06:32,957
-El Hindenburg ardió ante cientos de testigos. Pero hay tragedias que no hacen ruido… y que nadie ve llegar.
+78
+00:06:00,764 --> 00:06:05,899
+La causa más aceptada es que una chispa de electricidad estática encendió hidrógeno
 
-31
-00:06:37,708 --> 00:06:51,652
-Imagina despertar… y descubrir que tu pueblo se ha quedado en silencio. Sin fuego. Sin agua. Sin temblores. Solo… silencio.
+79
+00:06:05,899 --> 00:06:11,033
+que se estaba escapando. Otras teorías, como la de un revestimiento inflamable o la
 
-32
-00:06:53,101 --> 00:07:08,461
-El lago Nyos, en el noroeste de Camerún, ocupa el cráter de un antiguo volcán. Desde las profundidades, el magma libera dióxido de carbono que se va disolviendo en el agua del fondo. Como el gas de una botella de refresco… cerrada.
+80
+00:06:11,033 --> 00:06:15,860
+de un sabotaje, se han debatido durante décadas, pero nunca se han demostrado.
 
-33
-00:07:08,911 --> 00:07:21,775
-La noche del 21 de agosto de 1986, el gas atrapado escapó de golpe. Una nube de dióxido de carbono, más pesada que el aire, descendió en silencio por los valles y desplazó el oxígeno.
+81
+00:06:16,310 --> 00:06:21,855
+Las imágenes recorrieron los cines del mundo, y la era de los grandes dirigibles de
 
-34
-00:07:24,225 --> 00:07:32,146
-Murieron alrededor de 1.700 personas y miles de animales, en aldeas situadas hasta a más de veinte kilómetros del lago.
+82
+00:06:21,855 --> 00:06:23,725
+pasajeros terminó con ellas.
 
-35
-00:07:32,596 --> 00:07:51,939
-Los científicos lo llamaron erupción límnica, un fenómeno rarísimo. Dos años antes, en el cercano lago Monoun, algo parecido había causado 37 víctimas. Qué hizo que el gas escapara aquella noche, si un desprendimiento, el agua fría de la lluvia o un pequeño temblor, todavía se discute.
+83
+00:06:24,725 --> 00:06:28,221
+El Hindenburg ardió ante cientos de testigos.
 
-36
-00:07:52,389 --> 00:08:02,110
-Desde 2001, unas tuberías extraen poco a poco el gas del fondo: una fuente de agua que, cada día, evita que la historia se repita.
+84
+00:06:28,221 --> 00:06:32,958
+Pero hay tragedias que no hacen ruido… y que nadie ve llegar.
 
-37
-00:08:03,110 --> 00:08:14,581
-En Nyos, la amenaza era invisible. En el Caribe, en cambio, la montaña llevaba semanas avisando. Y casi nadie se marchó.
+85
+00:06:37,708 --> 00:06:45,890
+Imagina despertar… y descubrir que tu pueblo se ha quedado en silencio.
 
-38
-00:08:19,331 --> 00:08:30,779
-En pocos minutos, una ciudad de casi 30.000 habitantes quedó prácticamente sin supervivientes. Uno de los pocos que vivió para contarlo estaba en una celda.
+86
+00:06:45,889 --> 00:06:49,923
+Sin fuego. Sin agua. Sin temblores.
 
-39
-00:08:32,230 --> 00:08:52,269
-Saint-Pierre, en la isla de Martinica, era la capital económica del Caribe francés: la llamaban la "París del Caribe. Desde finales de abril de 1902, el monte Pelée lanzaba ceniza, olía a azufre y retumbaba. El 5 de mayo, una avalancha de lodo arrasó un ingenio azucarero cerca de la costa.
+87
+00:06:49,923 --> 00:06:51,651
+Solo… silencio.
 
-40
-00:08:52,720 --> 00:09:07,024
-Aun así, una comisión local concluyó que la ciudad no corría peligro inmediato. Muchos vecinos de los alrededores incluso se refugiaron en ella. Por qué no se evacuó a tiempo es algo que los historiadores todavía debaten.
+88
+00:06:53,101 --> 00:06:58,334
+El lago Nyos, en el noroeste de Camerún, ocupa el cráter de un antiguo volcán.
 
-41
-00:09:07,474 --> 00:09:18,250
-El 8 de mayo, hacia las ocho de la mañana, una nube de gas y ceniza incandescente se desprendió del volcán. Bajó por la ladera y en uno o dos minutos alcanzó la ciudad y el puerto.
+89
+00:06:58,334 --> 00:07:03,968
+Desde las profundidades, el magma libera dióxido de carbono que se va disolviendo en
 
-42
+90
+00:07:03,968 --> 00:07:08,461
+el agua del fondo. Como el gas de una botella de refresco… cerrada.
+
+91
+00:07:08,911 --> 00:07:13,673
+La noche del 21 de agosto de 1986, el gas atrapado escapó de golpe.
+
+92
+00:07:13,673 --> 00:07:19,430
+Una nube de dióxido de carbono, más pesada que el aire, descendió en silencio por
+
+93
+00:07:19,430 --> 00:07:21,776
+los valles y desplazó el oxígeno.
+
+94
+00:07:24,225 --> 00:07:29,863
+Murieron alrededor de 1.700 personas y miles de animales, en aldeas situadas hasta a
+
+95
+00:07:29,863 --> 00:07:32,145
+más de veinte kilómetros del lago.
+
+96
+00:07:32,596 --> 00:07:37,175
+Los científicos lo llamaron erupción límnica, un fenómeno rarísimo.
+
+97
+00:07:37,175 --> 00:07:42,848
+Dos años antes, en el cercano lago Monoun, algo parecido había causado 37 víctimas.
+
+98
+00:07:42,848 --> 00:07:48,454
+Qué hizo que el gas escapara aquella noche, si un desprendimiento, el agua fría de
+
+99
+00:07:48,454 --> 00:07:51,939
+la lluvia o un pequeño temblor, todavía se discute.
+
+100
+00:07:52,389 --> 00:07:57,137
+Desde 2001, unas tuberías extraen poco a poco el gas del fondo:
+
+101
+00:07:57,137 --> 00:08:02,110
+una fuente de agua que, cada día, evita que la historia se repita.
+
+102
+00:08:03,110 --> 00:08:06,415
+En Nyos, la amenaza era invisible.
+
+103
+00:08:06,415 --> 00:08:12,345
+En el Caribe, en cambio, la montaña llevaba semanas avisando.
+
+104
+00:08:12,346 --> 00:08:14,581
+Y casi nadie se marchó.
+
+105
+00:08:19,331 --> 00:08:25,093
+En pocos minutos, una ciudad de casi 30.000 habitantes quedó prácticamente sin
+
+106
+00:08:25,093 --> 00:08:30,780
+supervivientes. Uno de los pocos que vivió para contarlo estaba en una celda.
+
+107
+00:08:32,230 --> 00:08:38,046
+Saint-Pierre, en la isla de Martinica, era la capital económica del Caribe francés:
+
+108
+00:08:38,046 --> 00:08:40,358
+la llamaban la "París del Caribe.
+
+109
+00:08:40,357 --> 00:08:45,822
+Desde finales de abril de 1902, el monte Pelée lanzaba ceniza, olía a azufre y
+
+110
+00:08:45,823 --> 00:08:51,639
+retumbaba. El 5 de mayo, una avalancha de lodo arrasó un ingenio azucarero cerca de
+
+111
+00:08:51,639 --> 00:08:52,269
+la costa.
+
+112
+00:08:52,720 --> 00:08:57,879
+Aun así, una comisión local concluyó que la ciudad no corría peligro inmediato.
+
+113
+00:08:57,879 --> 00:09:02,059
+Muchos vecinos de los alrededores incluso se refugiaron en ella.
+
+114
+00:09:02,059 --> 00:09:07,024
+Por qué no se evacuó a tiempo es algo que los historiadores todavía debaten.
+
+115
+00:09:07,474 --> 00:09:12,559
+El 8 de mayo, hacia las ocho de la mañana, una nube de gas y ceniza incandescente se
+
+116
+00:09:12,558 --> 00:09:17,644
+desprendió del volcán. Bajó por la ladera y en uno o dos minutos alcanzó la ciudad y
+
+117
+00:09:17,644 --> 00:09:18,250
+el puerto.
+
+118
 00:09:20,700 --> 00:09:27,852
 Murieron unas 28.000 personas. Fue el desastre volcánico más mortífero del siglo XX.
 
-43
-00:09:28,302 --> 00:09:45,125
-Uno de los pocos supervivientes fue Ludger Sylbaris, un preso encerrado en una celda de muros gruesos, casi sin ventilación. Sufrió quemaduras graves… pero sobrevivió. Años después recorrió Estados Unidos con el circo Barnum & Bailey contando su historia.
+119
+00:09:28,302 --> 00:09:33,932
+Uno de los pocos supervivientes fue Ludger Sylbaris, un preso encerrado en una celda
 
-44
-00:09:45,576 --> 00:09:55,080
-El geólogo Alfred Lacroix estudió el desastre y popularizó el término nube ardiente. Un fenómeno de la misma familia que el que sepultó Pompeya.
+120
+00:09:33,932 --> 00:09:36,546
+de muros gruesos, casi sin ventilación.
 
-45
+121
+00:09:36,546 --> 00:09:39,361
+Sufrió quemaduras graves… pero sobrevivió.
+
+122
+00:09:39,361 --> 00:09:44,522
+Años después recorrió Estados Unidos con el circo Barnum & Bailey contando su
+
+123
+00:09:44,523 --> 00:09:45,125
+historia.
+
+124
+00:09:45,576 --> 00:09:51,158
+El geólogo Alfred Lacroix estudió el desastre y popularizó el término nube ardiente.
+
+125
+00:09:51,158 --> 00:09:55,080
+Un fenómeno de la misma familia que el que sepultó Pompeya.
+
+126
 00:09:55,529 --> 00:09:58,961
 A veces la nube viene de una montaña.
 
-46
+127
 00:09:59,961 --> 00:10:03,922
 Y a veces… la fabricamos nosotros mismos.
 
-47
-00:10:08,672 --> 00:10:21,104
-Durante cinco días, una de las mayores ciudades del mundo… desapareció. Sin explosiones. Sin tormentas. Solo niebla.
+128
+00:10:08,672 --> 00:10:16,415
+Durante cinco días, una de las mayores ciudades del mundo… desapareció.
 
-48
-00:10:21,553 --> 00:10:31,994
-Y antes de seguir, una pista: las dos naves perdidas del Ártico de las que te hablé al principio todavía nos esperan. Llegaremos a ellas.
+129
+00:10:16,414 --> 00:10:19,795
+Sin explosiones. Sin tormentas.
 
-49
-00:10:32,443 --> 00:10:55,171
-Londres, 5 de diciembre de 1952. Hacía frío, y millones de hogares quemaban carbón, como también las fábricas y las centrales eléctricas de la ciudad. Un anticiclón detuvo el viento. Y una inversión térmica, una capa de aire cálido encima de una de aire frío, atrapó el humo pegado al suelo, como una tapadera.
+130
+00:10:19,794 --> 00:10:21,103
+Solo niebla.
 
-50
-00:10:55,621 --> 00:11:12,493
-La niebla se volvió amarilla y espesa. En algunas calles, la gente no se veía los pies. Los autobuses avanzaban guiados por personas a pie. Se suspendieron funciones porque el público no veía el escenario. Y los hospitales empezaron a llenarse.
+131
+00:10:21,553 --> 00:10:27,972
+Y antes de seguir, una pista: las dos naves perdidas del Ártico de las que te hablé
 
-51
-00:11:14,943 --> 00:11:38,271
-Al principio se calculó que habían muerto unas 4.000 personas más de lo normal. En 2001, un nuevo estudio revisó los datos de los meses siguientes y elevó la estimación a unas 12.000. No todos los investigadores coinciden: en su día, parte de esas muertes se atribuyó a la gripe. Pero todos coinciden en algo: fue uno de los peores episodios de contaminación de la historia.
+132
+00:10:27,972 --> 00:10:30,524
+al principio todavía nos esperan.
 
-52
-00:11:38,721 --> 00:11:50,049
-La consecuencia fue histórica. En 1956, el Reino Unido aprobó la Ley de Aire Limpio, que creó zonas sin humo y cambió la forma de calentar las casas.
+133
+00:10:30,524 --> 00:10:31,994
+Llegaremos a ellas.
 
-53
+134
+00:10:32,443 --> 00:10:34,828
+Londres, 5 de diciembre de 1952.
+
+135
+00:10:34,828 --> 00:10:40,938
+Hacía frío, y millones de hogares quemaban carbón, como también las fábricas y las
+
+136
+00:10:40,938 --> 00:10:43,472
+centrales eléctricas de la ciudad.
+
+137
+00:10:43,472 --> 00:10:45,782
+Un anticiclón detuvo el viento.
+
+138
+00:10:45,783 --> 00:10:51,967
+Y una inversión térmica, una capa de aire cálido encima de una de aire frío, atrapó
+
+139
+00:10:51,967 --> 00:10:55,171
+el humo pegado al suelo, como una tapadera.
+
+140
+00:10:55,621 --> 00:10:58,293
+La niebla se volvió amarilla y espesa.
+
+141
+00:10:58,293 --> 00:11:01,667
+En algunas calles, la gente no se veía los pies.
+
+142
+00:11:01,668 --> 00:11:05,253
+Los autobuses avanzaban guiados por personas a pie.
+
+143
+00:11:05,253 --> 00:11:09,823
+Se suspendieron funciones porque el público no veía el escenario.
+
+144
+00:11:09,822 --> 00:11:12,494
+Y los hospitales empezaron a llenarse.
+
+145
+00:11:14,943 --> 00:11:19,937
+Al principio se calculó que habían muerto unas 4.000 personas más de lo normal.
+
+146
+00:11:19,937 --> 00:11:24,806
+En 2001, un nuevo estudio revisó los datos de los meses siguientes y elevó la
+
+147
+00:11:24,806 --> 00:11:28,852
+estimación a unas 12.000. No todos los investigadores coinciden:
+
+148
+00:11:28,851 --> 00:11:32,391
+en su día, parte de esas muertes se atribuyó a la gripe.
+
+149
+00:11:32,393 --> 00:11:37,702
+Pero todos coinciden en algo: fue uno de los peores episodios de contaminación de la
+
+150
+00:11:37,702 --> 00:11:38,271
+historia.
+
+151
+00:11:38,721 --> 00:11:45,150
+La consecuencia fue histórica. En 1956, el Reino Unido aprobó la Ley de Aire Limpio,
+
+152
+00:11:45,150 --> 00:11:50,049
+que creó zonas sin humo y cambió la forma de calentar las casas.
+
+153
 00:11:50,500 --> 00:11:54,268
 Hay leyes que nacen del aire que respiramos.
 
-54
+154
 00:11:55,268 --> 00:11:59,108
 Y otras… de una puerta cerrada con llave.
 
-55
-00:12:03,857 --> 00:12:16,145
-Era sábado por la tarde. Faltaban minutos para salir del trabajo. Y en menos de media hora, este edificio cambió la vida laboral de millones de personas.
+155
+00:12:03,857 --> 00:12:09,147
+Era sábado por la tarde. Faltaban minutos para salir del trabajo.
 
-56
-00:12:16,596 --> 00:12:37,620
-Nueva York, 25 de marzo de 1911. En las plantas octava, novena y décima del edificio Asch funcionaba la Triangle Shirtwaist Company, un taller de blusas. Trabajaban allí unas 500 personas: en su mayoría mujeres jóvenes inmigrantes, muchas judías e italianas, algunas de apenas 14 años.
+156
+00:12:09,148 --> 00:12:15,413
+Y en menos de media hora, este edificio cambió la vida laboral de millones de
 
-57
-00:12:38,070 --> 00:12:56,694
-Hacia las 16:40, el fuego prendió en la octava planta, probablemente en un cubo de retales. Se extendió muy rápido. En la novena, una de las puertas estaba cerrada con llave. La escalera de incendios exterior se derrumbó. Y las escaleras de los bomberos no llegaban tan alto.
+157
+00:12:15,413 --> 00:12:16,145
+personas.
 
-58
+158
+00:12:16,596 --> 00:12:18,999
+Nueva York, 25 de marzo de 1911.
+
+159
+00:12:18,999 --> 00:12:24,931
+En las plantas octava, novena y décima del edificio Asch funcionaba la Triangle
+
+160
+00:12:24,931 --> 00:12:27,934
+Shirtwaist Company, un taller de blusas.
+
+161
+00:12:27,933 --> 00:12:30,486
+Trabajaban allí unas 500 personas:
+
+162
+00:12:30,486 --> 00:12:36,493
+en su mayoría mujeres jóvenes inmigrantes, muchas judías e italianas, algunas de
+
+163
+00:12:36,494 --> 00:12:37,620
+apenas 14 años.
+
+164
+00:12:38,070 --> 00:12:43,705
+Hacia las 16:40, el fuego prendió en la octava planta, probablemente en un cubo de
+
+165
+00:12:43,705 --> 00:12:45,903
+retales. Se extendió muy rápido.
+
+166
+00:12:45,903 --> 00:12:49,889
+En la novena, una de las puertas estaba cerrada con llave.
+
+167
+00:12:49,889 --> 00:12:53,050
+La escalera de incendios exterior se derrumbó.
+
+168
+00:12:53,052 --> 00:12:56,694
+Y las escaleras de los bomberos no llegaban tan alto.
+
+169
 00:12:59,144 --> 00:13:04,855
 Murieron 146 personas: 123 mujeres y 23 hombres.
 
-59
-00:13:05,306 --> 00:13:17,234
-Los dueños fueron juzgados por homicidio… y absueltos. Pero la indignación llenó las calles. Decenas de miles de personas acompañaron el cortejo en memoria de las víctimas.
+170
+00:13:05,306 --> 00:13:09,095
+Los dueños fueron juzgados por homicidio… y absueltos.
 
-60
-00:13:17,683 --> 00:13:38,131
-Nueva York creó una comisión que impulsó decenas de leyes: salidas de emergencia, puertas que abren hacia fuera, rociadores, inspecciones. Una testigo de aquel incendio, Frances Perkins, llegaría a ser la primera mujer en el Gabinete de Estados Unidos, como secretaria de Trabajo.
+171
+00:13:09,095 --> 00:13:11,691
+Pero la indignación llenó las calles.
 
-61
-00:13:38,581 --> 00:13:46,165
-Setenta años después, en el otro extremo del país, una montaña empezó a hincharse… como si respirara.
+172
+00:13:11,691 --> 00:13:17,234
+Decenas de miles de personas acompañaron el cortejo en memoria de las víctimas.
 
-62
+173
+00:13:17,683 --> 00:13:21,966
+Nueva York creó una comisión que impulsó decenas de leyes:
+
+174
+00:13:21,966 --> 00:13:27,798
+salidas de emergencia, puertas que abren hacia fuera, rociadores, inspecciones.
+
+175
+00:13:27,797 --> 00:13:33,850
+Una testigo de aquel incendio, Frances Perkins, llegaría a ser la primera mujer en
+
+176
+00:13:33,850 --> 00:13:38,132
+el Gabinete de Estados Unidos, como secretaria de Trabajo.
+
+177
+00:13:38,581 --> 00:13:44,801
+Setenta años después, en el otro extremo del país, una montaña empezó a hincharse…
+
+178
+00:13:44,801 --> 00:13:46,166
+como si respirara.
+
+179
 00:13:50,916 --> 00:13:56,484
 Esta montaña perfecta perdió en un instante unos 400 metros de altura.
 
-63
+180
 00:13:57,484 --> 00:14:00,484
 Así se veía… antes.
 
-64
-00:14:00,933 --> 00:14:22,557
-Estado de Washington, marzo de 1980. El monte Santa Helena despertó tras más de un siglo de calma. Primero, terremotos. Después, explosiones de vapor. Y algo inquietante: la ladera norte se hinchaba como un globo, hasta metro y medio al día. Se cerró la zona.
+181
+00:14:00,933 --> 00:14:03,986
+Estado de Washington, marzo de 1980.
 
-65
-00:14:23,008 --> 00:14:38,032
-Un joven vulcanólogo, David Johnston, vigilaba la montaña desde un puesto a unos diez kilómetros. Y en la orilla del lago Spirit, Harry R. Truman, de 83 años, se negaba a abandonar el albergue donde había vivido medio siglo.
+182
+00:14:03,986 --> 00:14:09,159
+El monte Santa Helena despertó tras más de un siglo de calma.
 
-66
-00:14:38,481 --> 00:14:54,250
-Domingo, 18 de mayo. 8:32 de la mañana. Un terremoto de magnitud 5,1 desprendió toda la ladera norte: el mayor deslizamiento de tierra jamás registrado. Sin ese tapón, el volcán estalló… de lado.
+183
+00:14:09,159 --> 00:14:13,485
+Primero, terremotos. Después, explosiones de vapor.
 
-67
-00:14:56,700 --> 00:15:09,300
-Johnston alcanzó a transmitir por radio: "¡Vancouver, Vancouver! ¡Ya está aquí!. Murieron 57 personas. Entre ellas, él… y Harry Truman.
+184
+00:14:13,484 --> 00:14:20,437
+Y algo inquietante: la ladera norte se hinchaba como un globo, hasta metro y medio
 
-68
-00:15:09,750 --> 00:15:25,062
-La explosión derribó unos 600 kilómetros cuadrados de bosque, como si fueran cerillas. Pero Santa Helena se convirtió también en uno de los volcanes mejor estudiados del mundo, y cambió para siempre la forma de vigilar volcanes y decidir evacuaciones.
+185
+00:14:20,437 --> 00:14:22,557
+al día. Se cerró la zona.
 
-69
-00:15:25,511 --> 00:15:35,735
-Santa Helena tuvo testigos, sismógrafos y cámaras. Pero hubo una tragedia que, durante más de un siglo, solo dejó preguntas.
+186
+00:14:23,008 --> 00:14:28,447
+Un joven vulcanólogo, David Johnston, vigilaba la montaña desde un puesto a unos
 
-70
-00:15:40,485 --> 00:15:49,653
-Dos de los barcos mejor equipados de su tiempo. Comida para tres años. 129 hombres.
+187
+00:14:28,447 --> 00:14:32,322
+diez kilómetros. Y en la orilla del lago Spirit, Harry R.
 
-71
+188
+00:14:32,322 --> 00:14:37,625
+Truman, de 83 años, se negaba a abandonar el albergue donde había vivido medio
+
+189
+00:14:37,624 --> 00:14:38,032
+siglo.
+
+190
+00:14:38,481 --> 00:14:41,684
+Domingo, 18 de mayo. 8:32 de la mañana.
+
+191
+00:14:41,684 --> 00:14:46,694
+Un terremoto de magnitud 5,1 desprendió toda la ladera norte:
+
+192
+00:14:46,693 --> 00:14:50,799
+el mayor deslizamiento de tierra jamás registrado.
+
+193
+00:14:50,801 --> 00:14:54,250
+Sin ese tapón, el volcán estalló… de lado.
+
+194
+00:14:56,700 --> 00:15:00,489
+Johnston alcanzó a transmitir por radio:
+
+195
+00:15:00,489 --> 00:15:04,184
+"¡Vancouver, Vancouver! ¡Ya está aquí!.
+
+196
+00:15:04,183 --> 00:15:09,299
+Murieron 57 personas. Entre ellas, él… y Harry Truman.
+
+197
+00:15:09,750 --> 00:15:14,442
+La explosión derribó unos 600 kilómetros cuadrados de bosque, como si fueran
+
+198
+00:15:14,442 --> 00:15:19,196
+cerillas. Pero Santa Helena se convirtió también en uno de los volcanes mejor
+
+199
+00:15:19,197 --> 00:15:24,259
+estudiados del mundo, y cambió para siempre la forma de vigilar volcanes y decidir
+
+200
+00:15:24,259 --> 00:15:25,062
+evacuaciones.
+
+201
+00:15:25,511 --> 00:15:29,667
+Santa Helena tuvo testigos, sismógrafos y cámaras.
+
+202
+00:15:29,668 --> 00:15:35,735
+Pero hubo una tragedia que, durante más de un siglo, solo dejó preguntas.
+
+203
+00:15:40,485 --> 00:15:45,740
+Dos de los barcos mejor equipados de su tiempo.
+
+204
+00:15:45,740 --> 00:15:49,653
+Comida para tres años. 129 hombres.
+
+205
 00:15:50,653 --> 00:15:52,909
 Ninguno volvió.
 
-72
-00:15:53,360 --> 00:16:16,111
-El 19 de mayo de 1845, Sir John Franklin zarpó de Inglaterra con el HMS Erebus y el HMS Terror. Su misión: encontrar el Paso del Noroeste, la ruta que une el Atlántico y el Pacífico por el norte de América, que buscaban los navegantes desde hacía siglos. Llevaban calefacción, una biblioteca y miles de latas de conserva.
+206
+00:15:53,360 --> 00:15:59,298
+El 19 de mayo de 1845, Sir John Franklin zarpó de Inglaterra con el HMS Erebus y el
 
-73
-00:16:16,562 --> 00:16:26,402
-Ese verano, unos balleneros los vieron en la bahía de Baffin, esperando a que se abriera el hielo. Fue la última vez que alguien los vio.
+207
+00:15:59,298 --> 00:16:05,235
+HMS Terror. Su misión: encontrar el Paso del Noroeste, la ruta que une el Atlántico
 
-74
-00:16:28,851 --> 00:17:01,587
-Durante años, nadie supo nada. Hasta que, en 1859, una expedición encontró una nota escondida bajo un montón de piedras. En los márgenes, otra mano había añadido el final de la historia: los barcos llevaban atrapados en el hielo desde septiembre de 1846. Franklin había muerto el 11 de junio de 1847. Y el 22 de abril de 1848, los 105 supervivientes abandonaron los barcos para intentar sobrevivir a pie.
+208
+00:16:05,236 --> 00:16:10,817
+y el Pacífico por el norte de América, que buscaban los navegantes desde hacía
 
-75
-00:17:02,038 --> 00:17:08,109
-Caminaron hacia el sur, por uno de los lugares más hostiles del planeta. Ninguno llegó.
+209
+00:16:10,817 --> 00:16:16,111
+siglos. Llevaban calefacción, una biblioteca y miles de latas de conserva.
 
-76
-00:17:10,559 --> 00:17:30,864
-Las primeras pistas fueron tres tumbas en la isla Beechey. En 1854, el explorador John Rae recogió testimonios de los inuit: habían visto a hombres blancos agotados y hambrientos caminando hacia el sur. Los análisis de algunos restos confirmarían después que los últimos supervivientes vivieron situaciones extremas.
+210
+00:16:16,562 --> 00:16:22,350
+Ese verano, unos balleneros los vieron en la bahía de Baffin, esperando a que se
 
-77
-00:17:31,314 --> 00:17:48,738
-Durante más de 160 años, los barcos fueron un misterio. En 2014, Parks Canada, guiada en parte por la tradición oral inuit, encontró el Erebus. En 2016 apareció el Terror, tan bien conservado que aún había platos en sus estantes.
+211
+00:16:22,350 --> 00:16:26,402
+abriera el hielo. Fue la última vez que alguien los vio.
 
-78
-00:17:49,188 --> 00:17:57,708
-Franklin perdió a sus hombres en el lugar más remoto del planeta. La última historia no ocurrió en un solo lugar.
+212
+00:16:28,851 --> 00:16:35,678
+Durante años, nadie supo nada. Hasta que, en 1859, una expedición encontró una nota
 
-79
+213
+00:16:35,678 --> 00:16:38,639
+escondida bajo un montón de piedras.
+
+214
+00:16:38,639 --> 00:16:43,985
+En los márgenes, otra mano había añadido el final de la historia:
+
+215
+00:16:43,985 --> 00:16:49,496
+los barcos llevaban atrapados en el hielo desde septiembre de 1846.
+
+216
+00:16:49,496 --> 00:16:53,197
+Franklin había muerto el 11 de junio de 1847.
+
+217
+00:16:53,197 --> 00:16:59,448
+Y el 22 de abril de 1848, los 105 supervivientes abandonaron los barcos para
+
+218
+00:16:59,448 --> 00:17:01,587
+intentar sobrevivir a pie.
+
+219
+00:17:02,038 --> 00:17:07,122
+Caminaron hacia el sur, por uno de los lugares más hostiles del planeta.
+
+220
+00:17:07,122 --> 00:17:08,110
+Ninguno llegó.
+
+221
+00:17:10,559 --> 00:17:14,333
+Las primeras pistas fueron tres tumbas en la isla Beechey.
+
+222
+00:17:14,334 --> 00:17:18,564
+En 1854, el explorador John Rae recogió testimonios de los inuit:
+
+223
+00:17:18,564 --> 00:17:23,575
+habían visto a hombres blancos agotados y hambrientos caminando hacia el sur.
+
+224
+00:17:23,575 --> 00:17:28,911
+Los análisis de algunos restos confirmarían después que los últimos supervivientes
+
+225
+00:17:28,912 --> 00:17:30,864
+vivieron situaciones extremas.
+
+226
+00:17:31,314 --> 00:17:35,554
+Durante más de 160 años, los barcos fueron un misterio.
+
+227
+00:17:35,554 --> 00:17:41,644
+En 2014, Parks Canada, guiada en parte por la tradición oral inuit, encontró el
+
+228
+00:17:41,644 --> 00:17:48,043
+Erebus. En 2016 apareció el Terror, tan bien conservado que aún había platos en sus
+
+229
+00:17:48,044 --> 00:17:48,738
+estantes.
+
+230
+00:17:49,188 --> 00:17:54,133
+Franklin perdió a sus hombres en el lugar más remoto del planeta.
+
+231
+00:17:54,133 --> 00:17:57,708
+La última historia no ocurrió en un solo lugar.
+
+232
 00:17:58,708 --> 00:18:01,779
 Ocurrió en todo el mundo a la vez.
 
-80
-00:18:06,529 --> 00:18:19,682
-Esta tragedia no la provocó un volcán. Ni el hielo. Ni el fuego. La causó algo invisible… y mató a más personas que la guerra que se estaba librando.
+233
+00:18:06,529 --> 00:18:09,930
+Esta tragedia no la provocó un volcán.
 
-81
-00:18:20,132 --> 00:18:40,628
-1918. La Primera Guerra Mundial movía a millones de soldados en barcos y trenes. Y con ellos viajó un virus de la gripe especialmente agresivo. Uno de los primeros brotes documentados se registró en marzo en un campamento militar de Kansas. En pocos meses, había llegado a casi todos los rincones del planeta.
+234
+00:18:09,930 --> 00:18:16,998
+Ni el hielo. Ni el fuego. La causó algo invisible… y mató a más personas que la
 
-82
-00:18:41,077 --> 00:18:57,061
-La llamaron "gripe española. Pero no empezó en España. España era neutral, su prensa no estaba censurada y fue de los primeros países en hablar abiertamente de la epidemia. Su origen exacto… sigue siendo desconocido.
+235
+00:18:16,998 --> 00:18:19,682
+guerra que se estaba librando.
 
-83
-00:18:57,511 --> 00:19:14,743
-Llegó en oleadas. La segunda, en el otoño de 1918, fue la más mortífera. Cerraron escuelas, teatros e iglesias. Se impusieron mascarillas. Y tenía algo desconcertante: golpeaba con dureza a adultos jóvenes y sanos.
+236
+00:18:20,132 --> 00:18:25,508
+1918. La Primera Guerra Mundial movía a millones de soldados en barcos y trenes.
 
-84
-00:19:17,193 --> 00:19:35,817
-Se calcula que se infectó un tercio de la humanidad: unos 500 millones de personas. Los Centros para el Control de Enfermedades de Estados Unidos estiman al menos 50 millones de muertes. Otras estimaciones van de 17 a 100 millones, porque en gran parte del mundo nadie pudo contar a los muertos.
+237
+00:18:25,508 --> 00:18:29,673
+Y con ellos viajó un virus de la gripe especialmente agresivo.
 
-85
-00:19:36,268 --> 00:19:52,996
-Durante casi un siglo, nadie supo exactamente qué virus fue. En 2005, unos científicos lograron reconstruirlo a partir de muestras conservadas, algunas recuperadas del suelo helado de Alaska. Era un virus de gripe A, subtipo H1N1.
+238
+00:18:29,673 --> 00:18:34,847
+Uno de los primeros brotes documentados se registró en marzo en un campamento
 
-86
-00:19:53,445 --> 00:20:03,189
-Diez tragedias. Diez lugares. Y una pregunta que dejamos pendiente al principio: ¿qué tienen en común?
+239
+00:18:34,848 --> 00:18:40,090
+militar de Kansas. En pocos meses, había llegado a casi todos los rincones del
 
-87
-00:20:04,190 --> 00:20:29,077
-Que de cada una aprendimos algo. Botes salvavidas para todos. Puertas de emergencia que no se cierran con llave. Aire más limpio. Volcanes vigilados y lagos desgasificados. Sistemas para detectar epidemias. Muchas de las normas que hoy damos por normales nacieron de estas historias.
+240
+00:18:40,089 --> 00:18:40,627
+planeta.
 
-88
+241
+00:18:41,077 --> 00:18:45,129
+La llamaron "gripe española. Pero no empezó en España.
+
+242
+00:18:45,130 --> 00:18:51,208
+España era neutral, su prensa no estaba censurada y fue de los primeros países en
+
+243
+00:18:51,209 --> 00:18:53,835
+hablar abiertamente de la epidemia.
+
+244
+00:18:53,835 --> 00:18:57,062
+Su origen exacto… sigue siendo desconocido.
+
+245
+00:18:57,511 --> 00:19:03,392
+Llegó en oleadas. La segunda, en el otoño de 1918, fue la más mortífera.
+
+246
+00:19:03,392 --> 00:19:06,495
+Cerraron escuelas, teatros e iglesias.
+
+247
+00:19:06,496 --> 00:19:10,988
+Se impusieron mascarillas. Y tenía algo desconcertante:
+
+248
+00:19:10,987 --> 00:19:14,744
+golpeaba con dureza a adultos jóvenes y sanos.
+
+249
+00:19:17,193 --> 00:19:20,521
+Se calcula que se infectó un tercio de la humanidad:
+
+250
+00:19:20,521 --> 00:19:25,450
+unos 500 millones de personas. Los Centros para el Control de Enfermedades de
+
+251
+00:19:25,450 --> 00:19:28,970
+Estados Unidos estiman al menos 50 millones de muertes.
+
+252
+00:19:28,970 --> 00:19:34,153
+Otras estimaciones van de 17 a 100 millones, porque en gran parte del mundo nadie
+
+253
+00:19:34,153 --> 00:19:35,817
+pudo contar a los muertos.
+
+254
+00:19:36,268 --> 00:19:40,689
+Durante casi un siglo, nadie supo exactamente qué virus fue.
+
+255
+00:19:40,689 --> 00:19:46,731
+En 2005, unos científicos lograron reconstruirlo a partir de muestras conservadas,
+
+256
+00:19:46,731 --> 00:19:50,195
+algunas recuperadas del suelo helado de Alaska.
+
+257
+00:19:50,195 --> 00:19:52,995
+Era un virus de gripe A, subtipo H1N1.
+
+258
+00:19:53,445 --> 00:20:01,163
+Diez tragedias. Diez lugares. Y una pregunta que dejamos pendiente al principio:
+
+259
+00:20:01,163 --> 00:20:03,190
+¿qué tienen en común?
+
+260
+00:20:04,190 --> 00:20:07,045
+Que de cada una aprendimos algo.
+
+261
+00:20:07,045 --> 00:20:14,092
+Botes salvavidas para todos. Puertas de emergencia que no se cierran con llave.
+
+262
+00:20:14,092 --> 00:20:19,355
+Aire más limpio. Volcanes vigilados y lagos desgasificados.
+
+263
+00:20:19,355 --> 00:20:22,298
+Sistemas para detectar epidemias.
+
+264
+00:20:22,298 --> 00:20:29,077
+Muchas de las normas que hoy damos por normales nacieron de estas historias.
+
+265
 00:20:29,528 --> 00:20:35,695
 Detrás de cada cifra hubo personas que esa mañana pensaban que sería un día normal.
 
-89
+266
 00:20:36,695 --> 00:20:41,063
 Recordarlas… es también una forma de protegernos.
 
-90
-00:20:41,513 --> 00:20:53,897
-Si este documental te ha hecho pensar, suscríbete y activa la campana: hay muchas más historias reales esperando ser contadas. Y cuéntame en los comentarios cuál de estas diez no conocías.
+267
+00:20:41,513 --> 00:20:46,174
+Si este documental te ha hecho pensar, suscríbete y activa la campana:
+
+268
+00:20:46,174 --> 00:20:49,836
+hay muchas más historias reales esperando ser contadas.
+
+269
+00:20:49,836 --> 00:20:53,897
+Y cuéntame en los comentarios cuál de estas diez no conocías.
 
