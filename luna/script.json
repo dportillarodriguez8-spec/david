@@ -1,0 +1,324 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.22,
+ "group_gap": 0.05,
+ "tail": 2.0,
+ "scene_whoosh": false,
+ "roles": {
+  "L": {
+   "voice": "es-ES-ElviraNeural",
+   "rate": "+20%",
+   "pitch": "+6Hz"
+  },
+  "S": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+16%",
+   "pitch": "-6Hz"
+  }
+ },
+ "moods": [
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "comic",
+  "happy",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "S",
+   "text": "¿Sabías que si la Luna desapareciera… la Tierra cambiaría muchísimo?"
+  },
+  {
+   "who": "L",
+   "text": "¡¿Qué?! ¿Dónde está la Luna? ¡Estaba ahí hace un segundo!"
+  },
+  {
+   "who": "S",
+   "text": "Tranquila, es solo un experimento. Lo primero que notarías… estaría en el mar."
+  },
+  {
+   "who": "S",
+   "text": "La Luna tira del agua de los océanos y forma las mareas. Sin ella, solo quedaría el tirón del Sol."
+  },
+  {
+   "who": "S",
+   "text": "Las mareas serían unas tres veces más débiles, y muchas costas cambiarían por completo."
+  },
+  {
+   "who": "S",
+   "text": "Y las noches… sin la luz de la Luna, solo nos alumbrarían las estrellas. Serían muchísimo más oscuras."
+  },
+  {
+   "who": "S",
+   "text": "Muchos animales que se guían por la Luna, como las crías de tortuga o los corales, quedarían desorientados."
+  },
+  {
+   "who": "S",
+   "text": "Y lo más serio: la Luna estabiliza el eje de la Tierra. Sin ella, en millones de años, su inclinación podría variar mucho más… y con ella, el clima y las estaciones."
+  },
+  {
+   "who": "L",
+   "text": "O sea, que la Luna no está ahí solo para salir bonita en las fotos…"
+  },
+  {
+   "who": "S",
+   "text": "¡Exacto! Es como el equilibrista de nuestro planeta."
+  },
+  {
+   "who": "L",
+   "text": "Pues que vuelva ya, ¡que esta noche tenía foto con filtro!"
+  },
+  {
+   "who": "S",
+   "text": "¿Qué otro «qué pasaría si» quieres ver? ¡Síguenos!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "luna",
+  "desapareciera",
+  "tierra",
+  "muchísimo",
+  "mar",
+  "mareas",
+  "sol",
+  "tres",
+  "débiles",
+  "costas",
+  "noches",
+  "estrellas",
+  "oscuras",
+  "animales",
+  "tortuga",
+  "corales",
+  "eje",
+  "inclinación",
+  "clima",
+  "estaciones",
+  "fotos",
+  "equilibrista",
+  "filtro",
+  "síguenos"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "desapareciera",
+   "fx": "warp",
+   "g": 0.5,
+   "name": "desapareciera0"
+  },
+  {
+   "s": 0,
+   "w": "muchísimo",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "muchísimo0"
+  },
+  {
+   "s": 1,
+   "w": "qué",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "qué1"
+  },
+  {
+   "s": 1,
+   "w": "luna",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "luna1"
+  },
+  {
+   "s": 2,
+   "w": "experimento",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "experimento2"
+  },
+  {
+   "s": 2,
+   "w": "mar",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "mar2"
+  },
+  {
+   "s": 3,
+   "w": "tira",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "tira3"
+  },
+  {
+   "s": 3,
+   "w": "mareas",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "mareas3"
+  },
+  {
+   "s": 3,
+   "w": "sol",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "sol3"
+  },
+  {
+   "s": 4,
+   "w": "tres",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "tres4"
+  },
+  {
+   "s": 4,
+   "w": "costas",
+   "fx": "splash",
+   "g": 0.3,
+   "name": "costas4"
+  },
+  {
+   "s": 5,
+   "w": "estrellas",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "estrellas5"
+  },
+  {
+   "s": 5,
+   "w": "oscuras",
+   "fx": "rumble",
+   "g": 0.4,
+   "name": "oscuras5"
+  },
+  {
+   "s": 6,
+   "w": "tortuga",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "tortuga6"
+  },
+  {
+   "s": 6,
+   "w": "corales",
+   "fx": "bubbles",
+   "g": 0.35,
+   "name": "corales6"
+  },
+  {
+   "s": 6,
+   "w": "desorientados",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "desorientados6"
+  },
+  {
+   "s": 7,
+   "w": "serio",
+   "fx": "rumble",
+   "g": 0.45,
+   "name": "serio7"
+  },
+  {
+   "s": 7,
+   "w": "eje",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "eje7"
+  },
+  {
+   "s": 7,
+   "w": "variar",
+   "fx": "warp",
+   "g": 0.4,
+   "name": "variar7"
+  },
+  {
+   "s": 7,
+   "w": "estaciones",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "estaciones7"
+  },
+  {
+   "s": 8,
+   "w": "fotos",
+   "fx": "shutter",
+   "g": 0.45,
+   "name": "fotos8"
+  },
+  {
+   "s": 9,
+   "w": "equilibrista",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "equilibrista9"
+  },
+  {
+   "s": 10,
+   "w": "vuelva",
+   "fx": "warp",
+   "g": 0.45,
+   "name": "vuelva10"
+  },
+  {
+   "s": 10,
+   "w": "filtro",
+   "fx": "shutter",
+   "g": 0.5,
+   "name": "filtro10"
+  },
+  {
+   "s": 11,
+   "w": "síguenos",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "síguenos11"
+  }
+ ]
+}
