@@ -1,0 +1,314 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.22,
+ "group_gap": 0.05,
+ "tail": 2.0,
+ "scene_whoosh": false,
+ "roles": {
+  "C": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+18%",
+   "pitch": "+6Hz"
+  },
+  "M": {
+   "voice": "es-ES-ElviraNeural",
+   "rate": "+16%",
+   "pitch": "+0Hz"
+  }
+ },
+ "moods": [
+  "epic",
+  "mystery",
+  "happy",
+  "epic",
+  "mystery",
+  "epic",
+  "epic",
+  "mystery",
+  "epic",
+  "epic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "C",
+   "text": "¡¿Pero qué es eso?! ¡Esa ola es gigantesca!"
+  },
+  {
+   "who": "C",
+   "text": "¿Cómo puede el agua formar una ola tan enorme?"
+  },
+  {
+   "who": "M",
+   "text": "¡Buena pregunta! Soy oceanógrafa: te lo explico. Casi todas las olas nacen del viento."
+  },
+  {
+   "who": "M",
+   "text": "Cuando el viento sopla sobre el mar, empuja la superficie y le va pasando su energía."
+  },
+  {
+   "who": "M",
+   "text": "Y mira aquí abajo: el agua casi no avanza. Cada partícula da vueltas en círculo… lo que viaja es la energía."
+  },
+  {
+   "who": "M",
+   "text": "Cuanto más fuerte sopla el viento, más tiempo dura y más distancia recorre… más grandes se hacen las olas."
+  },
+  {
+   "who": "M",
+   "text": "Al llegar a la costa, el fondo frena la parte de abajo: la ola se frena, crece hacia arriba… y rompe."
+  },
+  {
+   "who": "C",
+   "text": "Entonces, ¿un tsunami es lo mismo, pero más grande?"
+  },
+  {
+   "who": "M",
+   "text": "¡No! Casi siempre lo provoca un terremoto bajo el mar, y mueve el océano entero, desde el fondo hasta la superficie."
+  },
+  {
+   "who": "M",
+   "text": "En alta mar apenas se nota, pero viaja tan rápido como un avión. Y en la costa, el agua entra y entra sin parar."
+  },
+  {
+   "who": "C",
+   "text": "Vale… pues yo hoy me quedo en la toalla."
+  },
+  {
+   "who": "M",
+   "text": "¡Jaja! ¿Qué fenómeno del mar explicamos ahora? ¡Síguenos!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "ola",
+  "gigantesca",
+  "enorme",
+  "viento",
+  "energía",
+  "abajo",
+  "círculo",
+  "fuerte",
+  "tiempo",
+  "distancia",
+  "grandes",
+  "costa",
+  "fondo",
+  "crece",
+  "rompe",
+  "tsunami",
+  "terremoto",
+  "entero",
+  "avión",
+  "toalla",
+  "síguenos"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "gigantesca",
+   "fx": "boom",
+   "g": 0.5,
+   "name": "gigantesca0"
+  },
+  {
+   "s": 1,
+   "w": "enorme",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "enorme1"
+  },
+  {
+   "s": 2,
+   "w": "oceanógrafa",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "oceanógrafa2"
+  },
+  {
+   "s": 2,
+   "w": "viento",
+   "fx": "whoosh",
+   "g": 0.4,
+   "name": "viento2"
+  },
+  {
+   "s": 3,
+   "w": "empuja",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "empuja3"
+  },
+  {
+   "s": 3,
+   "w": "energía",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "energía3"
+  },
+  {
+   "s": 4,
+   "w": "abajo",
+   "fx": "bubbles",
+   "g": 0.45,
+   "name": "abajo4"
+  },
+  {
+   "s": 4,
+   "w": "círculo",
+   "fx": "bloop",
+   "g": 0.35,
+   "name": "círculo4"
+  },
+  {
+   "s": 4,
+   "w": "energía",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "energía4"
+  },
+  {
+   "s": 5,
+   "w": "fuerte",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "fuerte5"
+  },
+  {
+   "s": 5,
+   "w": "tiempo",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "tiempo5"
+  },
+  {
+   "s": 5,
+   "w": "distancia",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "distancia5"
+  },
+  {
+   "s": 5,
+   "w": "grandes",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "grandes5"
+  },
+  {
+   "s": 6,
+   "w": "costa",
+   "fx": "splash",
+   "g": 0.3,
+   "name": "costa6"
+  },
+  {
+   "s": 6,
+   "w": "crece",
+   "fx": "whoosh",
+   "g": 0.35,
+   "name": "crece6"
+  },
+  {
+   "s": 6,
+   "w": "rompe",
+   "fx": "splash",
+   "g": 0.55,
+   "name": "rompe6"
+  },
+  {
+   "s": 7,
+   "w": "tsunami",
+   "fx": "rumble",
+   "g": 0.5,
+   "name": "tsunami7"
+  },
+  {
+   "s": 8,
+   "w": "no",
+   "fx": "boing",
+   "g": 0.4,
+   "name": "no8"
+  },
+  {
+   "s": 8,
+   "w": "terremoto",
+   "fx": "rumble",
+   "g": 0.6,
+   "name": "terremoto8"
+  },
+  {
+   "s": 8,
+   "w": "entero",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "entero8"
+  },
+  {
+   "s": 9,
+   "w": "avión",
+   "fx": "whoosh",
+   "g": 0.45,
+   "name": "avión9"
+  },
+  {
+   "s": 9,
+   "w": "costa",
+   "fx": "splash",
+   "g": 0.4,
+   "name": "costa9"
+  },
+  {
+   "s": 10,
+   "w": "toalla",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "toalla10"
+  },
+  {
+   "s": 11,
+   "w": "síguenos",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "síguenos11"
+  }
+ ]
+}
