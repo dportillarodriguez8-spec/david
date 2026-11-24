@@ -11,7 +11,8 @@ const Punch = ({children}) => {
   const f = useCurrentFrame();
   const last = HITS.filter((h) => h <= f).pop() ?? -100;
   const k = Math.max(0, 1 - (f - last) / 7);
-  return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * k * k})`, transformOrigin: '540px 960px'}}>{children}</AbsoluteFill>;
+  const cut = TL.scenes.map((sc) => fr(sc.start)).filter((h) => h <= f).pop() ?? -100; const c = Math.max(0, 1 - (f - cut) / 6);
+  return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * k * k + 0.12 * c * c})`, filter: c > 0.05 ? `blur(${(c * 8).toFixed(1)}px)` : undefined, transformOrigin: '540px 960px'}}>{children}</AbsoluteFill>;
 };
 export const Main = () => (
   <AbsoluteFill style={{background: '#000', fontFamily: 'Fredoka'}}>

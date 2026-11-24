@@ -12,7 +12,7 @@ const toonGrad = () => { if (_toon) return _toon; const d = new Uint8Array([70, 
 const Toon = ({color, emissive = '#000000'}) => <meshToonMaterial color={color} gradientMap={toonGrad()} emissive={emissive} />;
 
 /** Cámara: posición y punto al que mira, fijados cada fotograma. */
-const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); camera.position.set(...pos); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); return null; };
+const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); const fr = useCurrentFrame(); const k = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.006; camera.position.set(pos[0] + Math.sin(fr / 23) * k * 2, pos[1] + Math.sin(fr / 17) * k, pos[2]); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); return null; };
 
 /** Lienzo 3D (renderizado a media resolución y ampliado). */
 export const Stage = ({cam, look, fov, bg = '#050816', children}) => (

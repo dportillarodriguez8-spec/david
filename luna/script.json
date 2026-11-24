@@ -1,18 +1,18 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "gap": 0.22,
- "group_gap": 0.05,
- "tail": 2.0,
+ "gap": 0.1,
+ "group_gap": 0.02,
+ "tail": 1.6,
  "scene_whoosh": false,
  "roles": {
   "L": {
    "voice": "es-ES-ElviraNeural",
-   "rate": "+20%",
+   "rate": "+36%",
    "pitch": "+6Hz"
   },
   "S": {
    "voice": "es-ES-AlvaroNeural",
-   "rate": "+16%",
+   "rate": "+34%",
    "pitch": "-6Hz"
   }
  },
@@ -148,177 +148,139 @@
   {
    "s": 0,
    "w": "desapareciera",
+   "name": "desapareciera0",
    "fx": "warp",
-   "g": 0.5,
-   "name": "desapareciera0"
+   "g": 0.35
   },
   {
    "s": 0,
    "w": "muchísimo",
-   "fx": "boom",
-   "g": 0.4,
    "name": "muchísimo0"
   },
   {
    "s": 1,
    "w": "qué",
-   "fx": "boing",
-   "g": 0.45,
    "name": "qué1"
   },
   {
    "s": 1,
    "w": "luna",
-   "fx": "whoosh",
-   "g": 0.3,
    "name": "luna1"
   },
   {
    "s": 2,
    "w": "experimento",
-   "fx": "ding",
-   "g": 0.35,
    "name": "experimento2"
   },
   {
    "s": 2,
    "w": "mar",
-   "fx": "splash",
-   "g": 0.35,
    "name": "mar2"
   },
   {
    "s": 3,
    "w": "tira",
-   "fx": "whoosh",
-   "g": 0.35,
    "name": "tira3"
   },
   {
    "s": 3,
    "w": "mareas",
-   "fx": "splash",
-   "g": 0.35,
    "name": "mareas3"
   },
   {
    "s": 3,
    "w": "sol",
-   "fx": "ding",
-   "g": 0.35,
    "name": "sol3"
   },
   {
    "s": 4,
    "w": "tres",
+   "name": "tres4",
    "fx": "boom",
-   "g": 0.4,
-   "name": "tres4"
+   "g": 0.25
   },
   {
    "s": 4,
    "w": "costas",
-   "fx": "splash",
-   "g": 0.3,
    "name": "costas4"
   },
   {
    "s": 5,
    "w": "estrellas",
-   "fx": "ding",
-   "g": 0.3,
    "name": "estrellas5"
   },
   {
    "s": 5,
    "w": "oscuras",
+   "name": "oscuras5",
    "fx": "rumble",
-   "g": 0.4,
-   "name": "oscuras5"
+   "g": 0.25
   },
   {
    "s": 6,
    "w": "tortuga",
-   "fx": "pop",
-   "g": 0.35,
    "name": "tortuga6"
   },
   {
    "s": 6,
    "w": "corales",
-   "fx": "bubbles",
-   "g": 0.35,
    "name": "corales6"
   },
   {
    "s": 6,
    "w": "desorientados",
-   "fx": "boing",
-   "g": 0.4,
    "name": "desorientados6"
   },
   {
    "s": 7,
    "w": "serio",
-   "fx": "rumble",
-   "g": 0.45,
    "name": "serio7"
   },
   {
    "s": 7,
    "w": "eje",
-   "fx": "whoosh",
-   "g": 0.35,
    "name": "eje7"
   },
   {
    "s": 7,
    "w": "variar",
+   "name": "variar7",
    "fx": "warp",
-   "g": 0.4,
-   "name": "variar7"
+   "g": 0.25
   },
   {
    "s": 7,
    "w": "estaciones",
-   "fx": "boom",
-   "g": 0.35,
    "name": "estaciones7"
   },
   {
    "s": 8,
    "w": "fotos",
-   "fx": "shutter",
-   "g": 0.45,
    "name": "fotos8"
   },
   {
    "s": 9,
    "w": "equilibrista",
-   "fx": "ding",
-   "g": 0.4,
    "name": "equilibrista9"
   },
   {
    "s": 10,
    "w": "vuelva",
-   "fx": "warp",
-   "g": 0.45,
    "name": "vuelva10"
   },
   {
    "s": 10,
    "w": "filtro",
+   "name": "filtro10",
    "fx": "shutter",
-   "g": 0.5,
-   "name": "filtro10"
+   "g": 0.35
   },
   {
    "s": 11,
    "w": "síguenos",
-   "fx": "boom",
-   "g": 0.45,
-   "name": "síguenos11"
+   "name": "síguenos11",
+   "fx": "pop",
+   "g": 0.3
   }
  ]
 }
