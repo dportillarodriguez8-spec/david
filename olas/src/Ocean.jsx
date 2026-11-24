@@ -80,7 +80,7 @@ const Scene = ({cam, look, amp, big, bigZ, shoal, preset, under, fov}) => {
   const {camera} = useThree();
   const P = PRESET[preset];
   camera.position.set(...cam); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(...look);
-  const geo = useMemo(() => new THREE.PlaneGeometry(260, 260, 420, 420), []);
+  const geo = useMemo(() => new THREE.PlaneGeometry(260, 260, 260, 260), []);
   const sun = V(P.sun).normalize();
   const u = {
     uTime: {value: f / 30}, uAmp: {value: amp}, uBig: {value: big}, uBigZ: {value: bigZ}, uShoal: {value: shoal},
@@ -98,7 +98,7 @@ const Scene = ({cam, look, amp, big, bigZ, shoal, preset, under, fov}) => {
 
 /** Plano de océano 3D. cam/look en metros; amp = altura del oleaje; big = altura de la ola gigante y bigZ su posición. */
 export const Ocean = ({cam = [0, 3, 10], look = [0, 1, -40], amp = 1, big = 0, bigZ = -150, shoal = 0, preset = 'day', under = false, fov = 55, children}) => (
-  <ThreeCanvas width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, background: under ? '#04303F' : '#9cc'}} gl={{antialias: true}}>
+  <ThreeCanvas width={540} height={960} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(2)', transformOrigin: '0 0', background: under ? '#04303F' : '#9cc'}} gl={{antialias: true}}>
     <Scene cam={cam} look={look} amp={amp} big={big} bigZ={bigZ} shoal={shoal} preset={preset} under={under} fov={fov} />
     {children}
   </ThreeCanvas>
