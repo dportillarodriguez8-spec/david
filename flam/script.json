@@ -1,0 +1,266 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.1,
+ "group_gap": 0.02,
+ "tail": 1.6,
+ "scene_whoosh": false,
+ "roles": {
+  "L": {
+   "voice": "es-ES-ElviraNeural",
+   "rate": "+28%",
+   "pitch": "+6Hz"
+  },
+  "C": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+26%",
+   "pitch": "-2Hz"
+  }
+ },
+ "moods": [
+  "happy",
+  "happy",
+  "comic",
+  "happy",
+  "comic",
+  "comic",
+  "happy",
+  "happy",
+  "comic",
+  "comic",
+  "comic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "L",
+   "text": "Vale… esto es lo más rosa que he visto en mi vida."
+  },
+  {
+   "who": "L",
+   "text": "¡Hala! ¿Pero por qué son todos tan rosas?"
+  },
+  {
+   "who": "L",
+   "text": "¿Nacen así? ¿Los pintan? ¿Toman demasiado el sol?"
+  },
+  {
+   "who": "C",
+   "text": "Ni pintura ni bronceado: ¡es por lo que comen!"
+  },
+  {
+   "who": "C",
+   "text": "Meten la cabeza del revés en el agua y la filtran con el pico, como si fuera un colador."
+  },
+  {
+   "who": "C",
+   "text": "Así atrapan algas diminutas y pequeños crustáceos, como la artemia."
+  },
+  {
+   "who": "C",
+   "text": "Y esa comida está llena de pigmentos naturales: los carotenoides. Los mismos que dan color a las zanahorias."
+  },
+  {
+   "who": "C",
+   "text": "Su cuerpo los transforma y los lleva a las plumas, la piel y las patas. Cuantos más comen… más rosas."
+  },
+  {
+   "who": "C",
+   "text": "Por eso los polluelos nacen grises o blancos, y tardan hasta unos tres años en ponerse rosas."
+  },
+  {
+   "who": "C",
+   "text": "Al principio, sus padres los alimentan con una especie de leche que fabrican en el buche… ¡y de tanto dar, ellos se quedan más pálidos!"
+  },
+  {
+   "who": "C",
+   "text": "Y si un flamenco deja de comer esos pigmentos, cada pluma nueva le sale más pálida."
+  },
+  {
+   "who": "L",
+   "text": "Pues yo llevo una semana comiendo zanahorias…"
+  },
+  {
+   "who": "C",
+   "text": "Eh… eso también tiñe la piel, ¡pero mejor no lo pruebes! ¡Síguenos para más animales!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ]
+ ],
+ "keywords": [
+  "rosas",
+  "pintan",
+  "sol",
+  "comen",
+  "cabeza",
+  "revés",
+  "pico",
+  "colador",
+  "algas",
+  "crustáceos",
+  "artemia",
+  "pigmentos",
+  "carotenoides",
+  "zanahorias",
+  "plumas",
+  "piel",
+  "patas",
+  "polluelos",
+  "grises",
+  "tres",
+  "años",
+  "pálida",
+  "síguenos",
+  "leche",
+  "buche",
+  "pálidos"
+ ],
+ "cues": [
+  {
+   "s": 1,
+   "w": "rosas",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "rosas1"
+  },
+  {
+   "s": 3,
+   "w": "comen",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "comen3"
+  },
+  {
+   "s": 6,
+   "w": "carotenoides",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "carotenoides6"
+  },
+  {
+   "s": 8,
+   "w": "polluelos",
+   "fx": "pop",
+   "g": 0.25,
+   "name": "polluelos8"
+  },
+  {
+   "s": 11,
+   "w": "zanahorias",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "zanahorias11"
+  },
+  {
+   "s": 12,
+   "w": "síguenos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "síguenos12"
+  },
+  {
+   "s": 2,
+   "w": "pintan",
+   "name": "pintan2"
+  },
+  {
+   "s": 4,
+   "w": "revés",
+   "name": "revés4"
+  },
+  {
+   "s": 4,
+   "w": "colador",
+   "name": "colador4"
+  },
+  {
+   "s": 5,
+   "w": "algas",
+   "name": "algas5"
+  },
+  {
+   "s": 5,
+   "w": "artemia",
+   "name": "artemia5"
+  },
+  {
+   "s": 6,
+   "w": "zanahorias",
+   "name": "zanahorias6"
+  },
+  {
+   "s": 7,
+   "w": "plumas",
+   "name": "plumas7"
+  },
+  {
+   "s": 7,
+   "w": "más",
+   "name": "más7"
+  },
+  {
+   "s": 8,
+   "w": "años",
+   "name": "años8"
+  },
+  {
+   "s": 10,
+   "w": "pálida",
+   "name": "pálida10"
+  },
+  {
+   "s": 12,
+   "w": "tiñe",
+   "name": "tiñe12"
+  },
+  {
+   "s": 9,
+   "w": "leche",
+   "name": "leche9"
+  },
+  {
+   "s": 9,
+   "w": "pálidos",
+   "name": "pálidos9"
+  }
+ ]
+}
