@@ -1,0 +1,265 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.1,
+ "group_gap": 0.02,
+ "tail": 1.6,
+ "scene_whoosh": false,
+ "roles": {
+  "E": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+30%",
+   "pitch": "+4Hz"
+  },
+  "A": {
+   "voice": "es-ES-ElviraNeural",
+   "rate": "+28%",
+   "pitch": "+0Hz"
+  }
+ },
+ "moods": [
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "comic",
+  "mystery",
+  "mystery",
+  "epic",
+  "epic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "E",
+   "text": "¿Y este agujero en el suelo? A ver qué hay aquí abajo…"
+  },
+  {
+   "who": "E",
+   "text": "¡Madre mía! ¡Esto no se acaba nunca! ¡Hay escaleras por todas partes!"
+  },
+  {
+   "who": "A",
+   "text": "Bienvenido a Derinkuyu: una ciudad subterránea excavada en la roca volcánica de Capadocia, en Turquía."
+  },
+  {
+   "who": "A",
+   "text": "Llega a unos ochenta y cinco metros de profundidad, y se calcula que podía refugiar a unas veinte mil personas, con sus animales y su comida."
+  },
+  {
+   "who": "E",
+   "text": "¿Veinte mil? ¿Y qué hacían aquí abajo?"
+  },
+  {
+   "who": "A",
+   "text": "Vivir. Había establos, almacenes, cocinas, lagares para el vino… y hasta una capilla."
+  },
+  {
+   "who": "A",
+   "text": "Para respirar, más de cincuenta pozos de ventilación llevaban aire fresco hasta las plantas más profundas."
+  },
+  {
+   "who": "A",
+   "text": "Y si llegaba un ataque, cerraban los pasillos con estas puertas de piedra redondas, de hasta quinientos kilos… que solo se movían desde dentro."
+  },
+  {
+   "who": "A",
+   "text": "Planta a planta, túnel a túnel: una ciudad entera, excavada a mano."
+  },
+  {
+   "who": "E",
+   "text": "Vale… pero una pregunta importante: ¿aquí había supermercado?"
+  },
+  {
+   "who": "A",
+   "text": "¡Jaja! No, pero los almacenes estaban llenos. ¿Qué lugar increíble exploramos ahora? ¡Síguenos!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ]
+ ],
+ "keywords": [
+  "agujero",
+  "escaleras",
+  "derinkuyu",
+  "capadocia",
+  "turquía",
+  "ochenta",
+  "cinco",
+  "metros",
+  "veinte",
+  "mil",
+  "personas",
+  "establos",
+  "almacenes",
+  "cocinas",
+  "vino",
+  "capilla",
+  "cincuenta",
+  "pozos",
+  "aire",
+  "puertas",
+  "quinientos",
+  "kilos",
+  "dentro",
+  "mano",
+  "supermercado",
+  "síguenos"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "abajo",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "abajo0"
+  },
+  {
+   "s": 2,
+   "w": "derinkuyu",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "derinkuyu2"
+  },
+  {
+   "s": 3,
+   "w": "veinte",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "veinte3"
+  },
+  {
+   "s": 7,
+   "w": "ataque",
+   "fx": "rumble",
+   "g": 0.35,
+   "name": "ataque7"
+  },
+  {
+   "s": 9,
+   "w": "supermercado",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "supermercado9"
+  },
+  {
+   "s": 10,
+   "w": "síguenos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "síguenos10"
+  },
+  {
+   "s": 1,
+   "w": "escaleras",
+   "name": "escaleras1"
+  },
+  {
+   "s": 2,
+   "w": "turquía",
+   "name": "turquía2"
+  },
+  {
+   "s": 3,
+   "w": "ochenta",
+   "name": "ochenta3"
+  },
+  {
+   "s": 3,
+   "w": "animales",
+   "name": "animales3"
+  },
+  {
+   "s": 5,
+   "w": "establos",
+   "name": "establos5"
+  },
+  {
+   "s": 5,
+   "w": "almacenes",
+   "name": "almacenes5"
+  },
+  {
+   "s": 5,
+   "w": "cocinas",
+   "name": "cocinas5"
+  },
+  {
+   "s": 5,
+   "w": "vino",
+   "name": "vino5"
+  },
+  {
+   "s": 5,
+   "w": "capilla",
+   "name": "capilla5"
+  },
+  {
+   "s": 6,
+   "w": "pozos",
+   "name": "pozos6"
+  },
+  {
+   "s": 6,
+   "w": "profundas",
+   "name": "profundas6"
+  },
+  {
+   "s": 7,
+   "w": "puertas",
+   "name": "puertas7"
+  },
+  {
+   "s": 7,
+   "w": "quinientos",
+   "name": "quinientos7"
+  },
+  {
+   "s": 7,
+   "w": "dentro",
+   "name": "dentro7"
+  },
+  {
+   "s": 8,
+   "w": "mano",
+   "name": "mano8"
+  },
+  {
+   "s": 10,
+   "w": "almacenes",
+   "name": "almacenes10"
+  }
+ ]
+}
