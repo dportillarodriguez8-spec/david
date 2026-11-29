@@ -1,0 +1,279 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "gap": 0.1,
+ "group_gap": 0.02,
+ "tail": 1.6,
+ "scene_whoosh": false,
+ "roles": {
+  "P": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+28%",
+   "pitch": "-4Hz"
+  },
+  "E": {
+   "voice": "es-ES-AlvaroNeural",
+   "rate": "+32%",
+   "pitch": "+30Hz"
+  }
+ },
+ "moods": [
+  "happy",
+  "comic",
+  "comic",
+  "mystery",
+  "comic",
+  "comic",
+  "mystery",
+  "comic",
+  "comic",
+  "epic",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  {
+   "who": "P",
+   "text": "Vengo a por una botella de agua. Solo una. Entro y salgo."
+  },
+  {
+   "who": "P",
+   "text": "Uy, galletas… y esto está de oferta… ¡y esto seguro que me hace falta!"
+  },
+  {
+   "who": "E",
+   "text": "¡Ejem! Aquí abajo. En este pasillo, casi nada está colocado por casualidad."
+  },
+  {
+   "who": "E",
+   "text": "Lo que queda a la altura de tus ojos es lo que más se ve… y suele ser lo que más interesa vender. Lo más barato, muchas veces, está más abajo."
+  },
+  {
+   "who": "E",
+   "text": "Los carteles de oferta, en rojo y amarillo, atrapan la mirada… aunque el descuento sea pequeño."
+  },
+  {
+   "who": "E",
+   "text": "¿Y los cereales con dibujos y las chuches? ¡A la altura de los niños!"
+  },
+  {
+   "who": "E",
+   "text": "Lo básico, como el agua, el pan o la leche, suele estar al fondo: para llegar, pasas por delante de todo lo demás."
+  },
+  {
+   "who": "E",
+   "text": "Y en la caja, chicles y chocolatinas: la última tentación."
+  },
+  {
+   "who": "P",
+   "text": "Vale, vale… ¿y cuánto llevo en el carro?"
+  },
+  {
+   "who": "E",
+   "text": "Ochenta y siete euros con cincuenta."
+  },
+  {
+   "who": "P",
+   "text": "¡Pero si yo solo venía a por agua!"
+  },
+  {
+   "who": "E",
+   "text": "Truco: ve con lista y sin hambre. ¡Síguenos para más trucos!"
+  }
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "agua",
+  "una",
+  "galletas",
+  "oferta",
+  "falta",
+  "casualidad",
+  "ojos",
+  "vender",
+  "barato",
+  "abajo",
+  "carteles",
+  "rojo",
+  "amarillo",
+  "pequeño",
+  "cereales",
+  "chuches",
+  "niños",
+  "fondo",
+  "caja",
+  "chicles",
+  "tentación",
+  "carro",
+  "ochenta",
+  "euros",
+  "lista",
+  "hambre",
+  "síguenos"
+ ],
+ "cues": [
+  {
+   "s": 1,
+   "w": "oferta",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "oferta1"
+  },
+  {
+   "s": 2,
+   "w": "ejem",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "ejem2"
+  },
+  {
+   "s": 4,
+   "w": "oferta",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "oferta4"
+  },
+  {
+   "s": 9,
+   "w": "euros",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "euros9"
+  },
+  {
+   "s": 10,
+   "w": "agua",
+   "fx": "crack",
+   "g": 0.35,
+   "name": "agua10"
+  },
+  {
+   "s": 11,
+   "w": "síguenos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "síguenos11"
+  },
+  {
+   "s": 0,
+   "w": "una",
+   "name": "una0"
+  },
+  {
+   "s": 0,
+   "w": "salgo",
+   "name": "salgo0"
+  },
+  {
+   "s": 1,
+   "w": "galletas",
+   "name": "galletas1"
+  },
+  {
+   "s": 1,
+   "w": "falta",
+   "name": "falta1"
+  },
+  {
+   "s": 2,
+   "w": "casualidad",
+   "name": "casualidad2"
+  },
+  {
+   "s": 3,
+   "w": "ojos",
+   "name": "ojos3"
+  },
+  {
+   "s": 3,
+   "w": "barato",
+   "name": "barato3"
+  },
+  {
+   "s": 4,
+   "w": "carteles",
+   "name": "carteles4"
+  },
+  {
+   "s": 4,
+   "w": "pequeño",
+   "name": "pequeño4"
+  },
+  {
+   "s": 5,
+   "w": "cereales",
+   "name": "cereales5"
+  },
+  {
+   "s": 5,
+   "w": "niños",
+   "name": "niños5"
+  },
+  {
+   "s": 6,
+   "w": "fondo",
+   "name": "fondo6"
+  },
+  {
+   "s": 6,
+   "w": "demás",
+   "name": "demás6"
+  },
+  {
+   "s": 7,
+   "w": "caja",
+   "name": "caja7"
+  },
+  {
+   "s": 7,
+   "w": "tentación",
+   "name": "tentación7"
+  },
+  {
+   "s": 8,
+   "w": "carro",
+   "name": "carro8"
+  },
+  {
+   "s": 11,
+   "w": "lista",
+   "name": "lista11"
+  }
+ ]
+}
