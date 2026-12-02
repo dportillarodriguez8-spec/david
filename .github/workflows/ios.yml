@@ -4,16 +4,9 @@
 #   App Store Connect / TestFlight automáticamente.
 name: iOS
 
+# Solo manual: no se publica en App Store (requiere la cuota anual de Apple).
 on:
   workflow_dispatch:
-  push:
-    tags: ["v*"]
-    paths:
-      - "ios/**"
-      - "capacitor.config.ts"
-      - "mobile-shell/**"
-      - "package.json"
-      - ".github/workflows/ios.yml"
 
 jobs:
   build:

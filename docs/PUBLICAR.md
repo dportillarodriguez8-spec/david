@@ -112,7 +112,10 @@ Vuelve a ejecutar **Actions → Android**: ahora el artefacto incluye `app-relea
 
 ---
 
-## 5. App Store (iOS)
+## 5. App Store (iOS) — en pausa
+
+> **Decisión actual: no se publica en App Store** porque exige pagar 99 $/año. En iPhone, STUDYVERSE se instala gratis como app web: abre la web en **Safari → botón Compartir → «Añadir a pantalla de inicio»**. Se abre a pantalla completa, con su icono, como una app. Todo lo de abajo queda preparado por si algún día decides publicarla.
+
 
 ### 5.1 Cuenta y app
 
