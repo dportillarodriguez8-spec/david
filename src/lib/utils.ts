@@ -137,3 +137,10 @@ export function downloadJSON(filename: string, data: unknown) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+/**
+ * Prefijo de ruta cuando la app se publica en una subcarpeta
+ * (p. ej. GitHub Pages: https://usuario.github.io/david/). Vacío en Vercel.
+ */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+export const withBase = (path: string) => `${BASE_PATH}${path}`;

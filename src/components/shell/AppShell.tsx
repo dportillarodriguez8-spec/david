@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "@/lib/utils";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { Flame, Menu, Moon, Pause, Sun, Timer, X, Zap, FlaskConical, Trash2 } from "lucide-react";
 import Link from "next/link";
@@ -19,7 +21,7 @@ function Logo({ compact }: { compact?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2.5" aria-label="STUDYVERSE, inicio">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/icon.svg" alt="" className="h-9 w-9 rounded-xl shadow-glow" />
+      <img src={withBase("/icon.svg")} alt="" className="h-9 w-9 rounded-xl shadow-glow" />
       {!compact && <span className="font-display text-lg font-bold tracking-tight">STUDY<span className="gradient-text">VERSE</span></span>}
     </Link>
   );

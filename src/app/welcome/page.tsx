@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "@/lib/utils";
+
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Bot, Check, ClipboardList, Cloud, Layers, LogIn, Sparkles, Trophy, UserPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -151,7 +153,7 @@ export default function WelcomePage() {
         <div className="hidden lg:block">
           <div className="mb-6 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.svg" alt="" className="h-12 w-12 rounded-2xl shadow-glow" />
+            <img src={withBase("/icon.svg")} alt="" className="h-12 w-12 rounded-2xl shadow-glow" />
             <span className="font-display text-2xl font-bold">STUDY<span className="gradient-text">VERSE</span></span>
           </div>
           <h1 className="font-display text-5xl font-bold leading-tight tracking-tight">
@@ -183,7 +185,7 @@ export default function WelcomePage() {
               <motion.div key="choose" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}>
                 <div className="mb-6 flex items-center gap-3 lg:hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/icon.svg" alt="" className="h-10 w-10 rounded-xl" />
+                  <img src={withBase("/icon.svg")} alt="" className="h-10 w-10 rounded-xl" />
                   <span className="font-display text-xl font-bold">STUDY<span className="gradient-text">VERSE</span></span>
                 </div>
                 <h2 className="font-display text-2xl font-bold">¡Hola! Vamos a empezar</h2>
@@ -243,8 +245,8 @@ export default function WelcomePage() {
                 {mode === "signup" && (
                   <p className="text-xs text-muted">
                     Al crear la cuenta confirmas que tienes 14 años o más (o permiso de tu madre, padre o tutor) y aceptas los{" "}
-                    <a href="/terminos" target="_blank" className="text-primary underline">términos</a> y la{" "}
-                    <a href="/privacidad" target="_blank" className="text-primary underline">privacidad</a>.
+                    <a href={withBase("/terminos")} target="_blank" className="text-primary underline">términos</a> y la{" "}
+                    <a href={withBase("/privacidad")} target="_blank" className="text-primary underline">privacidad</a>.
                   </p>
                 )}
                 <Button type="submit" size="lg" loading={authLoading}>
@@ -378,8 +380,8 @@ export default function WelcomePage() {
                             <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[rgb(var(--primary))]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                             <span>
                               Tengo <strong>14 años o más</strong>, o mi madre, padre o tutor me ha dado permiso, y acepto los{" "}
-                              <a href="/terminos" target="_blank" className="text-primary underline">términos</a> y la{" "}
-                              <a href="/privacidad" target="_blank" className="text-primary underline">política de privacidad</a>.
+                              <a href={withBase("/terminos")} target="_blank" className="text-primary underline">términos</a> y la{" "}
+                              <a href={withBase("/privacidad")} target="_blank" className="text-primary underline">política de privacidad</a>.
                             </span>
                           </label>
                           {errors.consent && <p className="mt-1 text-xs text-danger">{errors.consent}</p>}

@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Contact, LegalPage } from "@/components/legal/LegalPage";
 
@@ -43,7 +44,7 @@ export default function PrivacyPage() {
       <p>Los datos locales permanecen en tu dispositivo hasta que los borras (Perfil → Borrar todos mis datos) o desinstalas la app. Los datos de una cuenta se conservan mientras la cuenta exista y se eliminan definitivamente al eliminarla.</p>
 
       <h2>8. Tus derechos</h2>
-      <p>Puedes acceder, rectificar, exportar (Perfil → Exportar copia de seguridad), limitar u oponerte al tratamiento de tus datos, y eliminarlos (ver <a href="/eliminar-cuenta">Eliminar cuenta</a>). Para cualquier solicitud escribe a <Contact />. También puedes reclamar ante la autoridad de protección de datos (en España, la AEPD: aepd.es).</p>
+      <p>Puedes acceder, rectificar, exportar (Perfil → Exportar copia de seguridad), limitar u oponerte al tratamiento de tus datos, y eliminarlos (ver <a href={withBase("/eliminar-cuenta")}>Eliminar cuenta</a>). Para cualquier solicitud escribe a <Contact />. También puedes reclamar ante la autoridad de protección de datos (en España, la AEPD: aepd.es).</p>
 
       <h2>9. Proveedores</h2>
       <ul>

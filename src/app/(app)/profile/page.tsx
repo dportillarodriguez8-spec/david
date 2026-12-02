@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "@/lib/utils";
+
 import { Check, Cloud, CloudOff, Database, Download, FlaskConical, KeyRound, LogIn, LogOut, Monitor, Moon, Palette, RefreshCw, Save, Sun, Trash2, Upload, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -288,7 +290,7 @@ export default function ProfilePage() {
               )}
               {demo && <Badge tone="warning" className="self-start">Hay datos DEMO cargados</Badge>}
               <Button variant="danger" onClick={() => setResetOpen(true)}><Trash2 className="h-4 w-4" /> Borrar todos mis datos</Button>
-              <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted"><a className="hover:text-fg hover:underline" href="/privacidad">Privacidad</a><a className="hover:text-fg hover:underline" href="/terminos">Términos</a><a className="hover:text-fg hover:underline" href="/eliminar-cuenta">Eliminar cuenta</a></p>
+              <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted"><a className="hover:text-fg hover:underline" href={withBase("/privacidad")}>Privacidad</a><a className="hover:text-fg hover:underline" href={withBase("/terminos")}>Términos</a><a className="hover:text-fg hover:underline" href={withBase("/eliminar-cuenta")}>Eliminar cuenta</a></p>
             </div>
           </Card>
         </div>

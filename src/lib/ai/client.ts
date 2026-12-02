@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "@/lib/utils";
+
 import { create } from "zustand";
 import type { Attachment } from "../types";
 import { getSupabase } from "../supabase/client";
@@ -22,8 +24,10 @@ export const useStatus = create<StatusState>((set, get) => ({
   requireAuthForAI: false,
   load: async () => {
     if (get().loaded) return;
+    // Versión estática (GitHub Pages): no hay servidor, funciona en modo demostración.
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === "1") return set({ loaded: true });
     try {
-      const r = await fetch("/api/status", { cache: "no-store" });
+      const r = await fetch(withBase("/api/status"), { cache: "no-store" });
       const j = await r.json();
       set({ loaded: true, ai: !!j.ai, model: j.model, supabase: !!j.supabase, requireAuthForAI: !!j.requireAuthForAI });
     } catch {
@@ -50,7 +54,7 @@ export class ClientAIError extends Error {
 export async function aiGenerate<T>(payload: Record<string, unknown>, signal?: AbortSignal): Promise<T> {
   let res: Response;
   try {
-    res = await fetch("/api/ai/generate", {
+    res = await fetch(withBase("/api/ai/generate"), {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(await authHeaders()) },
       body: JSON.stringify(payload),
@@ -73,7 +77,7 @@ export async function aiChatStream(
 ): Promise<string> {
   let res: Response;
   try {
-    res = await fetch("/api/ai/chat", {
+    res = await fetch(withBase("/api/ai/chat"), {
       method: "POST",
       headers: { "Content-Type": "application/json", ...(await authHeaders()) },
       body: JSON.stringify(payload),

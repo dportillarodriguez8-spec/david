@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/utils";
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
   description: "Profesor IA, exámenes, flashcards con repetición espaciada, resúmenes, planificador y gamificación para estudiar mejor.",
   applicationName: "STUDYVERSE",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  icons: { icon: withBase("/icon.svg"), apple: withBase("/apple-touch-icon.png") },
   appleWebApp: { capable: true, title: "STUDYVERSE", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
-  openGraph: { type: "website", siteName: "STUDYVERSE", images: ["/og.png"], locale: "es_ES" },
+  openGraph: { type: "website", siteName: "STUDYVERSE", images: [withBase("/og.png")], locale: "es_ES" },
 };
 
 export const viewport: Viewport = {

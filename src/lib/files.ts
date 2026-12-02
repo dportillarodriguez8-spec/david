@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "./utils";
+
 import type { Attachment } from "./types";
 import { fileToBase64 } from "./utils";
 
@@ -31,7 +33,7 @@ export async function fileToAttachment(file: File, maxMb = 10): Promise<Attachme
 /** Extrae texto de un PDF en el navegador (modo sin IA). */
 export async function extractPdfText(file: File): Promise<string> {
   const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  pdfjs.GlobalWorkerOptions.workerSrc = withBase("/pdf.worker.min.mjs");
   const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
   const pages: string[] = [];
   for (let i = 1; i <= Math.min(doc.numPages, 150); i++) {

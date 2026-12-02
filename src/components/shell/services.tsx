@@ -1,5 +1,7 @@
 "use client";
 
+import { withBase } from "@/lib/utils";
+
 import { useEffect, useRef } from "react";
 import { create } from "zustand";
 import type { Session } from "@supabase/supabase-js";
@@ -113,9 +115,9 @@ export function notify(title: string, body: string, url = "/") {
     if (!("Notification" in window) || Notification.permission !== "granted" || document.visibilityState === "visible") return;
     // En Android, Chrome solo permite notificaciones a través del service worker.
     if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
-      navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url } }));
+      navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { body, icon: withBase("/icons/icon-192.png"), badge: withBase("/icons/icon-192.png"), data: { url: withBase(url) } }));
     } else {
-      new Notification(title, { body, icon: "/icons/icon-192.png" });
+      new Notification(title, { body, icon: withBase("/icons/icon-192.png") });
     }
   } catch {
     /* sin notificaciones del sistema: quedan los avisos dentro de la app */

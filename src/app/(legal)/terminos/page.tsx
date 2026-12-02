@@ -1,3 +1,4 @@
+import { withBase } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Contact, LegalPage } from "@/components/legal/LegalPage";
 
@@ -22,7 +23,7 @@ export default function TermsPage() {
       <p>Las respuestas, exámenes y resúmenes generados por IA pueden contener errores o imprecisiones. Revisa siempre la información importante con tus apuntes, libros o profesorado.</p>
 
       <h2>4. Tu contenido</h2>
-      <p>Tus apuntes, tarjetas y resultados son tuyos. Solo los usamos para prestarte el servicio, como se explica en la <a href="/privacidad">política de privacidad</a>.</p>
+      <p>Tus apuntes, tarjetas y resultados son tuyos. Solo los usamos para prestarte el servicio, como se explica en la <a href={withBase("/privacidad")}>política de privacidad</a>.</p>
 
       <h2>5. Cuenta</h2>
       <p>Eres responsable de mantener segura tu contraseña. Puedes eliminar tu cuenta en cualquier momento desde Perfil → Eliminar mi cuenta.</p>
