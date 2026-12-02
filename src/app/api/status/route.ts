@@ -1,4 +1,4 @@
-import { AI_MODEL, aiConfigured } from "@/lib/ai/server";
+import { aiConfigured, aiInfo } from "@/lib/ai/server";
 
 export const dynamic = "force-dynamic";
 
@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export function GET() {
   return Response.json({
     ai: aiConfigured(),
-    model: aiConfigured() ? AI_MODEL : null,
+    ...aiInfo(), // proveedor, modelo y si acepta PDF directamente
     supabase: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
     requireAuthForAI: process.env.REQUIRE_AUTH_FOR_AI === "true",
   });

@@ -54,3 +54,13 @@ export async function extractPdfText(file: File): Promise<string> {
   if (all.length < 20) throw new Error("No se ha encontrado texto en el PDF (¿es un escaneo?). Para leer escaneos e imágenes hace falta la IA.");
   return all;
 }
+
+/**
+ * Prepara un archivo para enviarlo a la IA. Si el proveedor no lee PDF
+ * directamente (Groq, Gemini…), se envía el texto extraído en el navegador.
+ */
+export async function fileForAI(file: File, pdfInput: boolean, maxMb = 10): Promise<Attachment> {
+  const att = await fileToAttachment(file, maxMb);
+  if (att.kind !== "pdf" || pdfInput) return att;
+  return { name: file.name, kind: "text", mediaType: "text/plain", data: await extractPdfText(file) };
+}

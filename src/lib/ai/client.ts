@@ -11,6 +11,8 @@ interface StatusState {
   loaded: boolean;
   ai: boolean;
   model: string | null;
+  provider: string | null;
+  pdfInput: boolean;
   supabase: boolean;
   requireAuthForAI: boolean;
   load: () => Promise<void>;
@@ -20,6 +22,8 @@ export const useStatus = create<StatusState>((set, get) => ({
   loaded: false,
   ai: false,
   model: null,
+  provider: null,
+  pdfInput: false,
   supabase: false,
   requireAuthForAI: false,
   load: async () => {
@@ -29,7 +33,7 @@ export const useStatus = create<StatusState>((set, get) => ({
     try {
       const r = await fetch(withBase("/api/status"), { cache: "no-store" });
       const j = await r.json();
-      set({ loaded: true, ai: !!j.ai, model: j.model, supabase: !!j.supabase, requireAuthForAI: !!j.requireAuthForAI });
+      set({ loaded: true, ai: !!j.ai, model: j.model, provider: j.provider ?? null, pdfInput: !!j.pdfInput, supabase: !!j.supabase, requireAuthForAI: !!j.requireAuthForAI });
     } catch {
       set({ loaded: true });
     }

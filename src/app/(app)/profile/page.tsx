@@ -216,7 +216,7 @@ export default function ProfilePage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <div className={cn("rounded-xl border p-4", status.ai ? "border-success/30 bg-success/5" : "border-warning/30 bg-warning/5")}>
                 <p className="flex items-center gap-2 font-semibold">{status.ai ? <Check className="h-4 w-4 text-success" /> : <FlaskConical className="h-4 w-4 text-warning" />} Inteligencia artificial</p>
-                <p className="mt-1 text-sm text-muted">{status.ai ? `Conectada (modelo ${status.model}). El profesor, los exámenes, los resúmenes y las flashcards usan IA.` : "No configurada: la app funciona en modo demostración."}</p>
+                <p className="mt-1 text-sm text-muted">{status.ai ? `Conectada: ${status.provider ?? "IA"} (modelo ${status.model}). El profesor, los exámenes, los resúmenes y las flashcards usan IA.` : "No configurada: la app funciona en modo demostración."}</p>
               </div>
               <div className={cn("rounded-xl border p-4", status.supabase ? "border-success/30 bg-success/5" : "border-border")}>
                 <p className="flex items-center gap-2 font-semibold">{status.supabase ? <Cloud className="h-4 w-4 text-success" /> : <CloudOff className="h-4 w-4 text-muted" />} Cuentas y nube (Supabase)</p>

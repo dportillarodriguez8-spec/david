@@ -7,7 +7,7 @@ import { useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { aiGenerate, MAX_FILE_MB, useStatus } from "@/lib/ai/client";
 import { summarizeLocally } from "@/lib/local/summarize";
-import { ACCEPTED, extractPdfText, fileKind, fileToAttachment } from "@/lib/files";
+import { ACCEPTED, extractPdfText, fileForAI, fileKind } from "@/lib/files";
 import type { Attachment, SummaryDoc, SummaryResult } from "@/lib/types";
 import { SUMMARY_XP } from "@/lib/gamification";
 import { newCardFields } from "@/lib/srs";
@@ -69,7 +69,7 @@ export default function SummarizerPage() {
       let result: SummaryResult;
       let source: SummaryDoc["source"];
       if (status.ai) {
-        const attachments: Attachment[] = await Promise.all(files.map((f) => fileToAttachment(f, MAX_FILE_MB)));
+        const attachments: Attachment[] = await Promise.all(files.map((f) => fileForAI(f, status.pdfInput, MAX_FILE_MB)));
         result = await aiGenerate<SummaryResult>({ task: "summarize", text: text.trim() || undefined, attachments: attachments.length ? attachments : undefined, course: profile?.course });
         source = "ai";
       } else {

@@ -7,7 +7,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { aiChatStream, ClientAIError, MAX_FILE_MB, useStatus } from "@/lib/ai/client";
 import { demoTutorReply, DEMO_TOPICS } from "@/lib/local/tutorDemo";
-import { ACCEPTED, extractPdfText, fileToAttachment } from "@/lib/files";
+import { ACCEPTED, fileForAI } from "@/lib/files";
 import type { Attachment, ChatMessage, ExplanationLevel } from "@/lib/types";
 import { cn, uid } from "@/lib/utils";
 import { LEVEL_LABEL } from "@/lib/constants";
@@ -68,12 +68,9 @@ function TutorInner() {
     if (!list) return;
     for (const f of Array.from(list).slice(0, 5 - files.length)) {
       try {
-        const att = await fileToAttachment(f, MAX_FILE_MB);
-        if (!status.ai && att.kind === "pdf") {
-          // Sin IA: extraemos el texto para poder al menos citarlo en la conversación
-          const text = await extractPdfText(f);
-          setFiles((p) => [...p, { name: f.name, kind: "text", mediaType: "text/plain", data: text }]);
-        } else setFiles((p) => [...p, att]);
+        // Sin IA, o con un proveedor que no lee PDF, se envía el texto extraído del PDF.
+        const att = await fileForAI(f, status.ai && status.pdfInput, MAX_FILE_MB);
+        setFiles((p) => [...p, att]);
       } catch (e) {
         toast.error("No se pudo añadir el archivo", (e as Error).message);
       }

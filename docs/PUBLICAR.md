@@ -35,6 +35,15 @@ Todo el código está preparado. Esta guía cubre solo lo que **tienes que hacer
 
 Opcional: en **Settings → Domains** puedes poner tu propio dominio.
 
+## 1b. IA gratis (opcional)
+
+En lugar de `ANTHROPIC_API_KEY` (de pago) puedes usar un proveedor con plan gratuito. Pon en Vercel **una** de estas variables y redespliega:
+
+- **Groq:** crea la clave en console.groq.com → *API Keys* → variable `GROQ_API_KEY`.
+- **Google Gemini:** crea la clave en aistudio.google.com → *Get API key* → variable `GEMINI_API_KEY`.
+
+Límites: los planes gratuitos tienen un máximo de peticiones al día; al superarlo, la app avisa de que hay que esperar. Revisa en sus condiciones si usan los datos enviados para entrenar sus modelos (importante con usuarios menores). Si el modelo por defecto deja de existir, pon en `AI_MODEL` uno de la lista de modelos del proveedor. Con estos proveedores los PDF se convierten a texto en el navegador antes de enviarlos.
+
 ## 2. Activar cuentas con Supabase (recomendado, 10 min)
 
 Las tiendas exigen poder **eliminar la cuenta desde la app**; ya está programado, solo hay que activar Supabase:

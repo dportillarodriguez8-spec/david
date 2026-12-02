@@ -32,8 +32,10 @@ Copia `.env.example` a `.env.local` y rellena lo que quieras activar. Reinicia e
 
 | Variable | Para qué | ¿Pública? |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Activa la IA (profesor, exámenes, corrección, resúmenes, flashcards, lecciones) | **No**: solo se lee en el servidor |
-| `AI_MODEL` | Modelo (por defecto `claude-opus-5-5`) | No |
+| `ANTHROPIC_API_KEY` | Activa la IA con Claude (de pago por uso) | **No**: solo se lee en el servidor |
+| `GROQ_API_KEY` / `GEMINI_API_KEY` | Alternativa con plan gratuito (Groq o Google Gemini) | **No** |
+| `OPENAI_COMPAT_API_KEY` + `OPENAI_COMPAT_BASE_URL` | Cualquier otra API compatible con OpenAI | **No** |
+| `AI_MODEL` | Modelo (por defecto según el proveedor) | No |
 | `AI_EFFORT` | `low` / `medium` / `high` (por defecto `medium`) | No |
 | `AI_RATE_LIMIT` | Peticiones de IA por IP cada 5 min (por defecto 40) | No |
 | `REQUIRE_AUTH_FOR_AI` | `true` para que solo usuarios con sesión usen la IA | No |

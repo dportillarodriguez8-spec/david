@@ -1,10 +1,12 @@
 import { withBase } from "@/lib/utils";
 import type { Metadata } from "next";
 import { Contact, LegalPage } from "@/components/legal/LegalPage";
+import { aiInfo } from "@/lib/ai/server";
 
 export const metadata: Metadata = { title: "Política de privacidad" };
 
 export default function PrivacyPage() {
+  const provider = aiInfo().provider ?? "nuestro proveedor de inteligencia artificial";
   return (
     <LegalPage title="Política de privacidad">
       <p>En STUDYVERSE nos tomamos en serio tu privacidad, y más aún porque muchas personas que la usan son estudiantes menores de edad. Aquí explicamos qué datos se tratan, para qué y qué control tienes sobre ellos.</p>
@@ -28,7 +30,7 @@ export default function PrivacyPage() {
       </ul>
 
       <h2>4. Inteligencia artificial</h2>
-      <p>Cuando usas el Profesor IA, el generador de exámenes, el resumidor, la creación de flashcards o las lecciones generadas, el contenido necesario se envía a nuestro proveedor de IA, <strong>Anthropic</strong>, únicamente para generar la respuesta. No incluimos tu correo electrónico en esas peticiones. Te recomendamos no incluir datos personales sensibles en tus preguntas o apuntes. Las respuestas de la IA pueden contener errores: contrasta la información importante.</p>
+      <p>Cuando usas el Profesor IA, el generador de exámenes, el resumidor, la creación de flashcards o las lecciones generadas, el contenido necesario se envía a <strong>{provider}</strong> únicamente para generar la respuesta. Ese proveedor trata los datos según sus propias condiciones de uso de la API. No incluimos tu correo electrónico en esas peticiones. Te recomendamos no incluir datos personales sensibles en tus preguntas o apuntes. Las respuestas de la IA pueden contener errores: contrasta la información importante.</p>
 
       <h2>5. Para qué los usamos y base legal</h2>
       <ul>
@@ -48,7 +50,7 @@ export default function PrivacyPage() {
 
       <h2>9. Proveedores</h2>
       <ul>
-        <li><strong>Anthropic</strong> — procesamiento de las funciones de inteligencia artificial.</li>
+        <li><strong>{provider}</strong> — procesamiento de las funciones de inteligencia artificial.</li>
         <li><strong>Supabase</strong> — autenticación y base de datos (solo con cuenta).</li>
         <li><strong>Proveedor de alojamiento web</strong> (por ejemplo, Vercel) — servir la aplicación.</li>
       </ul>

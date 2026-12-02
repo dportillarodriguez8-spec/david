@@ -1,6 +1,5 @@
 import { z } from "zod/v4";
-import type Anthropic from "@anthropic-ai/sdk";
-import { aiConfigured, attachmentBlocks, streamChat, toAIError } from "@/lib/ai/server";
+import { aiConfigured, streamChat, toAIError } from "@/lib/ai/server";
 import { tutorSystem } from "@/lib/ai/prompts";
 import { guard } from "@/lib/ai/guard";
 
@@ -45,21 +44,11 @@ export async function POST(req: Request) {
   }
 
   try {
-    // Historial: los adjuntos solo se envían con el último mensaje del usuario.
+    // Historial: el primer mensaje debe ser del usuario; los adjuntos van con el último.
     const msgs = body.messages.filter((m) => m.content.trim() || m.role === "user");
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
-    const apiMessages: Anthropic.Beta.BetaMessageParam[] = msgs.map((m, i) => {
-      const isLast = i === msgs.length - 1;
-      if (isLast && m.role === "user" && body.attachments?.length) {
-        return {
-          role: "user",
-          content: [...attachmentBlocks(body.attachments), { type: "text", text: m.content || "Analiza este material y explícamelo." }],
-        };
-      }
-      return { role: m.role, content: m.content || "(sin texto)" };
-    });
 
-    const stream = streamChat({ system: tutorSystem(body.context ?? {}), messages: apiMessages });
+    const stream = streamChat({ system: tutorSystem(body.context ?? {}), messages: msgs, attachments: body.attachments });
     return new Response(stream, {
       headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" },
     });

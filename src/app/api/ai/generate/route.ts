@@ -1,6 +1,5 @@
 import { z } from "zod/v4";
-import type Anthropic from "@anthropic-ai/sdk";
-import { aiConfigured, attachmentBlocks, generateStructured, toAIError } from "@/lib/ai/server";
+import { aiConfigured, generateStructured, toAIError } from "@/lib/ai/server";
 import { ExamSchema, FlashcardsSchema, GradeSchema, LessonSchema, SummarySchema } from "@/lib/ai/schemas";
 import { examSystem, flashcardsSystem, gradeSystem, lessonSystem, summarySystem } from "@/lib/ai/prompts";
 import { guard } from "@/lib/ai/guard";
@@ -83,7 +82,7 @@ export async function POST(req: Request) {
           body.weakConcepts?.length ? `El estudiante ha fallado antes en: ${body.weakConcepts.join("; ")}. Incluye alguna pregunta que refuerce esos conceptos.` : "",
           body.notes ? `Basa las preguntas en estos apuntes del estudiante:\n<apuntes>\n${body.notes}\n</apuntes>` : "",
         ].filter(Boolean).join("\n");
-        const out = await generateStructured({ system: examSystem(), content: text, schema: ExamSchema });
+        const out = await generateStructured({ system: examSystem(), text, schema: ExamSchema });
         return Response.json(out);
       }
       case "grade": {
@@ -92,30 +91,24 @@ export async function POST(req: Request) {
           body.items
             .map((it) => `### Pregunta ${it.index}\n${it.question}\nRespuesta modelo: ${it.modelAnswer}\n<respuesta_estudiante>\n${it.answer || "(en blanco)"}\n</respuesta_estudiante>`)
             .join("\n\n");
-        const out = await generateStructured({ system: gradeSystem(), content: text, schema: GradeSchema });
+        const out = await generateStructured({ system: gradeSystem(), text, schema: GradeSchema });
         return Response.json(out);
       }
       case "flashcards": {
-        const content: Anthropic.Beta.BetaContentBlockParam[] = [
-          ...attachmentBlocks(body.attachments),
-          { type: "text", text: `Crea hasta ${body.count} flashcards a partir de este material.${body.text ? `\n<apuntes>\n${body.text}\n</apuntes>` : ""}` },
-        ];
         if (!body.text && !body.attachments?.length) return Response.json({ error: "No hay contenido para crear tarjetas." }, { status: 400 });
-        const out = await generateStructured({ system: flashcardsSystem(), content, schema: FlashcardsSchema });
+        const text = `Crea hasta ${body.count} flashcards a partir de este material.${body.text ? `\n<apuntes>\n${body.text}\n</apuntes>` : ""}`;
+        const out = await generateStructured({ system: flashcardsSystem(), text, attachments: body.attachments, schema: FlashcardsSchema });
         return Response.json(out);
       }
       case "summarize": {
         if (!body.text && !body.attachments?.length) return Response.json({ error: "No hay contenido para resumir." }, { status: 400 });
-        const content: Anthropic.Beta.BetaContentBlockParam[] = [
-          ...attachmentBlocks(body.attachments),
-          { type: "text", text: `Analiza y resume este material de estudio${body.course ? ` para un estudiante de ${body.course}` : ""}.${body.text ? `\n<apuntes>\n${body.text}\n</apuntes>` : ""}` },
-        ];
-        const out = await generateStructured({ system: summarySystem(), content, schema: SummarySchema });
+        const text = `Analiza y resume este material de estudio${body.course ? ` para un estudiante de ${body.course}` : ""}.${body.text ? `\n<apuntes>\n${body.text}\n</apuntes>` : ""}`;
+        const out = await generateStructured({ system: summarySystem(), text, attachments: body.attachments, schema: SummarySchema });
         return Response.json(out);
       }
       case "lesson": {
         const text = `Crea una microlección nueva de la categoría «${body.category}».${body.avoid?.length ? ` No repitas estos temas: ${body.avoid.join("; ")}.` : ""}`;
-        const out = await generateStructured({ system: lessonSystem(), content: text, schema: LessonSchema });
+        const out = await generateStructured({ system: lessonSystem(), text, schema: LessonSchema });
         return Response.json(out);
       }
     }

@@ -8,7 +8,7 @@ import { useStore } from "@/lib/store";
 import { aiGenerate, useStatus } from "@/lib/ai/client";
 import { isDue, newCardFields, previewInterval, xpForRating } from "@/lib/srs";
 import { flashcardsLocally } from "@/lib/local/summarize";
-import { ACCEPTED, extractPdfText, fileKind, fileToAttachment } from "@/lib/files";
+import { ACCEPTED, extractPdfText, fileForAI, fileKind } from "@/lib/files";
 import type { Attachment, Rating } from "@/lib/types";
 import { cn, formatDateShort, relativeDay, todayKey, uid } from "@/lib/utils";
 import { SUBJECTS } from "@/lib/constants";
@@ -389,7 +389,7 @@ function GenerateModal({ open, onClose, defaultDeckId }: { open: boolean; onClos
     try {
       let out: { front: string; back: string }[];
       if (status.ai) {
-        const attachments: Attachment[] = file ? [await fileToAttachment(file)] : [];
+        const attachments: Attachment[] = file ? [await fileForAI(file, status.pdfInput)] : [];
         const res = await aiGenerate<{ cards: { front: string; back: string }[] }>({ task: "flashcards", text: text.trim() || undefined, attachments: attachments.length ? attachments : undefined, count: Number(count) });
         out = res.cards;
       } else {
