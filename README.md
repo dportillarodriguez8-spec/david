@@ -22,6 +22,10 @@ npm run build
 npm start
 ```
 
+## Apps de Android e iOS
+
+El proyecto incluye las apps nativas (Capacitor) en `android/` e `ios/`, compiladas automáticamente por GitHub Actions (también iOS, sin necesidad de Mac). **Guía completa para publicar en Google Play y App Store, con los textos de la ficha y las respuestas de privacidad: [`docs/PUBLICAR.md`](docs/PUBLICAR.md).** Las capturas y el gráfico para las tiendas están en `store-assets/`.
+
 ## Configuración (`.env.local`)
 
 Copia `.env.example` a `.env.local` y rellena lo que quieras activar. Reinicia el servidor después.
@@ -35,6 +39,8 @@ Copia `.env.example` a `.env.local` y rellena lo que quieras activar. Reinicia e
 | `REQUIRE_AUTH_FOR_AI` | `true` para que solo usuarios con sesión usen la IA | No |
 | `NEXT_PUBLIC_SUPABASE_URL` | Proyecto de Supabase (cuentas y nube) | Sí (diseñada para el navegador) |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Clave pública de Supabase | Sí (protegida por RLS) |
+| `NEXT_PUBLIC_SITE_URL` | URL pública de la app | Sí |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Correo de contacto de la política de privacidad | Sí |
 
 ### Conectar la IA
 

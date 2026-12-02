@@ -229,19 +229,21 @@ function TutorInner() {
             <p className="truncate text-sm font-semibold">{thread?.title ?? "Profesor IA"}</p>
             <p className="text-[11px] text-muted">{status.ai ? "Conectado · explica paso a paso" : "Modo demostración"}</p>
           </div>
-          <select className="input h-9 w-auto py-1 text-xs" value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Asignatura">
-            <option value="">Cualquier asignatura</option>
+<div className="flex w-full gap-2 sm:w-auto">
+          <select className="input h-9 min-w-0 flex-1 py-1 text-xs sm:w-auto sm:flex-none" value={subject} onChange={(e) => setSubject(e.target.value)} aria-label="Asignatura">
+            <option value="">General</option>
             {profile?.subjects.map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
-          <select className="input h-9 w-auto py-1 text-xs" value={level} onChange={(e) => setLevel(e.target.value as ExplanationLevel)} aria-label="Nivel de explicación">
+          <select className="input h-9 min-w-0 flex-1 py-1 text-xs sm:w-auto sm:flex-none" value={level} onChange={(e) => setLevel(e.target.value as ExplanationLevel)} aria-label="Nivel de explicación">
             {Object.keys(LEVEL_LABEL).map((k) => (
               <option key={k} value={k}>
                 Nivel {k}
               </option>
             ))}
           </select>
+          </div>
         </div>
 
         {/* Mensajes */}
@@ -376,7 +378,8 @@ function TutorInner() {
                   addFiles(e.clipboardData.files);
                 }
               }}
-              placeholder="Escribe tu pregunta… (Enter para enviar, Shift+Enter nueva línea)"
+              placeholder="Escribe tu pregunta…"
+              title="Enter para enviar · Shift+Enter para nueva línea"
               className="max-h-[200px] min-h-[40px] flex-1 resize-none bg-transparent px-1 py-2 text-[15px] outline-none placeholder:text-muted/70"
               aria-label="Mensaje para el profesor"
             />

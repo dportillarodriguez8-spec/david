@@ -34,6 +34,9 @@ export default function ProfilePage() {
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState("");
   const [syncing, setSyncing] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteText, setDeleteText] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => setForm(profile), [profile]);
   if (!form) return null;
@@ -105,6 +108,25 @@ export default function ProfilePage() {
   const signOut = async () => {
     await getSupabase()?.auth.signOut();
     toast.info("Sesión cerrada", "Tus datos siguen guardados en este dispositivo.");
+  };
+
+  const deleteAccount = async () => {
+    const sb = getSupabase();
+    if (!sb) return;
+    setDeleting(true);
+    try {
+      const { error } = await sb.rpc("delete_my_account");
+      if (error) throw error;
+      await sb.auth.signOut();
+      resetAll();
+      setDeleteOpen(false);
+      toast.success("Cuenta eliminada", "Se han borrado tu cuenta y todos tus datos.");
+      router.replace("/welcome");
+    } catch (e) {
+      toast.error("No se pudo eliminar la cuenta", `${(e as Error).message}. Si el problema continúa, sigue los pasos de /eliminar-cuenta.`);
+    } finally {
+      setDeleting(false);
+    }
   };
 
   const onImport = async (file: File | undefined) => {
@@ -237,6 +259,7 @@ export default function ProfilePage() {
                   <Button variant="outline" size="sm" onClick={syncNow} loading={syncing}><RefreshCw className="h-3.5 w-3.5" /> Sincronizar</Button>
                   <Button variant="ghost" size="sm" onClick={signOut}><LogOut className="h-3.5 w-3.5" /> Cerrar sesión</Button>
                 </div>
+                <button onClick={() => { setDeleteText(""); setDeleteOpen(true); }} className="self-start text-xs font-medium text-danger hover:underline">Eliminar mi cuenta</button>
               </div>
             ) : (
               <form className="flex flex-col gap-3" noValidate onSubmit={(e) => { e.preventDefault(); doAuth(); }}>
@@ -265,11 +288,18 @@ export default function ProfilePage() {
               )}
               {demo && <Badge tone="warning" className="self-start">Hay datos DEMO cargados</Badge>}
               <Button variant="danger" onClick={() => setResetOpen(true)}><Trash2 className="h-4 w-4" /> Borrar todos mis datos</Button>
+              <p className="mt-2 flex flex-wrap gap-x-3 text-xs text-muted"><a className="hover:text-fg hover:underline" href="/privacidad">Privacidad</a><a className="hover:text-fg hover:underline" href="/terminos">Términos</a><a className="hover:text-fg hover:underline" href="/eliminar-cuenta">Eliminar cuenta</a></p>
             </div>
           </Card>
         </div>
       </div>
 
+      <Modal open={deleteOpen} onClose={() => setDeleteOpen(false)} title="Eliminar mi cuenta" footer={<><Button variant="ghost" onClick={() => setDeleteOpen(false)}>Cancelar</Button><Button variant="danger" loading={deleting} disabled={deleteText !== "ELIMINAR"} onClick={deleteAccount}>Eliminar definitivamente</Button></>}>
+        <p className="text-sm">Se eliminarán <strong>de forma definitiva</strong> tu cuenta ({cloud.email}), tu perfil y todo tu progreso guardado en la nube y en este dispositivo. No se puede deshacer.</p>
+        <p className="mt-2 text-sm text-muted">Consejo: si quieres conservar una copia, usa antes «Exportar copia de seguridad».</p>
+        <p className="mt-3 text-sm">Escribe <strong>ELIMINAR</strong> para confirmar:</p>
+        <input className="input mt-2" value={deleteText} onChange={(e) => setDeleteText(e.target.value)} aria-label="Confirmación de eliminación" />
+      </Modal>
       <Modal open={resetOpen} onClose={() => setResetOpen(false)} title="Borrar todos los datos" footer={<><Button variant="ghost" onClick={() => setResetOpen(false)}>Cancelar</Button><Button variant="danger" disabled={resetText !== "BORRAR"} onClick={async () => { await getSupabase()?.auth.signOut(); resetAll(); setResetOpen(false); toast.success("Datos borrados"); router.replace("/welcome"); }}>Borrar definitivamente</Button></>}>
         <p className="text-sm">Se eliminará tu perfil, exámenes, flashcards, calendario, conversaciones y progreso de <strong>este dispositivo</strong>. Si tienes cuenta, se cerrará la sesión (los datos en la nube no se tocan). Esta acción no se puede deshacer.</p>
         <p className="mt-3 text-sm">Escribe <strong>BORRAR</strong> para confirmar:</p>

@@ -9,6 +9,7 @@ import type { EventType, PlannerEvent } from "@/lib/types";
 import { FOCUS_XP } from "@/lib/gamification";
 import { addDays, cn, dateKey, formatDateLong, relativeDay, todayKey, uid } from "@/lib/utils";
 import { SUBJECTS, subjectColor } from "@/lib/constants";
+import { ensureNotificationPermission, isNative } from "@/lib/native";
 import { Badge, Button, Card, CardTitle, DemoBadge, EmptyState, Field, LoadingBlock, Modal, PageHeader, ProgressRing, Segmented, Toggle } from "@/components/ui";
 import { toast } from "@/components/toast";
 
@@ -46,7 +47,11 @@ function PlannerInner() {
   const [perm, setPerm] = useState<NotificationPermission | "unsupported">("default");
 
   useEffect(() => {
-    setPerm("Notification" in window ? Notification.permission : "unsupported");
+    if (isNative()) {
+      import("@capacitor/local-notifications").then(({ LocalNotifications }) =>
+        LocalNotifications.checkPermissions().then((p) => setPerm(p.display === "granted" ? "granted" : p.display === "denied" ? "denied" : "default")),
+      );
+    } else setPerm("Notification" in window ? Notification.permission : "unsupported");
     const n = params.get("new") as EventType | null;
     if (n && TYPE_META[n]) setDraft(emptyDraft(todayKey(), n));
   }, [params]);
@@ -83,6 +88,12 @@ function PlannerInner() {
   };
 
   const requestPerm = async () => {
+    if (isNative()) {
+      const ok = await ensureNotificationPermission();
+      setPerm(ok ? "granted" : "denied");
+      if (ok) toast.success("Notificaciones activadas", "Te avisaremos aunque la app esté cerrada.");
+      return;
+    }
     if (!("Notification" in window)) return;
     const p = await Notification.requestPermission();
     setPerm(p);
@@ -223,7 +234,7 @@ function PlannerInner() {
                 {perm === "granted" ? "Recibirás notificaciones del navegador y avisos dentro de la app." : perm === "denied" ? "Has bloqueado las notificaciones del navegador; verás los avisos dentro de la app mientras esté abierta." : perm === "unsupported" ? "Tu navegador no admite notificaciones; verás los avisos dentro de la app." : "Activa las notificaciones para recibir avisos aunque estés en otra pestaña."}
               </p>
               {perm === "default" && <Button className="mt-3" variant="outline" onClick={requestPerm}>Activar notificaciones</Button>}
-              <p className="mt-3 text-[11px] text-muted">Los avisos funcionan mientras STUDYVERSE está abierto en alguna pestaña.</p>
+              <p className="mt-3 text-[11px] text-muted">{isNative() ? "En la app, los recordatorios llegan aunque esté cerrada." : "En el navegador, los avisos funcionan mientras STUDYVERSE está abierto en alguna pestaña. Instala la app para recibirlos siempre."}</p>
             </Card>
           </div>
         </div>

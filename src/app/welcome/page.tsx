@@ -38,6 +38,7 @@ export default function WelcomePage() {
   const [weeklyGoalDays, setWeeklyGoalDays] = useState(5);
   const [goals, setGoals] = useState("");
   const [withDemo, setWithDemo] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   // Cuenta
@@ -62,6 +63,7 @@ export default function WelcomePage() {
     }
     if (step === 2) {
       if (dailyGoalMinutes < 5 || dailyGoalMinutes > 600) e.minutes = "Entre 5 y 600 minutos.";
+      if (!consent) e.consent = "Necesitamos tu confirmación para continuar.";
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -144,7 +146,7 @@ export default function WelcomePage() {
         <div className="absolute bottom-0 right-0 h-[420px] w-[420px] rounded-full bg-accent/20 blur-[140px]" />
       </div>
 
-      <div className="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-2">
+      <div className="mx-auto grid min-h-dvh max-w-6xl items-center gap-10 px-4 pb-10 pt-[calc(env(safe-area-inset-top)+2.5rem)] sm:px-6 lg:grid-cols-2">
         {/* Presentación */}
         <div className="hidden lg:block">
           <div className="mb-6 flex items-center gap-3">
@@ -238,6 +240,13 @@ export default function WelcomePage() {
                   <input id="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} className="input" value={password} onChange={(e) => setPassword(e.target.value)} />
                 </Field>
                 {authError && <ErrorBox message={authError} />}
+                {mode === "signup" && (
+                  <p className="text-xs text-muted">
+                    Al crear la cuenta confirmas que tienes 14 años o más (o permiso de tu madre, padre o tutor) y aceptas los{" "}
+                    <a href="/terminos" target="_blank" className="text-primary underline">términos</a> y la{" "}
+                    <a href="/privacidad" target="_blank" className="text-primary underline">privacidad</a>.
+                  </p>
+                )}
                 <Button type="submit" size="lg" loading={authLoading}>
                   {mode === "signup" ? "Crear cuenta" : "Entrar"}
                 </Button>
@@ -364,6 +373,17 @@ export default function WelcomePage() {
                         <Field label="Tu gran objetivo (opcional)" htmlFor="goals">
                           <textarea id="goals" className="input min-h-[70px]" maxLength={300} value={goals} onChange={(e) => setGoals(e.target.value)} placeholder="Ej.: aprobar Matemáticas con un 7, preparar la selectividad…" />
                         </Field>
+                        <div>
+                          <label className={cn("flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm", errors.consent ? "border-danger" : "border-border")}>
+                            <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[rgb(var(--primary))]" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                            <span>
+                              Tengo <strong>14 años o más</strong>, o mi madre, padre o tutor me ha dado permiso, y acepto los{" "}
+                              <a href="/terminos" target="_blank" className="text-primary underline">términos</a> y la{" "}
+                              <a href="/privacidad" target="_blank" className="text-primary underline">política de privacidad</a>.
+                            </span>
+                          </label>
+                          {errors.consent && <p className="mt-1 text-xs text-danger">{errors.consent}</p>}
+                        </div>
                         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border p-3 text-sm">
                           <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[rgb(var(--primary))]" checked={withDemo} onChange={(e) => setWithDemo(e.target.checked)} />
                           <span>

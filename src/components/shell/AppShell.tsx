@@ -12,7 +12,7 @@ import { useHydrated } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { Button, LoadingBlock } from "@/components/ui";
 import { NAV } from "./nav";
-import { AchievementWatcher, CloudSync, FocusTicker, ReminderWatcher, StatusLoader, ThemeSync } from "./services";
+import { AchievementWatcher, CloudSync, FocusTicker, NativeSync, ReminderWatcher, StatusLoader, ThemeSync } from "./services";
 import { toast } from "@/components/toast";
 
 function Logo({ compact }: { compact?: boolean }) {
@@ -164,6 +164,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <ReminderWatcher />
       <AchievementWatcher />
       <FocusTicker />
+      <NativeSync />
     </>
   );
 
@@ -211,7 +212,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {drawer && (
           <motion.div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setDrawer(false)}>
             <motion.aside
-              className="h-full w-72 border-r border-border bg-surface px-4 py-5"
+              className="h-full w-72 border-r border-border bg-surface px-4 pb-5 pt-[calc(env(safe-area-inset-top)+1.25rem)]"
               initial={{ x: -300 }}
               animate={{ x: 0 }}
               exit={{ x: -300 }}
@@ -232,7 +233,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <div className="lg:pl-64">
         {/* Barra superior */}
-        <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/75 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-border/60 bg-bg/75 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
             <div className="flex items-center gap-2 lg:hidden">
               <Button variant="ghost" size="icon" onClick={() => setDrawer(true)} aria-label="Abrir menú">

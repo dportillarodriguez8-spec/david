@@ -166,3 +166,14 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Páginas legales */
+.legal h2 {
+  @apply mt-6 font-display text-xl font-semibold;
+}
+.legal ul {
+  @apply list-disc space-y-1.5 pl-6;
+}
+.legal a {
+  @apply text-primary underline;
+}

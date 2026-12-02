@@ -11,6 +11,8 @@ import { toast } from "@/components/toast";
 import { parseKey } from "@/lib/utils";
 import { useStatus } from "@/lib/ai/client";
 import { useHydrated } from "@/lib/hooks";
+import { initNative, isNative, scheduleFocusEnd, syncNativeReminders } from "@/lib/native";
+import { useRouter } from "next/navigation";
 
 /* ───────────────────────── Tema ───────────────────────── */
 export function ThemeSync() {
@@ -106,13 +108,17 @@ export function CloudSync() {
 }
 
 /* ─────────────────────── Notificaciones ─────────────────────── */
-export function notify(title: string, body: string) {
+export function notify(title: string, body: string, url = "/") {
   try {
-    if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
-      new Notification(title, { body, icon: "/icon.svg" });
+    if (!("Notification" in window) || Notification.permission !== "granted" || document.visibilityState === "visible") return;
+    // En Android, Chrome solo permite notificaciones a través del service worker.
+    if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.ready.then((reg) => reg.showNotification(title, { body, icon: "/icons/icon-192.png", badge: "/icons/icon-192.png", data: { url } }));
+    } else {
+      new Notification(title, { body, icon: "/icons/icon-192.png" });
     }
   } catch {
-    /* algunos navegadores móviles no permiten Notification() directo */
+    /* sin notificaciones del sistema: quedan los avisos dentro de la app */
   }
 }
 
@@ -217,5 +223,34 @@ export function StatusLoader() {
   useEffect(() => {
     load();
   }, [load]);
+  return null;
+}
+
+/* ─────────────────────── App nativa (Android / iOS) ─────────────────────── */
+export function NativeSync() {
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const events = useStore((s) => s.events);
+  const endsAt = useStore((s) => s.focus.endsAt);
+  const phase = useStore((s) => s.focus.phase);
+
+  useEffect(() => {
+    if (!isNative()) return;
+    let cleanup: (() => void) | undefined;
+    initNative((url) => router.push(url)).then((c) => (cleanup = c));
+    return () => cleanup?.();
+  }, [router]);
+
+  useEffect(() => {
+    if (!hydrated || !isNative()) return;
+    const t = setTimeout(() => syncNativeReminders(events).catch(() => {}), 800);
+    return () => clearTimeout(t);
+  }, [events, hydrated]);
+
+  useEffect(() => {
+    if (!isNative()) return;
+    scheduleFocusEnd(endsAt, phase).catch(() => {});
+  }, [endsAt, phase]);
+
   return null;
 }

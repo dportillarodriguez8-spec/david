@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/toast";
+import { RegisterSW } from "@/components/pwa/RegisterSW";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -10,12 +11,17 @@ export const metadata: Metadata = {
   title: { default: "STUDYVERSE — Tu plataforma inteligente de aprendizaje", template: "%s · STUDYVERSE" },
   description: "Profesor IA, exámenes, flashcards con repetición espaciada, resúmenes, planificador y gamificación para estudiar mejor.",
   applicationName: "STUDYVERSE",
-  icons: { icon: "/icon.svg" },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "STUDYVERSE", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
+  openGraph: { type: "website", siteName: "STUDYVERSE", images: ["/og.png"], locale: "es_ES" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f7f8fc" },
     { media: "(prefers-color-scheme: dark)", color: "#07080d" },
@@ -34,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh font-sans">
         {children}
         <Toaster />
+        <RegisterSW />
       </body>
     </html>
   );

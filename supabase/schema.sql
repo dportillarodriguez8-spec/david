@@ -33,3 +33,25 @@ create policy "user_data_delete_own" on public.user_data
 -- Límite de tamaño razonable por usuario (5 MB) para evitar abusos.
 alter table public.user_data drop constraint if exists user_data_size;
 alter table public.user_data add constraint user_data_size check (pg_column_size(data) < 5 * 1024 * 1024);
+
+-- ─────────────────────────────────────────────────────────────
+-- Eliminación de cuenta desde la app (exigido por App Store y Google Play).
+-- Borra al usuario que hace la llamada; sus datos de user_data se borran en cascada.
+-- SECURITY DEFINER permite borrar en auth.users, pero solo la fila de auth.uid().
+-- ─────────────────────────────────────────────────────────────
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'No autenticado';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
