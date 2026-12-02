@@ -48,8 +48,6 @@ export interface PersistedData {
 }
 
 interface Actions {
-  hydrated: boolean;
-  setHydrated: () => void;
   touch: () => void;
 
   setProfile: (p: Profile) => void;
@@ -139,8 +137,6 @@ export const useStore = create<PersistedData & Actions>()(
   persist(
     (set, get) => ({
       ...initialData(),
-      hydrated: false,
-      setHydrated: () => set({ hydrated: true }),
       touch: () => set({ updatedAt: now() }),
 
       setProfile: (profile) => set({ profile, updatedAt: now() }),
@@ -297,7 +293,6 @@ export const useStore = create<PersistedData & Actions>()(
       version: 1,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => pickData(s),
-      onRehydrateStorage: () => (state) => state?.setHydrated(),
     },
   ),
 );

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { hasDemoData, useStore } from "@/lib/store";
 import { currentStreak, levelInfo, totalXp } from "@/lib/gamification";
 import { useStatus } from "@/lib/ai/client";
+import { useHydrated } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { Button, LoadingBlock } from "@/components/ui";
 import { NAV } from "./nav";
@@ -143,7 +144,7 @@ function AIModeBadge() {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
-  const hydrated = useStore((s) => s.hydrated);
+  const hydrated = useHydrated();
   const profile = useStore((s) => s.profile);
   const router = useRouter();
   const pathname = usePathname();
@@ -250,7 +251,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
-          <DemoBanner />
+          {!pathname.startsWith("/tutor") && <DemoBanner />}
           <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: "easeOut" }}>
             {children}
           </motion.div>

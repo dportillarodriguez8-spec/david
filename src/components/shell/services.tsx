@@ -10,6 +10,7 @@ import { fetchRemote, pushRemote } from "@/lib/supabase/sync";
 import { toast } from "@/components/toast";
 import { parseKey } from "@/lib/utils";
 import { useStatus } from "@/lib/ai/client";
+import { useHydrated } from "@/lib/hooks";
 
 /* ───────────────────────── Tema ───────────────────────── */
 export function ThemeSync() {
@@ -37,7 +38,7 @@ interface CloudState {
 export const useCloud = create<CloudState>((set) => ({ status: "off", email: null, userId: null, error: null, lastSync: null, set: (p) => set(p) }));
 
 export function CloudSync() {
-  const hydrated = useStore((s) => s.hydrated);
+  const hydrated = useHydrated();
   const updatedAt = useStore((s) => s.updatedAt);
   const userId = useCloud((s) => s.userId);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -138,7 +139,7 @@ export function beep() {
 
 /* ─────────────────────── Recordatorios ─────────────────────── */
 export function ReminderWatcher() {
-  const hydrated = useStore((s) => s.hydrated);
+  const hydrated = useHydrated();
   useEffect(() => {
     if (!hydrated) return;
     const check = () => {
@@ -169,7 +170,8 @@ export function ReminderWatcher() {
 /* ─────────────────────── Logros nuevos ─────────────────────── */
 export function AchievementWatcher() {
   const s = useStore();
-  const { hydrated, seenAchievements, markAchievementsSeen } = s;
+  const hydrated = useHydrated();
+  const { seenAchievements, markAchievementsSeen } = s;
   const statusKey = s.activities.length + s.exams.length + s.cards.length + Object.keys(s.lessonProgress).length + s.events.filter((e) => e.done).length + s.summaries.length;
   useEffect(() => {
     if (!hydrated || !s.profile) return;

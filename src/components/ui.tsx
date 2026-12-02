@@ -236,7 +236,7 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
 
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; className?: string }) {
   return (
-    <div className={cn("inline-flex rounded-xl border border-border bg-surface-2 p-1", className)} role="tablist">
+    <div className={cn("inline-flex max-w-full overflow-x-auto rounded-xl border border-border bg-surface-2 p-1 [scrollbar-width:none]", className)} role="tablist">
       {options.map((o) => (
         <button
           key={o.value}

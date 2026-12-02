@@ -60,7 +60,7 @@ export default function DashboardPage() {
   const hasWeekData = week.some((d) => d.xp > 0 || d.minutes > 0);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6">
       {/* Saludo */}
       <section className="relative overflow-hidden rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
         <div aria-hidden className="gradient-brand absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-20 blur-3xl" />
@@ -130,7 +130,7 @@ export default function DashboardPage() {
       </section>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="flex flex-col gap-6 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
           {/* Objetivos diarios */}
           <Card>
             <CardTitle icon={<Target className="h-5 w-5" />}>Objetivos de hoy</CardTitle>
@@ -256,7 +256,7 @@ export default function DashboardPage() {
           </section>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           {/* Recomendaciones */}
           <Card>
             <CardTitle icon={<Sparkles className="h-5 w-5" />}>Recomendado para ti</CardTitle>

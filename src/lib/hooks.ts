@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useStore } from "./store";
 import type { Snapshot } from "./gamification";
@@ -21,4 +21,17 @@ export function useSnapshot(): Snapshot {
     })),
   );
   return useMemo(() => s, [s]);
+}
+
+/**
+ * true cuando los datos guardados en el navegador ya se han cargado.
+ * Evita mostrar estados vacíos (o redirigir a la bienvenida) antes de tiempo.
+ */
+export function useHydrated(): boolean {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    if (useStore.persist.hasHydrated()) setHydrated(true);
+    return useStore.persist.onFinishHydration(() => setHydrated(true));
+  }, []);
+  return hydrated;
 }

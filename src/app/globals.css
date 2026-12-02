@@ -36,6 +36,7 @@
 html,
 body {
   @apply bg-bg text-fg antialiased;
+  overflow-x: clip; /* red de seguridad: nunca scroll horizontal en móvil */
 }
 
 body {

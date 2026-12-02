@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useStore } from "@/lib/store";
 import { useStatus } from "@/lib/ai/client";
+import { useHydrated } from "@/lib/hooks";
 import { getSupabase } from "@/lib/supabase/client";
 import { fetchRemote } from "@/lib/supabase/sync";
 import { AVATARS, COURSES, LEVEL_LABEL, SUBJECTS } from "@/lib/constants";
@@ -19,7 +20,8 @@ type Mode = "choose" | "signup" | "login" | "onboard";
 
 export default function WelcomePage() {
   const router = useRouter();
-  const { hydrated, profile, setProfile, loadDemo, importData } = useStore();
+  const { profile, setProfile, loadDemo, importData } = useStore();
+  const hydrated = useHydrated();
   const status = useStatus();
   const [mode, setMode] = useState<Mode>("choose");
   const [step, setStep] = useState(0);
