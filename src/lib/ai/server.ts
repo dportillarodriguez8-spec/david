@@ -34,7 +34,7 @@ function detectProvider(): ProviderConfig | null {
   const candidates: ProviderConfig[] = [];
   if (env("ANTHROPIC_API_KEY")) candidates.push({ id: "anthropic", name: "Anthropic (Claude)", apiKey: env("ANTHROPIC_API_KEY"), defaultModel: "claude-opus-5-5", pdfInput: true });
   if (env("GROQ_API_KEY")) candidates.push({ id: "groq", name: "Groq", apiKey: env("GROQ_API_KEY"), baseUrl: "https://api.groq.com/openai/v1", defaultModel: "llama-3.3-70b-versatile", pdfInput: false });
-  if (env("GEMINI_API_KEY")) candidates.push({ id: "gemini", name: "Google Gemini", apiKey: env("GEMINI_API_KEY"), baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", defaultModel: "gemini-2.5-flash", pdfInput: false });
+  if (env("GEMINI_API_KEY")) candidates.push({ id: "gemini", name: "Google Gemini", apiKey: env("GEMINI_API_KEY"), baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", defaultModel: "gemini-3.5-flash-lite", pdfInput: false });
   if (env("OPENAI_COMPAT_API_KEY") && env("OPENAI_COMPAT_BASE_URL"))
     candidates.push({ id: "openai-compatible", name: env("OPENAI_COMPAT_NAME") || "Proveedor de IA", apiKey: env("OPENAI_COMPAT_API_KEY"), baseUrl: env("OPENAI_COMPAT_BASE_URL").replace(/\/$/, ""), defaultModel: "", pdfInput: false });
   return (forced && candidates.find((c) => c.id === forced)) || candidates[0] || null;
@@ -185,18 +185,26 @@ function compatContent(text: string, atts: Attachment[] = []): string | CompatPa
 }
 
 async function compatFetch(p: ProviderConfig, body: Record<string, unknown>): Promise<Response> {
-  let res: Response;
-  try {
-    res = await fetch(`${p.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.apiKey}` },
-      body: JSON.stringify({ model: AI_MODEL, ...body }),
-    });
-  } catch {
-    throw new AIError(`No se pudo conectar con ${p.name}. Comprueba la conexión del servidor.`, 503);
+  let res: Response | null = null;
+  // Los planes gratuitos se saturan a veces (503/500): se reintenta hasta 3 veces con espera creciente.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      res = await fetch(`${p.baseUrl}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.apiKey}` },
+        body: JSON.stringify({ model: AI_MODEL, ...body }),
+      });
+    } catch {
+      if (attempt === 2) throw new AIError(`No se pudo conectar con ${p.name}. Comprueba la conexión del servidor.`, 503);
+      res = null;
+    }
+    if (res && (res.ok || ![500, 502, 503, 504].includes(res.status))) break;
+    if (attempt < 2) await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
   }
+  if (!res) throw new AIError(`No se pudo conectar con ${p.name}.`, 503);
   if (res.ok) return res;
   const detail = await res.text().catch(() => "");
+  if ([500, 502, 503, 504].includes(res.status)) throw new AIError(`${p.name} está saturado en este momento. Espera unos segundos y vuelve a intentarlo.`, 503);
   const hasImage = /image|vision|multimodal/i.test(detail);
   if (res.status === 401 || res.status === 403) throw new AIError(`La clave de ${p.name} no es válida o no tiene permiso. Revisa la variable de entorno.`, 500);
   if (res.status === 404 || /model.*(not|does not) (found|exist)|decommissioned|deprecated/i.test(detail))
