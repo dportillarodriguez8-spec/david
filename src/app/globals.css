@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tokens de color (RGB sin comas para usar con / alpha) ── */
+:root {
+  --bg: 247 248 252;
+  --surface: 255 255 255;
+  --surface-2: 241 243 250;
+  --border: 226 229 240;
+  --fg: 14 16 28;
+  --muted: 100 106 128;
+  --primary: 37 99 255; /* azul eléctrico */
+  --accent: 139 92 246; /* morado */
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 7 8 13;
+  --surface: 15 17 26;
+  --surface-2: 22 25 38;
+  --border: 36 40 58;
+  --fg: 236 238 248;
+  --muted: 140 146 172;
+  --primary: 64 120 255;
+  --accent: 157 118 255;
+  --success: 34 197 94;
+  --warning: 245 158 11;
+  --danger: 248 81 81;
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-bg text-fg antialiased;
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgb(var(--primary) / 0.25);
+}
+
+/* Barra de scroll discreta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+  border: 3px solid rgb(var(--bg));
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  .gradient-brand {
+    background-image: linear-gradient(135deg, rgb(var(--primary)) 0%, rgb(var(--accent)) 100%);
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-fg outline-none transition placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:opacity-60;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-fg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted;
+  }
+}
+
+/* Tarjetas 3D (flashcards) */
+.flip-scene {
+  perspective: 1400px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Contenido markdown de la IA */
+.prose-sv {
+  @apply text-[15px] leading-relaxed;
+}
+.prose-sv p {
+  @apply my-2;
+}
+.prose-sv h1,
+.prose-sv h2,
+.prose-sv h3 {
+  @apply mb-2 mt-4 font-display font-semibold;
+}
+.prose-sv h1 {
+  @apply text-xl;
+}
+.prose-sv h2 {
+  @apply text-lg;
+}
+.prose-sv h3 {
+  @apply text-base;
+}
+.prose-sv ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-sv ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-sv li {
+  @apply my-1;
+}
+.prose-sv code {
+  @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[13px];
+}
+.prose-sv pre {
+  @apply my-3 overflow-x-auto rounded-xl bg-surface-2 p-3;
+}
+.prose-sv pre code {
+  @apply bg-transparent p-0;
+}
+.prose-sv blockquote {
+  @apply my-3 border-l-4 border-accent/60 pl-3 italic text-muted;
+}
+.prose-sv table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.prose-sv th,
+.prose-sv td {
+  @apply border border-border px-2 py-1 text-left;
+}
+.prose-sv strong {
+  @apply font-semibold text-fg;
+}
+.prose-sv a {
+  @apply text-primary underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
