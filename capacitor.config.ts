@@ -11,7 +11,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  *
  * Si no hay conexión, se muestra mobile-shell/offline.html.
  */
-const serverUrl = process.env.CAP_SERVER_URL || "https://studyverse.vercel.app";
+const serverUrl = process.env.CAP_SERVER_URL || "https://studyverse-one-henna.vercel.app";
 
 const config: CapacitorConfig = {
   // ⚠️ Identificador único y PERMANENTE en las tiendas. Cámbialo antes de la primera subida

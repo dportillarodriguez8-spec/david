@@ -48,7 +48,7 @@ Las tiendas exigen poder **eliminar la cuenta desde la app**; ya está programad
 
 En GitHub: **repositorio → Settings → Secrets and variables → Actions → pestaña Variables → New repository variable**:
 
-- `CAP_SERVER_URL` = tu URL de Vercel (p. ej. `https://studyverse.vercel.app`)
+- `CAP_SERVER_URL` = tu URL de Vercel. Ya está configurada en `capacitor.config.ts` como `https://studyverse-one-henna.vercel.app`; la variable solo hace falta si cambias de dirección.
 - `APP_VERSION` = `1.0.0` (súbela en cada versión nueva: `1.0.1`, `1.1.0`…)
 
 ### Cambiar el identificador (opcional, antes de la primera subida)
