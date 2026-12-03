@@ -1,0 +1,193 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+18%",
+ "pitch": "+0Hz",
+ "gap": 0.16,
+ "group_gap": 0.02,
+ "tail": 2.4,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "happy",
+  "happy",
+  "happy",
+  "happy",
+  "happy",
+  "happy",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "¿Estudias horas… y al día siguiente no te acuerdas de nada?",
+  "Mira esto: StudyVerse. Una plataforma para estudiar con inteligencia artificial, directamente desde el navegador.",
+  "Tiene un profesor con IA que te explica cualquier duda paso a paso: una ecuación, la fotosíntesis o la Revolución Francesa.",
+  "Te prepara exámenes de tu asignatura y de tu tema, y te corrige explicándote los errores.",
+  "Subes tus apuntes en PDF o en foto… y te los resume con conceptos, fechas y un esquema.",
+  "Repasas con flashcards justo cuando estás a punto de olvidarlas.",
+  "Con el planificador organizas tus exámenes, y te avisa a tiempo.",
+  "Y mientras estudias, ganas experiencia, subes de nivel y mantienes tu racha. Como en un videojuego.",
+  "Entra en StudyVerse, el enlace está en mi perfil, y empieza a estudiar mejor hoy."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ]
+ ],
+ "keywords": [
+  "horas",
+  "nada",
+  "studyverse",
+  "inteligencia",
+  "artificial",
+  "navegador",
+  "profesor",
+  "ia",
+  "paso",
+  "exámenes",
+  "errores",
+  "apuntes",
+  "pdf",
+  "foto",
+  "resume",
+  "esquema",
+  "flashcards",
+  "olvidarlas",
+  "planificador",
+  "avisa",
+  "experiencia",
+  "nivel",
+  "racha",
+  "videojuego",
+  "perfil",
+  "hoy"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "nada",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "nada0"
+  },
+  {
+   "s": 1,
+   "w": "studyverse",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "studyverse1"
+  },
+  {
+   "s": 2,
+   "w": "profesor",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "profesor2"
+  },
+  {
+   "s": 3,
+   "w": "exámenes",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "exámenes3"
+  },
+  {
+   "s": 4,
+   "w": "resume",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "resume4"
+  },
+  {
+   "s": 5,
+   "w": "flashcards",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "flashcards5"
+  },
+  {
+   "s": 6,
+   "w": "planificador",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "planificador6"
+  },
+  {
+   "s": 7,
+   "w": "nivel",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "nivel7"
+  },
+  {
+   "s": 8,
+   "w": "perfil",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "perfil8"
+  },
+  {
+   "s": 1,
+   "w": "navegador",
+   "name": "navegador1"
+  },
+  {
+   "s": 2,
+   "w": "ecuación",
+   "name": "ecuación2"
+  },
+  {
+   "s": 3,
+   "w": "errores",
+   "name": "errores3"
+  },
+  {
+   "s": 4,
+   "w": "esquema",
+   "name": "esquema4"
+  },
+  {
+   "s": 6,
+   "w": "tiempo",
+   "name": "tiempo6"
+  },
+  {
+   "s": 7,
+   "w": "racha",
+   "name": "racha7"
+  },
+  {
+   "s": 7,
+   "w": "videojuego",
+   "name": "videojuego7"
+  },
+  {
+   "s": 8,
+   "w": "hoy",
+   "name": "hoy8"
+  }
+ ]
+}
