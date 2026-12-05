@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
 /** Cafetería: suelo, pared, mesa con hamburguesa y refresco. */
 export const Cafe = ({food = true}) => (
@@ -34,13 +34,13 @@ export const Torso = ({dome = 0, closed = 0, air = 0, nerve = 0, breathe = true}
       <hemisphereLight args={['#FFFFFF', '#40304A', 1.2]} /><directionalLight position={[2, 3, 4]} intensity={1.0} />
       <mesh position={[0, 0.2, 0]} scale={[1.2, 1.7, 0.8]}><sphereGeometry args={[1, 32, 24]} /><meshPhysicalMaterial color="#EDBE95" transparent opacity={0.18} depthWrite={false} /></mesh>
       <mesh position={[0, 2.1, 0]}><sphereGeometry args={[0.55, 24, 16]} /><meshPhysicalMaterial color="#EDBE95" transparent opacity={0.25} depthWrite={false} /></mesh>
-      <mesh position={[0, 1.55, 0]}><cylinderGeometry args={[0.1, 0.1, 0.7, 12]} /><meshToonMaterial color="#F0A8A0" transparent opacity={0.8} /></mesh>
+      <mesh position={[0, 1.55, 0]}><cylinderGeometry args={[0.1, 0.1, 0.7, 12]} /><meshStandardMaterial color="#F0A8A0" transparent opacity={0.8} /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.18 * (1 - closed) + sd * 0.02, 1.6, 0]} rotation={[0, 0, sd * (0.4 - closed * 0.4)]}><boxGeometry args={[0.16, 0.04, 0.12]} /><meshBasicMaterial color="#E0262E" /></mesh>)}
-      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.48, 0.55, 0]} scale={[0.42 * lung, 0.75 * lung, 0.4 * lung]}><sphereGeometry args={[1, 24, 18]} /><meshToonMaterial color="#F48FA0" /></mesh>)}
-      <mesh position={[0, -0.3 - d * 0.35, 0]} scale={[1.05, 0.35 - d * 0.18, 0.7]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshToonMaterial color="#C8452E" side={THREE.DoubleSide} /></mesh>
-      <mesh position={[0.35, -0.95, 0.05]} scale={[0.45, 0.32, 0.35]}><sphereGeometry args={[1, 20, 14]} /><meshToonMaterial color="#E8B48A" /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.48, 0.55, 0]} scale={[0.42 * lung, 0.75 * lung, 0.4 * lung]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#F48FA0" /></mesh>)}
+      <mesh position={[0, -0.3 - d * 0.35, 0]} scale={[1.05, 0.35 - d * 0.18, 0.7]}><sphereGeometry args={[1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#C8452E" side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0.35, -0.95, 0.05]} scale={[0.45, 0.32, 0.35]}><sphereGeometry args={[1, 20, 14]} /><meshStandardMaterial color="#E8B48A" /></mesh>
       {air > 0 && Array.from({length: 8}).map((_, i) => { const t = ((f / 12 + i / 8) % 1); return <mesh key={i} position={[0, 2.0 - t * (closed > 0.5 ? 0.35 : 1.4), 0.1]} scale={air}><sphereGeometry args={[0.05, 8, 6]} /><meshBasicMaterial color="#5EC8F2" transparent opacity={1 - t * 0.5} /></mesh>; })}
-      {nerve > 0 && <group>{[[[0, 2.1, 0.1], [0.15, 1.2, 0.2], [0.35, -0.9, 0.2]], [[0, 2.1, 0.1], [-0.6, 0.6, 0.3], [-0.6, -0.4, 0.2]]].map((pts, j) => { const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))); const g = new THREE.TubeGeometry(c, 30, 0.025, 6, false); const t = ((f / 25 + j * 0.5) % 1); return <group key={j}><mesh geometry={g}><meshBasicMaterial color="#FFD43B" transparent opacity={nerve} /></mesh><mesh position={c.getPoint(t)}><sphereGeometry args={[0.07, 10, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh></group>; })}<mesh position={[0, 2.15, 0]} scale={nerve}><sphereGeometry args={[0.32, 20, 14]} /><meshToonMaterial color="#F4A7B9" /></mesh></group>}
+      {nerve > 0 && <group>{[[[0, 2.1, 0.1], [0.15, 1.2, 0.2], [0.35, -0.9, 0.2]], [[0, 2.1, 0.1], [-0.6, 0.6, 0.3], [-0.6, -0.4, 0.2]]].map((pts, j) => { const c = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))); const g = new THREE.TubeGeometry(c, 30, 0.025, 6, false); const t = ((f / 25 + j * 0.5) % 1); return <group key={j}><mesh geometry={g}><meshBasicMaterial color="#FFD43B" transparent opacity={nerve} /></mesh><mesh position={c.getPoint(t)}><sphereGeometry args={[0.07, 10, 8]} /><meshBasicMaterial color="#FFFFFF" /></mesh></group>; })}<mesh position={[0, 2.15, 0]} scale={nerve}><sphereGeometry args={[0.32, 20, 14]} /><meshStandardMaterial color="#F4A7B9" /></mesh></group>}
     </group>
   );
 };

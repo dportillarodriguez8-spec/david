@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t))).getHexString();
 export const RAINBOW = ['#FF3B3B', '#FF8A2A', '#FFD43B', '#5BE35B', '#3FA9F5', '#3F5BD6', '#8E5BD6'];
 

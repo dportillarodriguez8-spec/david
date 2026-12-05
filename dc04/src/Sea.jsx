@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t))).getHexString();
 
 /** Fondo marino: arena, rocas, corales, algas, peces y rayos de luz. */
@@ -39,14 +39,14 @@ export const Octopus = ({pos = [0, 0, 0], s = 1, col = '#C8452E', bg = '#8A8270'
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, 0.09, 8, false);
   });
   const paps = useMemo(() => { const r = rng(11); return Array.from({length: 30}).map(() => { const th = r() * Math.PI * 2, ph = r() * 1.2; return [Math.sin(ph) * Math.cos(th) * 0.5, 0.85 + Math.cos(ph) * 0.62, Math.sin(ph) * Math.sin(th) * 0.5]; }); }, []);
-  const mat = <meshToonMaterial color={c} transparent={alpha < 1} opacity={alpha} />;
+  const mat = <meshStandardMaterial color={c} transparent={alpha < 1} opacity={alpha} />;
   return (
     <group position={pos} scale={s} rotation={[0, rotY, 0]}>
       <mesh position={[0, 0.85, -0.1]} scale={[0.55, 0.7, 0.6]} rotation={[-0.3, 0, 0]}><sphereGeometry args={[1, 32, 24]} />{mat}</mesh>
       <mesh position={[0, 0.35, 0]} scale={[0.5, 0.35, 0.5]}><sphereGeometry args={[1, 24, 16]} />{mat}</mesh>
       {geos.map((g, i) => <mesh key={i} geometry={g}>{mat}</mesh>)}
       {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.32, 0.55, 0.38]}><mesh><sphereGeometry args={[0.13, 14, 10]} /><meshBasicMaterial color={mix('#F4E6C8', bg, cam * 0.7)} /></mesh><mesh position={[0, 0, 0.1]} scale={[1, 0.4, 1]}><sphereGeometry args={[0.07, 10, 8]} /><meshBasicMaterial color="#15151A" /></mesh></group>)}
-      {pap > 0 && paps.map((p, i) => <mesh key={i} position={p} scale={pap}><coneGeometry args={[0.06, 0.16, 6]} /><meshToonMaterial color={c} /></mesh>)}
+      {pap > 0 && paps.map((p, i) => <mesh key={i} position={p} scale={pap}><coneGeometry args={[0.06, 0.16, 6]} /><meshStandardMaterial color={c} /></mesh>)}
       {spots > 0 && paps.slice(0, 18).map((p, i) => <mesh key={i} position={[p[0] * 1.08, p[1], p[2] * 1.08 + 0.02]}><sphereGeometry args={[0.06 * spots, 8, 6]} /><meshBasicMaterial color={i % 2 ? '#F4E6C8' : '#2A1A14'} /></mesh>)}
     </group>
   );

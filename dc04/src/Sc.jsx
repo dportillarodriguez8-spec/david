@@ -19,9 +19,9 @@ const Layers = ({show = [1, 1, 1]}) => {
   return (
     <group>
       <hemisphereLight args={['#FFFFFF', '#30304A', 1.2]} /><directionalLight position={[2, 4, 4]} intensity={1.2} />
-      <group position={[0, 0.7, 0]} scale={show[0]}><mesh><boxGeometry args={[3.6, 0.35, 2.2]} /><meshToonMaterial color="#F2E0D0" /></mesh>{Array.from({length: 18}).map((_, i) => <mesh key={i} position={[-1.5 + (i % 6) * 0.6, 0.18, -0.8 + Math.floor(i / 6) * 0.8]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.12 + 0.08 * Math.sin(f / 6 + i), 16]} /><meshBasicMaterial color={['#C8452E', '#F2C94C', '#7A4A2A'][i % 3]} /></mesh>)}</group>
+      <group position={[0, 0.7, 0]} scale={show[0]}><mesh><boxGeometry args={[3.6, 0.35, 2.2]} /><meshStandardMaterial color="#F2E0D0" /></mesh>{Array.from({length: 18}).map((_, i) => <mesh key={i} position={[-1.5 + (i % 6) * 0.6, 0.18, -0.8 + Math.floor(i / 6) * 0.8]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.12 + 0.08 * Math.sin(f / 6 + i), 16]} /><meshBasicMaterial color={['#C8452E', '#F2C94C', '#7A4A2A'][i % 3]} /></mesh>)}</group>
       <group position={[0, 0.1, 0]} scale={show[1]}><mesh><boxGeometry args={[3.6, 0.35, 2.2]} /><meshPhysicalMaterial color="#9ADFFF" iridescence={1} iridescenceIOR={1.5} metalness={0.5} roughness={0.1} /></mesh></group>
-      <group position={[0, -0.5, 0]} scale={show[2]}><mesh><boxGeometry args={[3.6, 0.35, 2.2]} /><meshToonMaterial color="#FFFFFF" /></mesh></group>
+      <group position={[0, -0.5, 0]} scale={show[2]}><mesh><boxGeometry args={[3.6, 0.35, 2.2]} /><meshStandardMaterial color="#FFFFFF" /></mesh></group>
     </group>
   );
 };

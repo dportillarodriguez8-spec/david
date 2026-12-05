@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
 const VS = `varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vec4 w = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-w.xyz); vP = position; gl_Position = projectionMatrix * w; }`;
 const FS = `uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP;

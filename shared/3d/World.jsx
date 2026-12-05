@@ -3,22 +3,39 @@ import {useCurrentFrame} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
+import {Human} from './Human';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ---------- utilidades ---------- */
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const noiseTex = (w, h, paint) => { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
 let _toon;
 const toonGrad = () => { if (_toon) return _toon; const d = new Uint8Array([70, 140, 210, 255]); _toon = new THREE.DataTexture(d, 4, 1, THREE.RedFormat); _toon.minFilter = _toon.magFilter = THREE.NearestFilter; _toon.needsUpdate = true; return _toon; };
-const Toon = ({color, emissive = '#000000'}) => <meshToonMaterial color={color} gradientMap={toonGrad()} emissive={emissive} />;
+const Toon = ({color, emissive = '#000000', rough = 0.7}) => <meshStandardMaterial color={color} emissive={emissive} roughness={rough} metalness={0} />;
 
-/** Cámara: posición y punto al que mira, fijados cada fotograma. */
-const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); const fr = useCurrentFrame(); const k = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.006; camera.position.set(pos[0] + Math.sin(fr / 23) * k * 2, pos[1] + Math.sin(fr / 17) * k, pos[2]); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); return null; };
+/** Cámara: posición y punto al que mira, fijados cada fotograma (con ligero movimiento de cámara en mano). */
+const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); const fr = useCurrentFrame(); const k = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.009; camera.position.set(pos[0] + Math.sin(fr / 23) * k * 2, pos[1] + Math.sin(fr / 17) * k, pos[2] + Math.sin(fr / 29) * k); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); camera.rotation.z += Math.sin(fr / 37) * 0.006; return null; };
+let _env;
+/** Sombras suaves en todo lo que hay en escena + mapa de entorno para materiales realistas. */
+const Realism = () => {
+  const {gl, scene} = useThree();
+  if (!_env || _env.gl !== gl) { const pm = new THREE.PMREMGenerator(gl); _env = {gl, tex: pm.fromScene(new RoomEnvironment(), 0.04).texture}; }
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMappingExposure = 1.05;
+  scene.environment = _env.tex; scene.environmentIntensity = 0.45;
+  let first = true;
+  scene.traverse((o) => {
+    if (o.isMesh && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
+    if (o.isDirectionalLight && first) { first = false; o.castShadow = true; o.shadow.mapSize.set(1024, 1024); o.shadow.bias = -0.0004; o.shadow.radius = 4; const c = o.shadow.camera; c.left = -12; c.right = 12; c.top = 12; c.bottom = -12; c.near = 0.5; c.far = 200; c.updateProjectionMatrix(); }
+  });
+  return null;
+};
 
-/** Lienzo 3D (renderizado a media resolución y ampliado). */
+/** Lienzo 3D (810 × 1440 ampliado a 1080 × 1920). */
 export const Stage = ({cam, look, fov, bg = '#050816', children}) => (
-  <ThreeCanvas width={540} height={960} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(2)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}}>
+  <ThreeCanvas width={810} height={1440} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(1.3333334)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}} shadows>
     <CamRig pos={cam} look={look} fov={fov} />
     {children}
+    <Realism />
   </ThreeCanvas>
 );
 
@@ -90,7 +107,7 @@ export const CAST = {
  * Personaje 3D. mouth 0–1 (abertura), eyes: open|wide|happy|closed, brows: -1 (triste) … 1 (enfado),
  * arms [izq, der] en grados (0 abajo, 180 arriba), look: giro de cabeza, phone: móvil en la mano derecha.
  */
-export const Toony = ({who = 'lucia', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 0, eyes = 'open', brows = 0, arms = [10, 10], look = 0, tilt = 0, bounce = 0, phone = false, lying = 0, skin}) => {
+export const ToonyOld = ({who = 'lucia', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 0, eyes = 'open', brows = 0, arms = [10, 10], look = 0, tilt = 0, bounce = 0, phone = false, lying = 0, skin}) => {
   const f = useCurrentFrame(); const c = skin ? {...CAST[who], skin} : CAST[who];
   const blink = f % 110 < 3 && eyes === 'open';
   const ey = blink || eyes === 'closed' ? 0.12 : eyes === 'happy' ? 0.35 : eyes === 'wide' ? 1.35 : 1;
@@ -108,7 +125,7 @@ export const Toony = ({who = 'lucia', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 
       <group position={[0, bounce, 0]} rotation={[0, 0, tilt]}>
         {[-1, 1].map((sd) => <group key={sd}><mesh position={[sd * 0.16, 0.42, 0]}><capsuleGeometry args={[0.12, 0.5, 4, 8]} /><Toon color={c.pants} /></mesh><mesh position={[sd * 0.16, 0.08, 0.08]}><boxGeometry args={[0.22, 0.14, 0.36]} /><Toon color="#2A2A30" /></mesh></group>)}
         <mesh position={[0, 1.15, 0]} scale={[1, 1 + breathe, 1]}><capsuleGeometry args={[0.36, 0.5, 6, 14]} /><Toon color={c.shirt} /></mesh>
-        {c.coat && <mesh position={[0, 1.0, 0]}><cylinderGeometry args={[0.4, 0.5, 1.0, 16, 1, true]} /><meshToonMaterial color="#F4F4F4" gradientMap={toonGrad()} side={THREE.DoubleSide} /></mesh>}
+        {c.coat && <mesh position={[0, 1.0, 0]}><cylinderGeometry args={[0.4, 0.5, 1.0, 16, 1, true]} /><meshStandardMaterial color="#F4F4F4" side={THREE.DoubleSide} /></mesh>}
         {c.pack && <mesh position={[0, 1.25, -0.42]}><boxGeometry args={[0.55, 0.7, 0.3]} /><Toon color="#8A5A2E" /></mesh>}
         {c.coat && <mesh position={[0, 1.2, 0.37]}><boxGeometry args={[0.16, 0.5, 0.02]} /><Toon color="#3F7FC2" /></mesh>}
         <Arm side={-1} a={arms[0]} /><Arm side={1} a={arms[1]} />
@@ -131,6 +148,9 @@ export const Toony = ({who = 'lucia', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 
     </group>
   );
 };
+
+/** Personaje realista (Human) con el reparto de la serie. */
+export const Toony = ({who = 'lucia', skin, ...p}) => { const c = skin ? {...CAST[who], skin} : CAST[who]; return <Human c={c} who={who} {...p} />; };
 
 /* ---------- espacio: Tierra ---------- */
 const earthTex = () => noiseTex(1024, 512, (g, w, h) => {

@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
 /** Lluvia: gotas alargadas cayendo (InstancedMesh). */
 export const Drops = ({n = 500, area = [30, 30], h = 18, on = 1, center = [0, 0, 0], speed = 0.9}) => {

@@ -1,0 +1,200 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "comic",
+  "epic",
+  "mystery",
+  "mystery",
+  "comic",
+  "mystery",
+  "mystery",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "¿Por qué el espejo me cambia la izquierda por la derecha… pero no me pone cabeza abajo?",
+  "Levanto la mano derecha… y mi reflejo levanta la que parece su izquierda. Pero la cabeza sigue arriba.",
+  "El truco: el espejo no invierte la izquierda y la derecha. Ni arriba y abajo. Invierte delante y detrás.",
+  "La luz que sale de cada punto de mi cuerpo va recta al espejo y rebota. Así, cada punto aparece justo enfrente de donde está.",
+  "Mi mano derecha sigue en el mismo lado. Lo que cambia es la profundidad: mi nariz apunta al espejo… y la del reflejo, hacia mí.",
+  "Es como si me hubieran dado la vuelta de dentro afuera, igual que a un guante.",
+  "Entonces, ¿por qué sentimos que se cambian los lados? Porque el cerebro imagina que el reflejo es otra persona que se ha girado para mirarnos.",
+  "Y al girarse, una persona de verdad tendría su derecha en el otro lado… pero el reflejo nunca se ha girado.",
+  "Por eso algunas ambulancias llevan su nombre escrito al revés: para que se lea bien por el retrovisor.",
+  "El espejo no te engaña: eres tú quien se imagina dando la vuelta. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "espejo",
+  "izquierda",
+  "derecha",
+  "abajo",
+  "reflejo",
+  "arriba",
+  "truco",
+  "invierte",
+  "delante",
+  "detrás",
+  "luz",
+  "rebota",
+  "profundidad",
+  "nariz",
+  "guante",
+  "cerebro",
+  "persona",
+  "girado",
+  "girarse",
+  "ambulancias",
+  "retrovisor",
+  "engaña",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "abajo",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "abajo0"
+  },
+  {
+   "s": 2,
+   "w": "detrás",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "detrás2"
+  },
+  {
+   "s": 5,
+   "w": "guante",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "guante5"
+  },
+  {
+   "s": 6,
+   "w": "cerebro",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "cerebro6"
+  },
+  {
+   "s": 8,
+   "w": "ambulancias",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "ambulancias8"
+  },
+  {
+   "s": 9,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme9"
+  },
+  {
+   "s": 1,
+   "w": "derecha",
+   "name": "derecha1"
+  },
+  {
+   "s": 1,
+   "w": "arriba",
+   "name": "arriba1"
+  },
+  {
+   "s": 2,
+   "w": "truco",
+   "name": "truco2"
+  },
+  {
+   "s": 2,
+   "w": "izquierda",
+   "name": "izquierda2"
+  },
+  {
+   "s": 3,
+   "w": "luz",
+   "name": "luz3"
+  },
+  {
+   "s": 3,
+   "w": "rebota",
+   "name": "rebota3"
+  },
+  {
+   "s": 4,
+   "w": "profundidad",
+   "name": "profundidad4"
+  },
+  {
+   "s": 4,
+   "w": "nariz",
+   "name": "nariz4"
+  },
+  {
+   "s": 6,
+   "w": "persona",
+   "name": "persona6"
+  },
+  {
+   "s": 7,
+   "w": "girarse",
+   "name": "girarse7"
+  },
+  {
+   "s": 7,
+   "w": "girado",
+   "name": "girado7"
+  },
+  {
+   "s": 8,
+   "w": "retrovisor",
+   "name": "retrovisor8"
+  },
+  {
+   "s": 9,
+   "w": "engaña",
+   "name": "engaña9"
+  }
+ ]
+}

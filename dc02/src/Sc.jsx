@@ -77,7 +77,7 @@ export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.
 export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
   <Stage cam={L3(f, 0, L, [2.6, 1.8, 3.6], [-1.4, 1.5, 3.0])} look={[0.2, 1.2, 0]} fov={46} bg="#1A1420">
     <ambientLight intensity={0.5} /><directionalLight position={[2, 4, 4]} intensity={1.2} /><pointLight position={[0, 2.5, 1.5]} intensity={8} distance={6} color="#FFC878" />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[20, 20]} /><meshToonMaterial color="#5A3A28" /></mesh>
+    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[20, 20]} /><meshStandardMaterial color="#5A3A28" /></mesh>
     <Piano pos={[0, 0, 0]} />
     {[0, 1, 2].map((i) => { const t = ((f / 25 + i / 3) % 1); return <mesh key={i} position={[0.4, 1.35 + t * 0.6, 0.9 + t * 0.6]} scale={1 + t}><torusGeometry args={[0.08, 0.015, 6, 20]} /><meshBasicMaterial color="#FF8A2A" transparent opacity={1 - t} /></mesh>; })}
   </Stage>

@@ -77,8 +77,8 @@ export const C5 = () => { const k = 5; const f = useCurrentFrame(); const L = H.
 export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.sLen(k); const es = ev(k, 'esfera6'); return (<>
   <Stage cam={L3(f, 0, L, [0, 1.8, 8.2], [0, 2.1, 7.4])} look={[0, 1.4, 0]} fov={44} bg="#1A1A2E">
     <ambientLight intensity={0.7} /><directionalLight position={[3, 5, 4]} intensity={1.8} />
-    <mesh position={[-0.95, 1.4, 0]} rotation={[f / 60, f / 40, 0]}><boxGeometry args={[1.2, 1.2, 1.2]} /><meshToonMaterial color="#F0457A" /></mesh>
-    <mesh position={[0.95, 1.4, 0]} scale={Math.min(1, Math.max(0.01, (f - es + 10) / 8))}><sphereGeometry args={[0.745, 32, 24]} /><meshToonMaterial color="#5EC8F2" /></mesh>
+    <mesh position={[-0.95, 1.4, 0]} rotation={[f / 60, f / 40, 0]}><boxGeometry args={[1.2, 1.2, 1.2]} /><meshStandardMaterial color="#F0457A" /></mesh>
+    <mesh position={[0.95, 1.4, 0]} scale={Math.min(1, Math.max(0.01, (f - es + 10) / 8))}><sphereGeometry args={[0.745, 32, 24]} /><meshStandardMaterial color="#5EC8F2" /></mesh>
   </Stage>
   <Pop text="MISMO VOLUMEN" at={6} y={200} size={100} color="#fff" />
   <Pop text="CUBO: 6 · ESFERA: 4,8" at={es + 10} y={1440} size={80} color="#FFD43B" rot={0} />

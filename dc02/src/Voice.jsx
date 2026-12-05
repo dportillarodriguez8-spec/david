@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
 
-const T = ({c, e = '#000000', ei = 0}) => <meshToonMaterial color={c} emissive={e} emissiveIntensity={ei} />;
+const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
 /** Habitación sencilla con escritorio, lámpara y póster. */
 export const Room = ({tone = '#6C7BC4'}) => (
@@ -42,10 +42,10 @@ export const Head = ({air = 0, bone = 0, plug = false}) => {
     <group>
       <hemisphereLight args={['#FFFFFF', '#40304A', 1.2]} /><directionalLight position={[2, 3, 4]} intensity={1.0} />
       <mesh><sphereGeometry args={[1.05, 48, 32]} /><meshPhysicalMaterial color="#EDBE95" transparent opacity={0.28} roughness={0.5} depthWrite={false} /></mesh>
-      <mesh scale={[0.85, 0.88, 0.9]}><sphereGeometry args={[1, 32, 24]} /><meshToonMaterial color="#F4F0E6" transparent opacity={0.55} /></mesh>
+      <mesh scale={[0.85, 0.88, 0.9]}><sphereGeometry args={[1, 32, 24]} /><meshStandardMaterial color="#F4F0E6" transparent opacity={0.55} /></mesh>
       {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.32, 0.2, 0.93]}><mesh><sphereGeometry args={[0.14, 16, 12]} /><meshBasicMaterial color="#ffffff" /></mesh><mesh position={[0, 0, 0.1]}><sphereGeometry args={[0.07, 12, 8]} /><meshBasicMaterial color="#15151A" /></mesh></group>)}
-      <mesh position={[0, -0.05, 1.05]}><sphereGeometry args={[0.09, 12, 8]} /><meshToonMaterial color="#E3A98A" /></mesh>
-      <mesh position={[0, 0.65, -0.1]} scale={[1, 0.55, 1]}><sphereGeometry args={[0.98, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshToonMaterial color="#3A2418" transparent opacity={0.6} /></mesh>
+      <mesh position={[0, -0.05, 1.05]}><sphereGeometry args={[0.09, 12, 8]} /><meshStandardMaterial color="#E3A98A" /></mesh>
+      <mesh position={[0, 0.65, -0.1]} scale={[1, 0.55, 1]}><sphereGeometry args={[0.98, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#3A2418" transparent opacity={0.6} /></mesh>
       <mesh position={[0, -0.35, 1.0]} scale={[1.4, 0.6, 0.6]}><sphereGeometry args={[0.12, 16, 10]} /><meshBasicMaterial color="#5A1E26" /></mesh>
       {[-1, 1].map((sd) => <group key={sd} position={[sd * 1.08, 0.05, 0]}><mesh rotation={[0, Math.PI / 2, 0]}><torusGeometry args={[0.18, 0.06, 10, 24]} /><T c="#E3A98A" /></mesh>{plug && <mesh position={[sd * 0.05, 0, 0]}><sphereGeometry args={[0.13, 12, 10]} /><T c="#F2A23A" /></mesh>}</group>)}
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.7, 0.05, 0]} rotation={[0, 0, f / 20]}><torusGeometry args={[0.1, 0.035, 8, 20, Math.PI * 1.6]} /><meshBasicMaterial color="#FFD43B" /></mesh>)}
