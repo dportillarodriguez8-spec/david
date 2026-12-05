@@ -1,0 +1,225 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "comic",
+  "mystery",
+  "mystery",
+  "epic",
+  "comic",
+  "comic",
+  "mystery",
+  "happy",
+  "epic",
+  "happy",
+  "comic"
+ ],
+ "sentences": [
+  "Estás hablando tan tranquilo y de repente… ¡hip! ¿Quién controla estos saltos?",
+  "Se llama hipo, y empieza en un músculo que casi nunca ves: el diafragma.",
+  "Es una lámina en forma de cúpula, justo debajo de los pulmones. Cuando baja, entra aire; cuando sube, sale.",
+  "Pero a veces se contrae de golpe, sin avisar… y el aire entra de repente.",
+  "Una fracción de segundo después, se cierra la glotis, la entrada de las cuerdas vocales. El aire choca contra ella… y suena: ¡hip!",
+  "Suele aparecer al comer muy rápido, al tomar bebidas con gas o al tener el estómago muy lleno.",
+  "Detrás hay un reflejo: unos nervios que conectan el estómago, el cerebro y el diafragma.",
+  "Curiosidad: los bebés ya tienen hipo antes de nacer, dentro de la barriga de su madre.",
+  "Y el récord lo tiene un hombre que estuvo con hipo unos sesenta y ocho años.",
+  "Tranquilo: normalmente se pasa solo en unos minutos. Si dura más de dos días, toca ir al médico.",
+  "¡Sígueme para descubrir más… ¡hip!… curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ]
+ ],
+ "keywords": [
+  "hip",
+  "hipo",
+  "saltos",
+  "diafragma",
+  "músculo",
+  "cúpula",
+  "pulmones",
+  "baja",
+  "sube",
+  "golpe",
+  "repente",
+  "glotis",
+  "cuerdas",
+  "rápido",
+  "gas",
+  "lleno",
+  "reflejo",
+  "nervios",
+  "estómago",
+  "cerebro",
+  "bebés",
+  "nacer",
+  "récord",
+  "sesenta",
+  "años",
+  "minutos",
+  "médico",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "hip",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "hip0"
+  },
+  {
+   "s": 1,
+   "w": "diafragma",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "diafragma1"
+  },
+  {
+   "s": 3,
+   "w": "golpe",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "golpe3"
+  },
+  {
+   "s": 4,
+   "w": "hip",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "hip4"
+  },
+  {
+   "s": 8,
+   "w": "récord",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "récord8"
+  },
+  {
+   "s": 10,
+   "w": "hip",
+   "fx": "boing",
+   "g": 0.45,
+   "name": "hip10"
+  },
+  {
+   "s": 0,
+   "w": "saltos",
+   "name": "saltos0"
+  },
+  {
+   "s": 2,
+   "w": "cúpula",
+   "name": "cúpula2"
+  },
+  {
+   "s": 2,
+   "w": "baja",
+   "name": "baja2"
+  },
+  {
+   "s": 2,
+   "w": "sube",
+   "name": "sube2"
+  },
+  {
+   "s": 3,
+   "w": "repente",
+   "name": "repente3"
+  },
+  {
+   "s": 4,
+   "w": "glotis",
+   "name": "glotis4"
+  },
+  {
+   "s": 5,
+   "w": "rápido",
+   "name": "rápido5"
+  },
+  {
+   "s": 5,
+   "w": "gas",
+   "name": "gas5"
+  },
+  {
+   "s": 5,
+   "w": "lleno",
+   "name": "lleno5"
+  },
+  {
+   "s": 6,
+   "w": "nervios",
+   "name": "nervios6"
+  },
+  {
+   "s": 6,
+   "w": "cerebro",
+   "name": "cerebro6"
+  },
+  {
+   "s": 7,
+   "w": "bebés",
+   "name": "bebés7"
+  },
+  {
+   "s": 8,
+   "w": "sesenta",
+   "name": "sesenta8"
+  },
+  {
+   "s": 9,
+   "w": "minutos",
+   "name": "minutos9"
+  },
+  {
+   "s": 9,
+   "w": "días",
+   "name": "días9"
+  },
+  {
+   "s": 10,
+   "w": "sígueme",
+   "name": "sígueme10"
+  }
+ ]
+}
