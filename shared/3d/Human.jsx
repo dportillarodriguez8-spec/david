@@ -4,7 +4,7 @@ import * as THREE from 'three';
 
 /** Material con aspecto realista (PBR). */
 const M = ({c, r = 0.7, e = '#000000', side}) => <meshStandardMaterial color={c} roughness={r} metalness={0} emissive={e} side={side} />;
-const SKIN = (c) => <meshPhysicalMaterial color={c} roughness={0.55} sheen={0.4} sheenColor="#FFD0C0" clearcoat={0.05} />;
+const SKIN = (c) => <meshStandardMaterial color={c} roughness={0.55} />;
 
 /**
  * Persona 3D de proporciones realistas (≈ 2,7 de alto, cabeza en y ≈ 2,32).

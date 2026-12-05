@@ -20,19 +20,19 @@ let _env;
 const Realism = () => {
   const {gl, scene} = useThree();
   if (!_env || _env.gl !== gl) { const pm = new THREE.PMREMGenerator(gl); _env = {gl, tex: pm.fromScene(new RoomEnvironment(), 0.04).texture}; }
-  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMappingExposure = 1.05;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMappingExposure = 1.05;
   scene.environment = _env.tex; scene.environmentIntensity = 0.45;
   let first = true;
   scene.traverse((o) => {
     if (o.isMesh && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
-    if (o.isDirectionalLight && first) { first = false; o.castShadow = true; o.shadow.mapSize.set(1024, 1024); o.shadow.bias = -0.0004; o.shadow.radius = 4; const c = o.shadow.camera; c.left = -12; c.right = 12; c.top = 12; c.bottom = -12; c.near = 0.5; c.far = 200; c.updateProjectionMatrix(); }
+    if (o.isDirectionalLight && first) { first = false; o.castShadow = true; o.shadow.mapSize.set(768, 768); o.shadow.bias = -0.0004; o.shadow.radius = 4; const c = o.shadow.camera; c.left = -12; c.right = 12; c.top = 12; c.bottom = -12; c.near = 0.5; c.far = 200; c.updateProjectionMatrix(); }
   });
   return null;
 };
 
 /** Lienzo 3D (810 × 1440 ampliado a 1080 × 1920). */
 export const Stage = ({cam, look, fov, bg = '#050816', children}) => (
-  <ThreeCanvas width={810} height={1440} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(1.3333334)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}} shadows>
+  <ThreeCanvas width={720} height={1280} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(1.5)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}} shadows>
     <CamRig pos={cam} look={look} fov={fov} />
     {children}
     <Realism />
