@@ -1,0 +1,226 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "comic",
+  "mystery",
+  "epic",
+  "epic",
+  "happy",
+  "comic",
+  "mystery",
+  "mystery",
+  "epic",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "Hace frío, o suena tu canción favorita… y de repente se te pone la piel así. ¿Por qué pasa?",
+  "Se llama piel de gallina, porque se parece a la piel de un ave sin plumas.",
+  "Bajo tu piel, junto a cada pelo, hay un músculo diminuto: el músculo erector del pelo.",
+  "Cuando tu cuerpo se pone en alerta, el sistema nervioso y la adrenalina dan la orden.",
+  "Esos músculos se contraen, ponen el pelo de punta… y la piel de alrededor se levanta en bultitos.",
+  "En animales con mucho pelo es muy útil: el pelo erizado atrapa aire caliente y los abriga.",
+  "Y cuando tienen miedo, se erizan para parecer más grandes. Fíjate en un gato asustado.",
+  "Las púas del puercoespín son pelos modificados que se levantan con este mismo mecanismo.",
+  "Nosotros apenas tenemos pelo, así que este reflejo casi no nos sirve: es una herencia de nuestros antepasados.",
+  "Pero también aparece con emociones fuertes: una canción que te encanta, una película o un gran recuerdo.",
+  "¿Y a ti, qué canción te pone la piel de gallina? Déjamelo en comentarios.",
+  "¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "frío",
+  "canción",
+  "piel",
+  "gallina",
+  "ave",
+  "plumas",
+  "pelo",
+  "músculo",
+  "diminuto",
+  "erector",
+  "alerta",
+  "nervioso",
+  "adrenalina",
+  "contraen",
+  "punta",
+  "bultitos",
+  "aire",
+  "caliente",
+  "miedo",
+  "grandes",
+  "gato",
+  "púas",
+  "puercoespín",
+  "herencia",
+  "antepasados",
+  "emociones",
+  "película",
+  "recuerdo",
+  "comentarios",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "así",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "asi0"
+  },
+  {
+   "s": 1,
+   "w": "gallina",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "gallina1"
+  },
+  {
+   "s": 2,
+   "w": "diminuto",
+   "name": "diminuto2"
+  },
+  {
+   "s": 2,
+   "w": "erector",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "erector2"
+  },
+  {
+   "s": 3,
+   "w": "nervioso",
+   "name": "nervioso3"
+  },
+  {
+   "s": 3,
+   "w": "adrenalina",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "adrenalina3"
+  },
+  {
+   "s": 4,
+   "w": "contraen",
+   "fx": "boom",
+   "g": 0.25,
+   "name": "contraen4"
+  },
+  {
+   "s": 4,
+   "w": "bultitos",
+   "name": "bultitos4"
+  },
+  {
+   "s": 5,
+   "w": "aire",
+   "name": "aire5"
+  },
+  {
+   "s": 5,
+   "w": "abriga",
+   "name": "abriga5"
+  },
+  {
+   "s": 6,
+   "w": "grandes",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "grandes6"
+  },
+  {
+   "s": 6,
+   "w": "gato",
+   "name": "gato6"
+  },
+  {
+   "s": 7,
+   "w": "púas",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "puas7"
+  },
+  {
+   "s": 7,
+   "w": "mecanismo",
+   "name": "mecanismo7"
+  },
+  {
+   "s": 8,
+   "w": "herencia",
+   "name": "herencia8"
+  },
+  {
+   "s": 9,
+   "w": "canción",
+   "name": "cancion9"
+  },
+  {
+   "s": 9,
+   "w": "película",
+   "name": "pelicula9"
+  },
+  {
+   "s": 9,
+   "w": "recuerdo",
+   "name": "recuerdo9"
+  },
+  {
+   "s": 10,
+   "w": "comentarios",
+   "name": "comentarios10"
+  },
+  {
+   "s": 11,
+   "w": "sígueme",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "sigueme11"
+  }
+ ]
+}
