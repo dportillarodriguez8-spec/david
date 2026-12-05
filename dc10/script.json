@@ -1,0 +1,264 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "mystery",
+  "mystery",
+  "happy",
+  "mystery",
+  "epic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "happy",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "¿Alguna vez has sentido que ya habías vivido exactamente este momento? Eso tiene nombre.",
+  "Se llama déjà vu, que en francés significa «ya visto».",
+  "Es la sensación de que algo te resulta familiar… aunque sabes que es la primera vez.",
+  "Le pasa a muchísima gente: más o menos a dos de cada tres personas, sobre todo a los jóvenes.",
+  "Y suele aparecer más cuando estás cansado o estresado.",
+  "Tu memoria trabaja con dos sistemas: uno te dice «esto me suena», y otro busca el recuerdo concreto.",
+  "En un déjà vu, el primero se enciende… pero el segundo no encuentra nada.",
+  "La psicóloga Anne Cleary comprobó que suele pasar cuando un lugar nuevo se parece a otro que has olvidado.",
+  "Por ejemplo, una habitación con los muebles colocados igual que en una casa que visitaste de pequeño.",
+  "Todo ocurre en el lóbulo temporal, la zona del cerebro que gestiona la memoria.",
+  "De hecho, algunas personas con epilepsia en esa zona sienten un déjà vu justo antes de una crisis.",
+  "Y no, no predice el futuro: es tu memoria haciendo una comprobación.",
+  "¿Cuándo fue tu último déjà vu? Cuéntamelo en comentarios.",
+  "¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ]
+ ],
+ "keywords": [
+  "momento",
+  "nombre",
+  "déjà",
+  "vu",
+  "francés",
+  "visto",
+  "familiar",
+  "primera",
+  "gente",
+  "dos",
+  "tres",
+  "jóvenes",
+  "memoria",
+  "sistemas",
+  "suena",
+  "recuerdo",
+  "enciende",
+  "nada",
+  "Cleary",
+  "lugar",
+  "olvidado",
+  "muebles",
+  "pequeño",
+  "lóbulo",
+  "temporal",
+  "cerebro",
+  "futuro",
+  "comprobación",
+  "comentarios",
+  "sígueme",
+  "curiosidades",
+  "cansado",
+  "estresado",
+  "epilepsia",
+  "crisis"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "momento",
+   "fx": "warp",
+   "g": 0.3,
+   "name": "momento0"
+  },
+  {
+   "s": 0,
+   "w": "nombre",
+   "name": "nombre0"
+  },
+  {
+   "s": 1,
+   "w": "déjà",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "deja1"
+  },
+  {
+   "s": 1,
+   "w": "visto",
+   "name": "visto1"
+  },
+  {
+   "s": 2,
+   "w": "familiar",
+   "name": "familiar2"
+  },
+  {
+   "s": 2,
+   "w": "primera",
+   "name": "primera2"
+  },
+  {
+   "s": 3,
+   "w": "dos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "dos3"
+  },
+  {
+   "s": 3,
+   "w": "jóvenes",
+   "name": "jovenes3"
+  },
+  {
+   "s": 5,
+   "w": "suena",
+   "fx": "ding",
+   "g": 0.25,
+   "name": "suena5"
+  },
+  {
+   "s": 5,
+   "w": "concreto",
+   "name": "concreto5"
+  },
+  {
+   "s": 6,
+   "w": "enciende",
+   "name": "enciende6"
+  },
+  {
+   "s": 6,
+   "w": "nada",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "nada6"
+  },
+  {
+   "s": 7,
+   "w": "cleary",
+   "name": "cleary7"
+  },
+  {
+   "s": 7,
+   "w": "olvidado",
+   "name": "olvidado7"
+  },
+  {
+   "s": 8,
+   "w": "muebles",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "muebles8"
+  },
+  {
+   "s": 8,
+   "w": "pequeño",
+   "name": "pequeno8"
+  },
+  {
+   "s": 9,
+   "w": "lóbulo",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "lobulo9"
+  },
+  {
+   "s": 11,
+   "w": "futuro",
+   "name": "futuro11"
+  },
+  {
+   "s": 11,
+   "w": "comprobación",
+   "name": "comprobacion11"
+  },
+  {
+   "s": 12,
+   "w": "comentarios",
+   "name": "comentarios12"
+  },
+  {
+   "s": 13,
+   "w": "sígueme",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "sigueme13"
+  },
+  {
+   "s": 4,
+   "w": "cansado",
+   "name": "cansado4"
+  },
+  {
+   "s": 10,
+   "w": "epilepsia",
+   "name": "epilepsia10"
+  },
+  {
+   "s": 10,
+   "w": "crisis",
+   "name": "crisis10"
+  }
+ ],
+ "say": {
+  "déjà": "deyá",
+  "vu": "vú"
+ }
+}

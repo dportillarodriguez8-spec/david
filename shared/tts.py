@@ -14,7 +14,8 @@ async def main():
         if isinstance(s, dict): r = roles.get(s.get("who", ""), {}); s = s["text"]
         for intento in range(5):
             try:
-                c = edge_tts.Communicate(s, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
+                say = cfg.get("say", {}); spoken = " ".join(next((v for k, v in say.items() if t.startswith(k)), None) and t.replace(next(k for k in say if t.startswith(k)), say[next(k for k in say if t.startswith(k))], 1) or t for t in s.split())
+                c = edge_tts.Communicate(spoken, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
                 words = []
                 with open(f"{proj}/public/s{i}.mp3", "wb") as f:
                     async for ch in c.stream():
