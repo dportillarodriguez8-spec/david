@@ -13,7 +13,7 @@ export const Room = () => (
     {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 1.9, 1.8, 0]}><boxGeometry args={[0.2, 3.8, 0.2]} /><T c="#C9A23A" /></mesh>)}
     <mesh position={[0, 3.7, 0]}><boxGeometry args={[4, 0.2, 0.2]} /><T c="#C9A23A" /></mesh>
     <mesh position={[0, 1.8, 0]}><planeGeometry args={[3.6, 3.6]} /><meshBasicMaterial color="#DDF2FF" transparent opacity={0.12} side={THREE.DoubleSide} depthWrite={false} /></mesh>
-    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 4.5, 2, 0]}><boxGeometry args={[5, 4, 0.1]} /><T c="#6C7BC4" /></mesh>)}
+    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 6.5, 2, 0]}><boxGeometry args={[9, 4, 0.1]} /><T c="#6C7BC4" /></mesh>)}
   </group>
 );
 export const Reflect = ({children}) => <><group>{children}</group><group scale={[1, 1, -1]}>{children}</group></>;

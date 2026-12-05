@@ -43,7 +43,7 @@ export const C2 = () => { const k = 2; const f = useCurrentFrame(); const L = H.
 
 // 3. La luz va recta y rebota
 export const C3 = () => { const k = 3; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
-  <Stage cam={L3(f, 0, L, [5.5, 3.2, 2.4], [4.8, 2.6, 1.2])} look={[0, 1.8, 0]} fov={48} bg={BG}>
+  <Stage cam={L3(f, 0, L, [3.6, 3.0, 3.2], [3.2, 2.6, 2.2])} look={[0, 1.8, 0]} fov={48} bg={BG}>
     <Room /><Me f={f} k={k} talk={false} arms={[165, 15]} />
     <Ray from={[0.45, 3.05, 1.6]} /><Ray from={[0, 2.1, 2.2]} /><Ray from={[-0.15, 0.1, 1.68]} />
   </Stage>
@@ -52,7 +52,7 @@ export const C3 = () => { const k = 3; const f = useCurrentFrame(); const L = H.
 
 // 4. Cambia la profundidad (vista lateral)
 export const C4 = () => { const k = 4; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
-  <Stage cam={L3(f, 0, L, [7.5, 2.2, 0.2], [6.2, 2.1, 0.6])} look={[0, 2.0, 0]} fov={46} bg={BG}>
+  <Stage cam={L3(f, 0, L, [4.2, 2.2, 0.3], [3.6, 2.1, 0.6])} look={[0, 2.0, 0]} fov={46} bg={BG}>
     <Room /><Me f={f} k={k} talk={false} arms={[165, 15]} />
   </Stage>
   <Pop text="LA NARIZ CAMBIA DE SENTIDO" at={ev(k, 'nariz4') - 6} y={200} size={78} color="#FF5A5A" />
@@ -89,7 +89,7 @@ export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.
 
 // 8. Ambulancias escritas al revés
 export const C8 = () => { const k = 8; const f = useCurrentFrame(); const L = H.sLen(k); const re = ev(k, 'retrovisor8'); return (<>
-  <Stage cam={L3(f, 0, L, [1.6, 2.0, 9], [0.4, 1.6, 6.2])} look={[0, 1.2, 0]} fov={46} bg="#9CC0E0">
+  <Stage cam={L3(f, 0, L, [1.8, 2.4, 11.5], [0.6, 2.0, 9])} look={[0, 1.2, 0]} fov={46} bg="#9CC0E0">
     <Ambulance />
   </Stage>
   {f > re && <div style={{position: 'absolute', left: 140, right: 140, top: 1320, height: 200, borderRadius: 40, border: '10px solid #22222A', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif', fontWeight: 800, fontSize: 96, color: '#E0262E', transform: `scale(${Math.min(1, (f - re) / 6)})`}}>AMBULANCIA</div>}
