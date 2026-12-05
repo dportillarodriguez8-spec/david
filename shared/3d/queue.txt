@@ -5,3 +5,6 @@ dc04 Pulpo dc04-pulpo-camuflaje.mp4
 dc05 Hipo dc05-hipo.mp4
 dc06 Atardecer dc06-atardecer-rojo.mp4
 dc07 Espejo dc07-espejo.mp4
+dc08 QR dc08-codigo-qr.mp4
+dc09 Piel dc09-piel-de-gallina.mp4
+dc10 Deja dc10-deja-vu.mp4
