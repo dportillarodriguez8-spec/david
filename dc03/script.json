@@ -1,0 +1,198 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "happy",
+  "comic",
+  "mystery",
+  "happy",
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "¿Por qué las pompas de jabón siempre son redondas? Nunca has visto una cuadrada… y hay una razón.",
+  "Lo he intentado con un aro cuadrado… y nada. ¡Siempre salen redondas!",
+  "Una pompa es una película finísima: una capa de agua atrapada entre dos capas de jabón.",
+  "Es tan fina que la luz rebota por dentro y por fuera de la película, y por eso vemos esos colores de arcoíris.",
+  "Y aquí está el secreto: la tensión superficial. La película tira de sí misma como una goma elástica, intentando encogerse todo lo posible.",
+  "Pero dentro hay aire que empuja hacia fuera. Así que la pompa busca el equilibrio: guardar todo ese aire con la menor superficie posible.",
+  "¿Y qué forma consigue eso? La esfera. De todas las formas, es la que encierra un volumen con menos superficie.",
+  "Por eso, en el espacio, las gotas de agua también flotan como esferas casi perfectas.",
+  "Y cuando varias pompas se juntan, comparten paredes… y esas paredes se encuentran siempre en ángulos de ciento veinte grados.",
+  "Así que una pompa redonda no es casualidad: es la naturaleza ahorrando material. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "pompas",
+  "redondas",
+  "cuadrada",
+  "razón",
+  "aro",
+  "película",
+  "agua",
+  "jabón",
+  "luz",
+  "arcoíris",
+  "secreto",
+  "tensión",
+  "superficial",
+  "goma",
+  "aire",
+  "equilibrio",
+  "superficie",
+  "esfera",
+  "volumen",
+  "espacio",
+  "esferas",
+  "paredes",
+  "grados",
+  "naturaleza",
+  "material",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "cuadrada",
+   "fx": "boing",
+   "g": 0.3,
+   "name": "cuadrada0"
+  },
+  {
+   "s": 1,
+   "w": "redondas",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "redondas1"
+  },
+  {
+   "s": 4,
+   "w": "tensión",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "tensión4"
+  },
+  {
+   "s": 6,
+   "w": "esfera",
+   "fx": "ding",
+   "g": 0.35,
+   "name": "esfera6"
+  },
+  {
+   "s": 8,
+   "w": "grados",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "grados8"
+  },
+  {
+   "s": 9,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme9"
+  },
+  {
+   "s": 0,
+   "w": "razón",
+   "name": "razón0"
+  },
+  {
+   "s": 1,
+   "w": "cuadrado",
+   "name": "cuadrado1"
+  },
+  {
+   "s": 2,
+   "w": "película",
+   "name": "película2"
+  },
+  {
+   "s": 2,
+   "w": "jabón",
+   "name": "jabón2"
+  },
+  {
+   "s": 3,
+   "w": "arcoíris",
+   "name": "arcoíris3"
+  },
+  {
+   "s": 4,
+   "w": "goma",
+   "name": "goma4"
+  },
+  {
+   "s": 5,
+   "w": "aire",
+   "name": "aire5"
+  },
+  {
+   "s": 5,
+   "w": "superficie",
+   "name": "superficie5"
+  },
+  {
+   "s": 6,
+   "w": "volumen",
+   "name": "volumen6"
+  },
+  {
+   "s": 7,
+   "w": "espacio",
+   "name": "espacio7"
+  },
+  {
+   "s": 8,
+   "w": "paredes",
+   "name": "paredes8"
+  },
+  {
+   "s": 9,
+   "w": "material",
+   "name": "material9"
+  }
+ ]
+}
