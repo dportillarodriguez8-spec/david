@@ -1,0 +1,229 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "happy",
+  "epic",
+  "mystery",
+  "happy",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "¿Por qué la lluvia huele tan bien? Ese olor tiene nombre… y su origen es increíble.",
+  "Después de muchos días sin llover, el suelo está seco, lleno de polvo… y de algo más.",
+  "Cuando una gota cae sobre tierra seca y porosa, atrapa diminutas burbujas de aire.",
+  "Esas burbujas suben, revientan… y lanzan al aire una nube de partículas microscópicas, como un espray. Lo grabaron con cámaras de alta velocidad en el MIT en 2015.",
+  "Y en esas partículas viaja el protagonista: la geosmina, una sustancia que fabrican bacterias que viven en el suelo.",
+  "Nuestra nariz es tan sensible a la geosmina que la detecta en cantidades diminutas.",
+  "A esta mezcla de olores se le llama petricor, un nombre que inventaron dos científicos australianos en 1964.",
+  "Viene del griego: «petra», piedra, e «ichor», la sangre de los dioses.",
+  "Además, durante la sequía, algunas plantas sueltan aceites que se quedan en el suelo y en las rocas… y la lluvia también los libera.",
+  "Así que ese olor no es agua: es la tierra, sus bacterias y las plantas soltando su perfume de golpe.",
+  "¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ]
+ ],
+ "keywords": [
+  "lluvia",
+  "huele",
+  "nombre",
+  "increíble",
+  "seco",
+  "polvo",
+  "gota",
+  "burbujas",
+  "aire",
+  "revientan",
+  "partículas",
+  "espray",
+  "mit",
+  "geosmina",
+  "bacterias",
+  "nariz",
+  "sensible",
+  "diminutas",
+  "petricor",
+  "1964",
+  "petra",
+  "ichor",
+  "dioses",
+  "plantas",
+  "aceites",
+  "libera",
+  "agua",
+  "tierra",
+  "perfume",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "nombre",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "nombre0"
+  },
+  {
+   "s": 2,
+   "w": "gota",
+   "fx": "bloop",
+   "g": 0.35,
+   "name": "gota2"
+  },
+  {
+   "s": 3,
+   "w": "revientan",
+   "fx": "pop",
+   "g": 0.35,
+   "name": "revientan3"
+  },
+  {
+   "s": 4,
+   "w": "geosmina",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "geosmina4"
+  },
+  {
+   "s": 6,
+   "w": "petricor",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "petricor6"
+  },
+  {
+   "s": 9,
+   "w": "golpe",
+   "fx": "splash",
+   "g": 0.35,
+   "name": "golpe9"
+  },
+  {
+   "s": 10,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme10"
+  },
+  {
+   "s": 0,
+   "w": "increíble",
+   "name": "increíble0"
+  },
+  {
+   "s": 1,
+   "w": "seco",
+   "name": "seco1"
+  },
+  {
+   "s": 1,
+   "w": "más",
+   "name": "más1"
+  },
+  {
+   "s": 2,
+   "w": "burbujas",
+   "name": "burbujas2"
+  },
+  {
+   "s": 3,
+   "w": "espray",
+   "name": "espray3"
+  },
+  {
+   "s": 3,
+   "w": "mit",
+   "name": "mit3"
+  },
+  {
+   "s": 4,
+   "w": "bacterias",
+   "name": "bacterias4"
+  },
+  {
+   "s": 5,
+   "w": "nariz",
+   "name": "nariz5"
+  },
+  {
+   "s": 5,
+   "w": "diminutas",
+   "name": "diminutas5"
+  },
+  {
+   "s": 6,
+   "w": "1964",
+   "name": "19646"
+  },
+  {
+   "s": 7,
+   "w": "petra",
+   "name": "petra7"
+  },
+  {
+   "s": 7,
+   "w": "ichor",
+   "name": "ichor7"
+  },
+  {
+   "s": 8,
+   "w": "aceites",
+   "name": "aceites8"
+  },
+  {
+   "s": 8,
+   "w": "libera",
+   "name": "libera8"
+  },
+  {
+   "s": 9,
+   "w": "agua",
+   "name": "agua9"
+  }
+ ]
+}

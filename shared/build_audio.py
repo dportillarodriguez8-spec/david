@@ -218,7 +218,7 @@ def rumble():
     x = lp(rng.standard_normal(n), 120)*6 + np.sin(2*np.pi*38*tt)*0.4
     return (x*np.minimum(1,tt/0.15)*np.exp(-tt/1.0)).astype(np.float32)
 FX = {"rumble": rumble, "radio": radio, "beep": beep, "whoosh": whoosh, "pop": pop, "ding": ding, "boom": boom, "splash": splash, "clink": clink, "crack": crack, "yawn": yawn_tone, "boing": boing, "wrong": wrong, "heart": heart, "sonar": sonar, "bloop": bloopfx, "hiss": hiss, "bubbles": bubbles, "icecrack": icecrack, "shutter": shutter, "warp": warp}
-norm = lambda w: w.lower().strip("¡!¿?,.:…")
+norm = lambda w: w.lower().strip("¡!¿?,.:;…«»\"()")
 def wt(si, word, nth=0, k="s"):
     hits = [w for w in sent[si]["words"] if norm(w["w"]) == word]
     return hits[nth][k]
