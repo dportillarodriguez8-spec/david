@@ -1,0 +1,223 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "comic",
+  "comic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "happy",
+  "comic",
+  "epic",
+  "mystery",
+  "happy",
+  "comic",
+  "happy"
+ ],
+ "sentences": [
+  "¡¿Esa es mi voz?! ¿En serio sueno así?",
+  "Tranquilo: le pasa a casi todo el mundo. Y tiene una explicación.",
+  "Cuando hablas, el sonido te llega por dos caminos a la vez.",
+  "El primero es el aire: sale de tu boca, da la vuelta y entra por tus oídos… igual que le llega a cualquiera.",
+  "El segundo va por dentro: al hablar, las vibraciones de tu voz recorren los huesos del cráneo y llegan directas al oído interno.",
+  "Ese camino por los huesos refuerza los sonidos graves. Por eso, desde dentro, tu voz te parece más grave y más llena.",
+  "Pruébalo: tápate los oídos y habla. Lo que oyes es, sobre todo, tu voz viajando por dentro.",
+  "Dicen que Beethoven, ya casi sordo, mordía una varilla apoyada en el piano para sentir la música a través de los huesos.",
+  "Pero el micrófono solo capta el sonido que viaja por el aire.",
+  "Así que la grabación se parece mucho más a cómo te oyen los demás.",
+  "Y como no estás acostumbrado a oírte así, tu cerebro protesta: «¡Ese no soy yo!».",
+  "La buena noticia: para tus amigos, tu voz de siempre es justo esa. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "voz",
+  "sueno",
+  "explicación",
+  "dos",
+  "caminos",
+  "aire",
+  "boca",
+  "oídos",
+  "dentro",
+  "vibraciones",
+  "huesos",
+  "cráneo",
+  "interno",
+  "graves",
+  "llena",
+  "micrófono",
+  "grabación",
+  "demás",
+  "cerebro",
+  "yo",
+  "amigos",
+  "sígueme",
+  "curiosidades",
+  "tápate",
+  "beethoven",
+  "varilla",
+  "piano"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "voz",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "voz0"
+  },
+  {
+   "s": 2,
+   "w": "dos",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "dos2"
+  },
+  {
+   "s": 4,
+   "w": "huesos",
+   "fx": "rumble",
+   "g": 0.3,
+   "name": "huesos4"
+  },
+  {
+   "s": 8,
+   "w": "micrófono",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "micrófono8"
+  },
+  {
+   "s": 10,
+   "w": "yo",
+   "fx": "boing",
+   "g": 0.35,
+   "name": "yo10"
+  },
+  {
+   "s": 11,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme11"
+  },
+  {
+   "s": 0,
+   "w": "así",
+   "name": "así0"
+  },
+  {
+   "s": 1,
+   "w": "explicación",
+   "name": "explicación1"
+  },
+  {
+   "s": 3,
+   "w": "aire",
+   "name": "aire3"
+  },
+  {
+   "s": 3,
+   "w": "oídos",
+   "name": "oídos3"
+  },
+  {
+   "s": 4,
+   "w": "cráneo",
+   "name": "cráneo4"
+  },
+  {
+   "s": 4,
+   "w": "interno",
+   "name": "interno4"
+  },
+  {
+   "s": 5,
+   "w": "graves",
+   "name": "graves5"
+  },
+  {
+   "s": 5,
+   "w": "llena",
+   "name": "llena5"
+  },
+  {
+   "s": 8,
+   "w": "aire",
+   "name": "aire8"
+  },
+  {
+   "s": 9,
+   "w": "demás",
+   "name": "demás9"
+  },
+  {
+   "s": 10,
+   "w": "cerebro",
+   "name": "cerebro10"
+  },
+  {
+   "s": 11,
+   "w": "amigos",
+   "name": "amigos11"
+  },
+  {
+   "s": 6,
+   "w": "tápate",
+   "name": "tápate6"
+  },
+  {
+   "s": 7,
+   "w": "beethoven",
+   "name": "beethoven7"
+  },
+  {
+   "s": 7,
+   "w": "varilla",
+   "name": "varilla7"
+  }
+ ]
+}
