@@ -1,0 +1,203 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "happy"
+ ],
+ "sentences": [
+  "Este animal puede volverse casi invisible… en menos de un segundo.",
+  "Es el pulpo, un maestro del camuflaje: cambia de color, de dibujo… y hasta de textura.",
+  "El secreto está en su piel, llena de miles de cromatóforos: pequeños sacos de pigmento rojo, amarillo, marrón o negro.",
+  "Cada saco está rodeado de músculos diminutos conectados a nervios. Cuando tiran, el saco se estira y el color aparece. Cuando se relajan, desaparece.",
+  "Como lo controla directamente su sistema nervioso, el cambio es rapidísimo: fracciones de segundo.",
+  "Debajo hay más capas: los iridóforos reflejan la luz y crean brillos, y los leucóforos aportan tonos blancos.",
+  "Y además puede levantar pequeños bultos en la piel, las papilas, para imitar la textura de una roca o de un alga.",
+  "Lo más sorprendente: se cree que los pulpos no distinguen los colores como nosotros… y aun así se camuflan de maravilla.",
+  "Y no solo lo usa para esconderse: también para asustar a sus depredadores… o para comunicarse.",
+  "Un animal que pinta su propia piel en tiempo real. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "invisible",
+  "segundo",
+  "pulpo",
+  "camuflaje",
+  "color",
+  "textura",
+  "piel",
+  "cromatóforos",
+  "pigmento",
+  "músculos",
+  "nervios",
+  "aparece",
+  "desaparece",
+  "rapidísimo",
+  "iridóforos",
+  "brillos",
+  "leucóforos",
+  "blancos",
+  "papilas",
+  "roca",
+  "alga",
+  "colores",
+  "asustar",
+  "depredadores",
+  "comunicarse",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "invisible",
+   "fx": "warp",
+   "g": 0.35,
+   "name": "invisible0"
+  },
+  {
+   "s": 2,
+   "w": "cromatóforos",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "cromatóforos2"
+  },
+  {
+   "s": 4,
+   "w": "rapidísimo",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "rapidísimo4"
+  },
+  {
+   "s": 6,
+   "w": "papilas",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "papilas6"
+  },
+  {
+   "s": 8,
+   "w": "asustar",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "asustar8"
+  },
+  {
+   "s": 9,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme9"
+  },
+  {
+   "s": 0,
+   "w": "segundo",
+   "name": "segundo0"
+  },
+  {
+   "s": 1,
+   "w": "pulpo",
+   "name": "pulpo1"
+  },
+  {
+   "s": 1,
+   "w": "textura",
+   "name": "textura1"
+  },
+  {
+   "s": 2,
+   "w": "piel",
+   "name": "piel2"
+  },
+  {
+   "s": 3,
+   "w": "músculos",
+   "name": "músculos3"
+  },
+  {
+   "s": 3,
+   "w": "aparece",
+   "name": "aparece3"
+  },
+  {
+   "s": 3,
+   "w": "desaparece",
+   "name": "desaparece3"
+  },
+  {
+   "s": 5,
+   "w": "iridóforos",
+   "name": "iridóforos5"
+  },
+  {
+   "s": 5,
+   "w": "leucóforos",
+   "name": "leucóforos5"
+  },
+  {
+   "s": 6,
+   "w": "roca",
+   "name": "roca6"
+  },
+  {
+   "s": 7,
+   "w": "colores",
+   "name": "colores7"
+  },
+  {
+   "s": 8,
+   "w": "comunicarse",
+   "name": "comunicarse8"
+  },
+  {
+   "s": 9,
+   "w": "real",
+   "name": "real9"
+  }
+ ]
+}
