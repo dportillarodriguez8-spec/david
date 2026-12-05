@@ -1,0 +1,207 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "epic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "happy",
+  "epic",
+  "epic",
+  "mystery",
+  "happy"
+ ],
+ "sentences": [
+  "¿Por qué el cielo es azul… y al atardecer se vuelve rojo? Es la misma luz.",
+  "La luz del Sol parece blanca, pero en realidad es una mezcla de todos los colores del arcoíris.",
+  "Para llegar hasta ti, atraviesa la atmósfera, llena de moléculas de aire diminutas: sobre todo nitrógeno y oxígeno.",
+  "Cuando la luz choca con esas moléculas, se desvía en todas direcciones. Es la dispersión de Rayleigh.",
+  "Y aquí está la clave: los colores con longitud de onda corta, como el azul, se dispersan mucho más que el rojo.",
+  "Por eso, a mediodía, el azul rebota por todo el cielo y llega a tus ojos desde todas partes: el cielo se ve azul.",
+  "Pero al atardecer, el Sol está bajo, y su luz tiene que cruzar muchísima más atmósfera antes de llegar a ti.",
+  "Por el camino, casi todo el azul se ha dispersado ya… y lo que llega son los naranjas y los rojos.",
+  "Y si en el aire hay polvo o humo, el atardecer puede verse todavía más intenso.",
+  "Así que un atardecer rojo es luz que ha hecho un viaje larguísimo hasta tus ojos. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "azul",
+  "rojo",
+  "luz",
+  "blanca",
+  "colores",
+  "arcoíris",
+  "atmósfera",
+  "moléculas",
+  "nitrógeno",
+  "oxígeno",
+  "desvía",
+  "dispersión",
+  "rayleigh",
+  "corta",
+  "mediodía",
+  "cielo",
+  "atardecer",
+  "bajo",
+  "naranjas",
+  "rojos",
+  "polvo",
+  "humo",
+  "intenso",
+  "viaje",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "rojo",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "rojo0"
+  },
+  {
+   "s": 3,
+   "w": "rayleigh",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "rayleigh3"
+  },
+  {
+   "s": 4,
+   "w": "azul",
+   "fx": "pop",
+   "g": 0.25,
+   "name": "azul4"
+  },
+  {
+   "s": 6,
+   "w": "atardecer",
+   "fx": "whoosh",
+   "g": 0.3,
+   "name": "atardecer6"
+  },
+  {
+   "s": 7,
+   "w": "rojos",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "rojos7"
+  },
+  {
+   "s": 9,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme9"
+  },
+  {
+   "s": 0,
+   "w": "azul",
+   "name": "azul0"
+  },
+  {
+   "s": 1,
+   "w": "blanca",
+   "name": "blanca1"
+  },
+  {
+   "s": 1,
+   "w": "arcoíris",
+   "name": "arcoíris1"
+  },
+  {
+   "s": 2,
+   "w": "atmósfera",
+   "name": "atmósfera2"
+  },
+  {
+   "s": 2,
+   "w": "nitrógeno",
+   "name": "nitrógeno2"
+  },
+  {
+   "s": 3,
+   "w": "desvía",
+   "name": "desvía3"
+  },
+  {
+   "s": 4,
+   "w": "corta",
+   "name": "corta4"
+  },
+  {
+   "s": 5,
+   "w": "mediodía",
+   "name": "mediodía5"
+  },
+  {
+   "s": 5,
+   "w": "azul",
+   "name": "azul5"
+  },
+  {
+   "s": 6,
+   "w": "bajo",
+   "name": "bajo6"
+  },
+  {
+   "s": 6,
+   "w": "atmósfera",
+   "name": "atmósfera6"
+  },
+  {
+   "s": 7,
+   "w": "naranjas",
+   "name": "naranjas7"
+  },
+  {
+   "s": 8,
+   "w": "polvo",
+   "name": "polvo8"
+  },
+  {
+   "s": 9,
+   "w": "viaje",
+   "name": "viaje9"
+  }
+ ]
+}
