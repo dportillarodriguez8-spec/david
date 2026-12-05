@@ -1,0 +1,221 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+22%",
+ "pitch": "+2Hz",
+ "gap": 0.14,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "mystery",
+  "happy",
+  "epic",
+  "happy",
+  "mystery",
+  "happy"
+ ],
+ "sentences": [
+  "¿Cómo puede caber tanta información en este cuadradito?",
+  "Un código QR es una cuadrícula de módulos: cada cuadradito blanco o negro es un bit… un cero o un uno.",
+  "Fíjate en las esquinas: estos tres cuadrados grandes son los patrones de localización.",
+  "Le dicen a la cámara dónde está el código, qué tamaño tiene y cómo está girado… aunque lo escanees torcido.",
+  "Otras líneas de puntos ayudan a medir la cuadrícula, y el resto de módulos guardan los datos, colocados en zigzag.",
+  "Tu móvil hace una foto, encuentra las esquinas, endereza la imagen… y lee los unos y los ceros.",
+  "Y lo más ingenioso: el código guarda información de más. Gracias a ella, puede recuperar los datos aunque una parte esté dañada… hasta casi un treinta por ciento.",
+  "Por eso algunos códigos QR llevan un logotipo en el centro… y siguen funcionando.",
+  "Lo inventó en 1994 la empresa japonesa Denso Wave, para seguir piezas de coche en las fábricas.",
+  "Y el más grande puede guardar más de siete mil números. ¡Sígueme para descubrir más curiosidades!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ]
+ ],
+ "keywords": [
+  "información",
+  "cuadradito",
+  "qr",
+  "cuadrícula",
+  "módulos",
+  "bit",
+  "cero",
+  "uno",
+  "esquinas",
+  "localización",
+  "cámara",
+  "torcido",
+  "líneas",
+  "datos",
+  "zigzag",
+  "foto",
+  "endereza",
+  "ingenioso",
+  "dañada",
+  "treinta",
+  "logotipo",
+  "funcionando",
+  "1994",
+  "denso",
+  "wave",
+  "coche",
+  "siete",
+  "números",
+  "sígueme",
+  "curiosidades"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "cuadradito",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "cuadradito0"
+  },
+  {
+   "s": 2,
+   "w": "localización",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "localización2"
+  },
+  {
+   "s": 5,
+   "w": "foto",
+   "fx": "shutter",
+   "g": 0.4,
+   "name": "foto5"
+  },
+  {
+   "s": 6,
+   "w": "dañada",
+   "fx": "crack",
+   "g": 0.4,
+   "name": "dañada6"
+  },
+  {
+   "s": 8,
+   "w": "1994",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "19948"
+  },
+  {
+   "s": 9,
+   "w": "sígueme",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "sígueme9"
+  },
+  {
+   "s": 1,
+   "w": "cuadrícula",
+   "name": "cuadrícula1"
+  },
+  {
+   "s": 1,
+   "w": "bit",
+   "name": "bit1"
+  },
+  {
+   "s": 1,
+   "w": "uno",
+   "name": "uno1"
+  },
+  {
+   "s": 2,
+   "w": "esquinas",
+   "name": "esquinas2"
+  },
+  {
+   "s": 3,
+   "w": "cámara",
+   "name": "cámara3"
+  },
+  {
+   "s": 3,
+   "w": "torcido",
+   "name": "torcido3"
+  },
+  {
+   "s": 4,
+   "w": "líneas",
+   "name": "líneas4"
+  },
+  {
+   "s": 4,
+   "w": "zigzag",
+   "name": "zigzag4"
+  },
+  {
+   "s": 5,
+   "w": "esquinas",
+   "name": "esquinas5"
+  },
+  {
+   "s": 5,
+   "w": "endereza",
+   "name": "endereza5"
+  },
+  {
+   "s": 6,
+   "w": "información",
+   "name": "información6"
+  },
+  {
+   "s": 6,
+   "w": "treinta",
+   "name": "treinta6"
+  },
+  {
+   "s": 7,
+   "w": "logotipo",
+   "name": "logotipo7"
+  },
+  {
+   "s": 7,
+   "w": "funcionando",
+   "name": "funcionando7"
+  },
+  {
+   "s": 8,
+   "w": "coche",
+   "name": "coche8"
+  },
+  {
+   "s": 9,
+   "w": "siete",
+   "name": "siete9"
+  }
+ ]
+}
