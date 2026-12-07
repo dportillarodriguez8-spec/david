@@ -1,8 +1,8 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+22%",
+ "rate": "+24%",
  "pitch": "+2Hz",
- "gap": 0.14,
+ "gap": 0.08,
  "group_gap": 0.02,
  "tail": 1.8,
  "scene_whoosh": false,
@@ -21,14 +21,14 @@
  ],
  "sentences": [
   "Estás hablando tan tranquilo y de repente… ¡hip! ¿Quién controla estos saltos?",
-  "Se llama hipo, y empieza en un músculo que casi nunca ves: el diafragma.",
+  "Se llama hipo, su nombre científico es singulto… y empieza en un músculo que casi nunca ves: el diafragma.",
   "Es una lámina en forma de cúpula, justo debajo de los pulmones. Cuando baja, entra aire; cuando sube, sale.",
   "Pero a veces se contrae de golpe, sin avisar… y el aire entra de repente.",
   "Una fracción de segundo después, se cierra la glotis, la entrada de las cuerdas vocales. El aire choca contra ella… y suena: ¡hip!",
-  "Suele aparecer al comer muy rápido, al tomar bebidas con gas o al tener el estómago muy lleno.",
+  "Suele aparecer al comer muy rápido, al tomar bebidas con gas o al tener el estómago muy lleno. ¡Y también con los nervios o con un cambio brusco de temperatura!",
   "Detrás hay un reflejo: unos nervios que conectan el estómago, el cerebro y el diafragma.",
   "Curiosidad: los bebés ya tienen hipo antes de nacer, dentro de la barriga de su madre.",
-  "Y el récord lo tiene un hombre que estuvo con hipo unos sesenta y ocho años.",
+  "Y el récord lo tiene Charles Osborne, un estadounidense que estuvo con hipo… ¡unos sesenta y ocho años seguidos!",
   "Tranquilo: normalmente se pasa solo en unos minutos. Si dura más de dos días, toca ir al médico.",
   "¡Sígueme para descubrir más… ¡hip!… curiosidades!"
  ],
@@ -96,7 +96,9 @@
   "minutos",
   "médico",
   "sígueme",
-  "curiosidades"
+  "curiosidades",
+  "singulto",
+  "osborne"
  ],
  "cues": [
   {
@@ -221,5 +223,7 @@
    "w": "sígueme",
    "name": "sígueme10"
   }
- ]
+ ],
+ "energy": true,
+ "volume": "+10%"
 }

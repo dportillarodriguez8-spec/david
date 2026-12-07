@@ -104,8 +104,8 @@ export const C8 = () => { const k = 8; const f = useCurrentFrame(); const L = H.
 // 9. Emociones fuertes: música, cine, recuerdos
 export const C9 = () => { const k = 9; const f = useCurrentFrame(); const L = H.sLen(k); const ca = ev(k, 'cancion9'); const pe = ev(k, 'pelicula9'); const re = ev(k, 'recuerdo9'); return (<>
   <Stage cam={L3(f, 0, L, [0.6, 2.3, 4.2], [0.2, 2.3, 3.0])} look={[0, 2.0, 0]} fov={44} bg="#2A2430">
-    <LivingRoom /><Toony who="alex" pos={[0, 0, 0]} rotY={0} eyes={f > ca ? 'closed' : 'open'} mouth={0.05} arms={[12, 12]} tilt={Math.sin(f / 12) * 0.06} />
-    <Headphones pos={[0, 0, 0]} /><Notes pos={[0, 2.4, 0]} />
+    <LivingRoom /><Toony who="alex" headphones pos={[0, 0, 0]} rotY={0} eyes={f > ca ? 'closed' : 'open'} mouth={0.05} arms={[12, 12]} tilt={Math.sin(f / 12) * 0.06} />
+    <Notes pos={[0, 2.4, 0]} />
   </Stage>
   <Pop text="EMOCIONES FUERTES" at={4} y={190} size={100} color="#FFD43B" />
   <Pop text="MÚSICA" at={ca} y={1380} size={90} color="#fff" rot={-4} />

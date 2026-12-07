@@ -1,8 +1,8 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+22%",
+ "rate": "+24%",
  "pitch": "+2Hz",
- "gap": 0.14,
+ "gap": 0.08,
  "group_gap": 0.02,
  "tail": 1.8,
  "scene_whoosh": false,
@@ -219,5 +219,7 @@
    "w": "varilla",
    "name": "varilla7"
   }
- ]
+ ],
+ "energy": true,
+ "volume": "+10%"
 }

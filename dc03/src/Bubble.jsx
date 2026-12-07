@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor} from '../../shared/3d/Real';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
@@ -26,17 +27,13 @@ export const Bubble = ({pos = [0, 0, 0], r = 0.5, wob = 1, ph = 0, scale = [1, 1
 };
 
 /** Parque: césped, árboles y cielo luminoso. */
-export const Park = () => {
-  const trees = useMemo(() => { const R = rng(3); return Array.from({length: 12}).map(() => [(R() - 0.5) * 40, -10 - R() * 25, 1.5 + R()]); }, []);
-  return (
-    <group>
-      <hemisphereLight args={['#FFFFFF', '#7AA05A', 1.2]} />
-      <directionalLight position={[6, 10, 8]} intensity={1.5} color="#FFF2D8" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[200, 200]} /><T c="#79B94E" /></mesh>
-      {trees.map(([x, z, s], i) => <group key={i} position={[x, 0, z]} scale={s}><mesh position={[0, 1, 0]}><cylinderGeometry args={[0.15, 0.2, 2, 8]} /><T c="#6B4A2E" /></mesh><mesh position={[0, 2.6, 0]}><sphereGeometry args={[1.2, 14, 10]} /><T c="#3E8E41" /></mesh></group>)}
-    </group>
-  );
-};
+export const Park = () => (
+  <group>
+    <Place hdr="rooitou_park_1k.hdr" rot={0.4} blur={0.05} bg={0.95} light={1} />
+    <ShadowFloor op={0.45} />
+    <directionalLight position={[4, 9, 6]} intensity={1.5} color="#FFF4E0" />
+  </group>
+);
 
 /** Máquina de pompas con aro cuadrado. */
 export const Machine = ({pos = [0, 0, 0]}) => (

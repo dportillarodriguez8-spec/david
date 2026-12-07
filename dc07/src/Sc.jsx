@@ -4,6 +4,7 @@ import TL from './timeline.json';
 import {makeHelpers} from '../../shared/src/helpers';
 import {Pop} from './Ui';
 import {Stage, Toony} from '../../shared/3d/World';
+import {Place, ShadowFloor, Apartment} from '../../shared/3d/Real';
 import {lerp, L3, shots} from '../../shared/3d/kit';
 import {Room, Reflect, Axes, Ray, Mitten, Ambulance} from './Mirror';
 
@@ -61,6 +62,7 @@ export const C4 = () => { const k = 4; const f = useCurrentFrame(); const L = H.
 // 5. Como un guante dado la vuelta
 export const C5 = () => { const k = 5; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
   <Stage cam={[Math.sin(f / 30) * 0.8, 0.3, 4.4]} look={[0, 0, 0]} fov={46} bg={BG}>
+    <Place hdr="lebombo_1k.hdr" rot={1.4} blur={0.45} bg={0.6} light={0.8} />
     <Mitten flip={lerp(f, ev(k, 'guante5') - 10, ev(k, 'guante5') + 12, 0, 1)} />
   </Stage>
   <Pop text="COMO UN GUANTE DEL REVÉS" at={ev(k, 'guante5') - 6} y={200} size={80} color="#E0262E" />
@@ -69,8 +71,7 @@ export const C5 = () => { const k = 5; const f = useCurrentFrame(); const L = H.
 // 6. El cerebro imagina a otra persona girada
 export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.sLen(k); const pe = ev(k, 'persona6'); const turn = lerp(f, pe, pe + 30, 0, Math.PI); return (<>
   <Stage cam={L3(f, 0, L, [0, 4.2, 7.2], [0, 3.4, 6.2])} look={[0, 1.4, 0]} fov={48} bg={BG}>
-    <hemisphereLight args={['#FFF4E6', '#5A5060', 1.15]} /><directionalLight position={[3, 6, 6]} intensity={1.1} />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[14, 14]} /><meshStandardMaterial color="#B08A62" /></mesh>
+    <Apartment rot={2.4} />
     <Toony who="alex" pos={[0, 0, 1.6]} rotY={Math.PI} arms={[165, 15]} />
     <Toony who="marta" pos={[0, 0, -1.4]} rotY={turn} arms={[15, 15]} />
   </Stage>
@@ -90,6 +91,7 @@ export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.
 // 8. Ambulancias escritas al revés
 export const C8 = () => { const k = 8; const f = useCurrentFrame(); const L = H.sLen(k); const re = ev(k, 'retrovisor8'); return (<>
   <Stage cam={L3(f, 0, L, [1.8, 2.4, 11.5], [0.6, 2.0, 9])} look={[0, 1.2, 0]} fov={46} bg="#9CC0E0">
+    <Place hdr="potsdamer_platz_1k.hdr" rot={0.4} blur={0.04} /><ShadowFloor op={0.5} />
     <Ambulance />
   </Stage>
   {f > re && <div style={{position: 'absolute', left: 140, right: 140, top: 1320, height: 200, borderRadius: 40, border: '10px solid #22222A', background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif', fontWeight: 800, fontSize: 96, color: '#E0262E', transform: `scale(${Math.min(1, (f - re) / 6)})`}}>AMBULANCIA</div>}

@@ -2,6 +2,7 @@
 # Fotogramas de prueba (uno por escena, al 70 %). Uso: shared/3d/check.sh <proyecto> <Id> <salida>
 set -e
 P=$1; ID=$2; S=$3
+mkdir -p $P/public/models && cp -rlf shared/models/. $P/public/models/
 mkdir -p $S
 FR=$(python3 -c "import json;t=json.load(open('$P/src/timeline.json'));print(' '.join('$ID:%d'%round((s['start']*0.3+s['end']*0.7)*30) for s in t['scenes']))")
 timeout 1200 node shared/stills3d.mjs $P $S $FR 2>&1 | grep -iE "error" | head -5 || true

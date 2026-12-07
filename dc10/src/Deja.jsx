@@ -1,42 +1,19 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor} from '../../shared/3d/Real';
 import {Seg} from '../../dc09/src/Skin';
 
 const M = ({c, r = 0.7, e = '#000000', ei = 0, m = 0}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e} emissiveIntensity={ei} />;
 
 /** Calle de París al atardecer con la torre Eiffel al fondo. */
-export const Paris = () => {
-  const legs = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-  const W = '#5A4A3A';
-  return (
-    <group>
-      <fog attach="fog" args={['#F2C6A0', 20, 90]} />
-      <hemisphereLight args={['#FFE2C0', '#5A4A50', 1.0]} /><directionalLight position={[-6, 5, -8]} intensity={1.6} color="#FFC890" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[200, 200]} /><M c="#9A9088" r={0.9} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, -10]}><planeGeometry args={[7, 60]} /><M c="#5A5654" r={0.85} /></mesh>
-      {[-1, 1].map((sd) => <group key={sd}>{Array.from({length: 6}).map((_, i) => <group key={i} position={[sd * 7, 0, 2 - i * 7]}>
-        <mesh position={[0, 4.5, 0]}><boxGeometry args={[5, 9, 6.6]} /><M c={i % 2 ? '#E8D8B8' : '#DCCAA6'} r={0.9} /></mesh>
-        <mesh position={[0, 9.6, 0]}><boxGeometry args={[4.6, 1.4, 6.2]} /><M c="#4A5A6A" r={0.5} m={0.3} /></mesh>
-        {[2, 4.5, 7].map((y) => [-2, 0, 2].map((z) => <mesh key={y + '' + z} position={[-sd * 2.51, y, z]} rotation={[0, -sd * Math.PI / 2, 0]}><planeGeometry args={[1.0, 1.5]} /><M c="#2A3440" r={0.2} m={0.3} /></mesh>))}
-        {[4.5, 7].map((y) => <mesh key={y} position={[-sd * 2.7, y - 0.8, 0]}><boxGeometry args={[0.4, 0.08, 5.6]} /><M c="#1A1A1A" m={0.6} r={0.4} /></mesh>)}
-      </group>)}</group>)}
-      <group position={[0, 0, -60]} scale={2.2}>
-        {legs.map(([x, z], i) => <group key={i}>
-          <Seg a={[x * 3, 0, z * 3]} b={[x * 1.1, 6, z * 1.1]} r={0.32}><M c={W} m={0.5} r={0.5} /></Seg>
-          <Seg a={[x * 1.1, 6, z * 1.1]} b={[x * 0.35, 13, z * 0.35]} r={0.18}><M c={W} m={0.5} r={0.5} /></Seg>
-          <Seg a={[x * 0.35, 13, z * 0.35]} b={[0, 20, 0]} r={0.12}><M c={W} m={0.5} r={0.5} /></Seg>
-        </group>)}
-        <mesh position={[0, 2.6, 0]}><boxGeometry args={[5.4, 0.5, 5.4]} /><M c={W} m={0.5} r={0.5} /></mesh>
-        <mesh position={[0, 6.2, 0]}><boxGeometry args={[2.8, 0.4, 2.8]} /><M c={W} m={0.5} r={0.5} /></mesh>
-        <mesh position={[0, 13.2, 0]}><boxGeometry args={[1.0, 0.4, 1.0]} /><M c={W} m={0.5} r={0.5} /></mesh>
-        <mesh position={[0, 21, 0]}><cylinderGeometry args={[0.03, 0.08, 2, 6]} /><M c={W} /></mesh>
-        {[-1, 1].map((sd) => <mesh key={sd} position={[0, 1.2, sd * 2.4]} rotation={[0, 0, 0]}><torusGeometry args={[2.0, 0.15, 6, 24, Math.PI]} /><M c={W} m={0.5} r={0.5} /></mesh>)}
-      </group>
-    </group>
-  );
-};
-
+export const Paris = () => (
+  <group>
+    <Place hdr="san_giuseppe_bridge_2k.hdr" rot={0.3} blur={0.03} bg={1} light={1} />
+    <ShadowFloor op={0.45} />
+    <directionalLight position={[-6, 8, -4]} intensity={1.5} color="#FFE0B8" />
+  </group>
+);
 /** Cerebro con circunvoluciones. temporal 0..1 resalta el lóbulo temporal; fam 0..1 luz «me suena»; search 0..1 búsqueda; fail rojo; spark chispas. */
 export const Brain = ({temporal = 0, fam = 0, search = 0, fail = 0, spark = 0}) => {
   const f = useCurrentFrame();

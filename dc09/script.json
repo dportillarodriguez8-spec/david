@@ -1,8 +1,8 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+22%",
+ "rate": "+24%",
  "pitch": "+2Hz",
- "gap": 0.14,
+ "gap": 0.08,
  "group_gap": 0.02,
  "tail": 1.8,
  "scene_whoosh": false,
@@ -22,7 +22,7 @@
  ],
  "sentences": [
   "Hace frío, o suena tu canción favorita… y de repente se te pone la piel así. ¿Por qué pasa?",
-  "Se llama piel de gallina, porque se parece a la piel de un ave sin plumas.",
+  "Se llama piel de gallina, porque se parece a la piel de un ave sin plumas. Su nombre científico es piloerección.",
   "Bajo tu piel, junto a cada pelo, hay un músculo diminuto: el músculo erector del pelo.",
   "Cuando tu cuerpo se pone en alerta, el sistema nervioso y la adrenalina dan la orden.",
   "Esos músculos se contraen, ponen el pelo de punta… y la piel de alrededor se levanta en bultitos.",
@@ -103,7 +103,8 @@
   "recuerdo",
   "comentarios",
   "sígueme",
-  "curiosidades"
+  "curiosidades",
+  "piloerección"
  ],
  "cues": [
   {
@@ -222,5 +223,7 @@
    "g": 0.3,
    "name": "sigueme11"
   }
- ]
+ ],
+ "energy": true,
+ "volume": "+10%"
 }

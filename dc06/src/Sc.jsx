@@ -73,7 +73,7 @@ export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.
 // 7. Llegan los naranjas y los rojos
 export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
   <Stage cam={L3(f, 0, L, [-2.6, 2.6, 11], [-2.0, 2.4, 9])} look={[0, 7, -60]} fov={52} bg="#FF6A2A">
-    <Mountains sunset={lerp(f, 0, L * 0.6, 0.5, 1)} /><Toony who="alex" pos={[-0.7, 1.5, 0]} rotY={Math.PI} arms={[15, 15]} />
+    <Mountains sunset={lerp(f, 0, L * 0.6, 0.5, 1)} /><Toony who="alex" pos={[-2.0, 1.5, 0]} rotY={Math.PI} arms={[15, 15]} />
   </Stage>
   <Pop text="EL AZUL SE QUEDÓ POR EL CAMINO" at={8} y={200} size={66} color="#fff" />
   <Pop text="NARANJAS Y ROJOS" at={ev(k, 'naranjas7')} y={1540} size={90} color="#FF8A2A" rot={0} />

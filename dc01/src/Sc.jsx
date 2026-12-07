@@ -11,7 +11,7 @@ import {Drops, City, Soil, Impact, Bacteria, Plant, Rocks} from './Rain';
 const H = makeHelpers(TL);
 const ev = (k, n) => H.ev(k, n);
 const mo = (k, f) => Math.min(1, H.mouth(k, f) * 1.3);
-const Sky = ({wet = 0}) => <SkyDome top={wet ? '#5A6A80' : '#7FB2E0'} hor={wet ? '#A8B4C0' : '#F2E6D0'} />;
+const Sky = () => null;
 const walk = (f) => Math.abs(Math.sin(f / 4)) * 0.05;
 
 // 0. Gancho: ciudad seca, empiezan a caer gotas
@@ -19,7 +19,7 @@ export const C0 = () => { const k = 0; const f = useCurrentFrame(); const L = H.
   <Stage {...shots(f, L, [{t: 0, c0: [0.5, 2.4, z + 6], c1: [0.4, 2.3, 4.2], l0: [0, 1.9, -1], fov: 46}, {t: Math.round(L * 0.6), c0: [0.3, 1.2, 1.4], c1: [0.2, 1.4, 1.0], l0: [0, 2.6, -1.4], fov: 50}])} bg="#9CC0E0">
     <Sky /><City />
     <Drops n={300} on={lerp(f, 10, L, 0, 0.4)} center={[0, 0, -4]} area={[14, 16]} />
-    <Toony who="alex" pos={[0, f < L * 0.6 ? walk(f) : 0, z]} rotY={0} mouth={mo(k, f)} eyes={f > L * 0.6 ? 'wide' : 'open'} look={f > L * 0.6 ? Math.sin(f / 8) * 0.3 : 0} arms={f > L * 0.6 ? [30, 120] : [15, 15]} />
+    <Toony who="alex" anim={f < L * 0.6 ? 'walk' : undefined} pos={[0, 0, z]} rotY={0} mouth={mo(k, f)} eyes={f > L * 0.6 ? 'wide' : 'open'} look={f > L * 0.6 ? Math.sin(f / 8) * 0.3 : 0} arms={f > L * 0.6 ? [30, 120] : [15, 15]} />
   </Stage>
   <Pop text="¿POR QUÉ HUELE" at={4} y={170} size={100} color="#fff" rot={-3} />
   <Pop text="TAN BIEN LA LLUVIA?" at={14} y={290} size={92} color="#5EC8F2" rot={3} />

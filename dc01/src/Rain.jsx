@@ -1,6 +1,8 @@
 import React, {useMemo, useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor} from '../../shared/3d/Real';
+import {soilMap, soilBump, rockMap, rockGeo, leafMap} from '../../shared/3d/tex';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
@@ -22,35 +24,26 @@ export const Drops = ({n = 500, area = [30, 30], h = 18, on = 1, center = [0, 0,
   return <instancedMesh ref={ref} args={[null, null, n]}><cylinderGeometry args={[0.015, 0.015, 0.5, 4]} /><meshBasicMaterial color="#CFE6FF" transparent opacity={0.7} /></instancedMesh>;
 };
 
-/** Calle seca de ciudad: edificios, acera, farolas; `wet` 0..1 oscurece el asfalto y crea charcos; `green` 0..1 trae hierba. */
-export const City = ({wet = 0, green = 0}) => {
-  const f = useCurrentFrame();
-  const bld = useMemo(() => { const R = rng(9); return Array.from({length: 14}).map((_, i) => ({x: (i % 2 ? 1 : -1) * (7 + R() * 2), z: -4 - Math.floor(i / 2) * 7, w: 5 + R() * 2, h: 6 + R() * 10, c: ['#C9B9A0', '#B8A48A', '#D8C8AE', '#A89880'][Math.floor(R() * 4)]})); }, []);
-  const grass = useMemo(() => { const R = rng(17); return Array.from({length: 160}).map(() => [(R() - 0.5) * 9, (R() - 0.5) * 30 - 8, 0.2 + R() * 0.35]); }, []);
-  const road = '#' + new THREE.Color('#B8A88E').lerp(new THREE.Color('#4A4A50'), wet).getHexString();
-  return (
-    <group>
-      <hemisphereLight args={['#FFF1DC', '#8A7A60', 1.0 - 0.3 * wet]} />
-      <directionalLight position={[8, 20, 10]} intensity={1.4 - 0.7 * wet} color="#FFE6C0" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -20]}><planeGeometry args={[60, 90]} /><meshStandardMaterial color={road} roughness={1 - 0.75 * wet} metalness={0.1 * wet} /></mesh>
-      {[-4.8, 4.8].map((x) => <mesh key={x} position={[x, 0.08, -20]}><boxGeometry args={[2.4, 0.16, 90]} /><T c="#D8D0C0" /></mesh>)}
-      {bld.map((b, i) => <group key={i} position={[b.x, b.h / 2, b.z]}><mesh><boxGeometry args={[b.w, b.h, 6]} /><T c={b.c} /></mesh>{Array.from({length: Math.floor(b.h / 2.2)}).map((_, j) => <mesh key={j} position={[b.x > 0 ? -b.w / 2 - 0.01 : b.w / 2 + 0.01, -b.h / 2 + 1.6 + j * 2.2, 0]} rotation={[0, b.x > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}><planeGeometry args={[3.6, 1.1]} /><meshBasicMaterial color={(i + j) % 3 ? '#7FA8C9' : '#F6D58A'} /></mesh>)}</group>)}
-      {[-6, 6].map((x) => [0, -12, -24].map((z) => <group key={`${x}${z}`} position={[x * 0.8, 0, z]}><mesh position={[0, 2.2, 0]}><cylinderGeometry args={[0.07, 0.09, 4.4, 8]} /><T c="#2E3440" /></mesh><mesh position={[0, 4.4, 0]}><sphereGeometry args={[0.25, 10, 8]} /><meshBasicMaterial color="#FFE9A8" /></mesh></group>))}
-      {wet > 0.3 && [[-1.5, -3], [1.8, -7], [-0.5, -12], [2.5, -16]].map(([x, z], i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.02, z]}><circleGeometry args={[0.6 + i * 0.2, 24]} /><meshStandardMaterial color="#8FA8C0" metalness={0.6} roughness={0.05} transparent opacity={(wet - 0.3) * 1.2} /></mesh>)}
-      {green > 0 && grass.map(([x, z, hh], i) => <mesh key={i} position={[x + (x > 0 ? 5 : -5), hh * green / 2, z]} rotation={[0, 0, Math.sin(f / 20 + i) * 0.15]}><coneGeometry args={[0.05, hh * green * 2, 4]} /><T c="#4FA34E" /></mesh>)}
-    </group>
-  );
-};
+/** Calle real (fondo fotográfico). `wet` 0..1 nubla la luz y crea charcos reflectantes; `green` se mantiene por compatibilidad. */
+export const City = ({wet = 0, green = 0}) => (
+  <group>
+    <Place hdr="potsdamer_platz_1k.hdr" rot={1.2} blur={0.05} bg={1 - 0.45 * wet} light={1 - 0.35 * wet} />
+    <ShadowFloor op={0.45 - 0.2 * wet} />
+    <directionalLight position={[6, 12, 8]} intensity={1.3 - 0.8 * wet} color="#FFE9CC" />
+    {wet > 0.3 && [[-1.4, -1.5], [1.6, -3], [-0.4, 1.2], [2.2, 0.5]].map(([x, z], i) => <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[x, 0.01, z]}><circleGeometry args={[0.5 + i * 0.15, 40]} /><meshPhysicalMaterial color="#5A6470" roughness={0.05} metalness={0.6} transparent opacity={0.55 * wet} /></mesh>)}
+  </group>
+);
 
 /** Macro del suelo: granos de tierra porosa. */
 export const Soil = ({wet = 0}) => {
-  const grains = useMemo(() => { const R = rng(23); return Array.from({length: 90}).map(() => [(R() - 0.5) * 3, R() * 0.05, (R() - 0.5) * 3, 0.06 + R() * 0.12, R()]); }, []);
+  const grains = useMemo(() => { const R = rng(23); return Array.from({length: 120}).map(() => [(R() - 0.5) * 3.4, R() * 0.03, (R() - 0.5) * 3.4, 0.03 + R() * 0.11, Math.floor(R() * 6)]); }, []);
+  const m = soilMap(wet); m.repeat.set(4, 4); const b = soilBump(); b.repeat.set(4, 4);
   return (
     <group>
-      <hemisphereLight args={['#FFF1DC', '#6A5A40', 1.1]} />
-      <directionalLight position={[2, 5, 3]} intensity={1.6} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[12, 12]} /><meshStandardMaterial color={wet ? '#6A4E34' : '#A8865E'} roughness={1} /></mesh>
-      {grains.map(([x, y, z, r, c], i) => <mesh key={i} position={[x, y, z]} scale={[1, 0.6, 1]}><dodecahedronGeometry args={[r, 0]} /><T c={c < 0.5 ? '#B89068' : '#8A6A48'} /></mesh>)}
+      <Place hdr="rooitou_park_1k.hdr" rot={0.5} blur={0.35} bg={wet ? 0.55 : 0.9} light={wet ? 0.6 : 0.9} />
+      <directionalLight position={[2, 5, 3]} intensity={wet ? 0.9 : 1.6} color="#FFF1DC" />
+      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[14, 14]} /><meshStandardMaterial map={m} bumpMap={b} bumpScale={2.5} roughness={wet ? 0.35 : 1} /></mesh>
+      {grains.map(([x, y, z, r, sd], i) => <mesh key={i} geometry={rockGeo(sd + 1)} position={[x, y + r * 0.3, z]} scale={[r, r * 0.65, r * 0.9]} rotation={[i, i * 2, 0]}><meshStandardMaterial map={rockMap(wet)} roughness={wet ? 0.3 : 0.95} color={i % 3 ? '#C8A880' : '#9A7C5A'} /></mesh>)}
     </group>
   );
 };
@@ -90,9 +83,9 @@ export const Plant = ({pos = [0, 0, 0], oil = 0}) => {
   return (
     <group position={pos}>
       <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.03, 0.04, 1, 6]} /><T c="#3E7A34" /></mesh>
-      {[0, 1, 2, 3, 4].map((i) => <mesh key={i} position={[Math.cos(i * 1.3) * 0.28, 0.5 + i * 0.12, Math.sin(i * 1.3) * 0.28]} rotation={[0.4, i * 1.3, 0.6]} scale={[1, 0.15, 0.5]}><sphereGeometry args={[0.3, 12, 8]} /><T c="#4FA34E" /></mesh>)}
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <group key={i} position={[0, 0.35 + i * 0.1, 0]} rotation={[0, i * 2.4, 0]}><mesh position={[0.17, 0.05, 0]} rotation={[-Math.PI / 2 + 0.5, 0, -Math.PI / 2]}><planeGeometry args={[0.2, 0.4]} /><meshStandardMaterial map={leafMap()} alphaTest={0.4} side={THREE.DoubleSide} roughness={0.5} /></mesh></group>)}
       {oil > 0 && [0, 1, 2, 3].map((i) => { const t = ((f / 40 + i / 4) % 1); return <mesh key={i} position={[Math.cos(i * 1.6) * 0.3, 0.9 - t * 0.9, Math.sin(i * 1.6) * 0.3]}><sphereGeometry args={[0.04, 8, 6]} /><meshBasicMaterial color="#F2C94C" transparent opacity={oil * (1 - t * 0.5)} /></mesh>; })}
     </group>
   );
 };
-export const Rocks = ({wet = 0}) => <group>{[[-1.2, 0, -0.5, 0.5], [0.9, 0, -0.8, 0.7], [0.1, 0, 0.6, 0.35]].map(([x, y, z, r], i) => <mesh key={i} position={[x, r * 0.5, z]} scale={[1.2, 0.7, 1]}><dodecahedronGeometry args={[r, 1]} /><meshStandardMaterial color={wet ? '#5A5A62' : '#A8A096'} roughness={1 - wet * 0.7} metalness={wet * 0.2} /></mesh>)}</group>;
+export const Rocks = ({wet = 0}) => <group>{[[-1.2, 0, -0.5, 0.5], [0.9, 0, -0.8, 0.7], [0.1, 0, 0.6, 0.35]].map(([x, y, z, r], i) => <mesh key={i} geometry={rockGeo(i + 3)} position={[x, r * 0.45, z]} scale={[r * 1.2, r * 0.7, r]}><meshStandardMaterial map={rockMap(wet > 0.5)} bumpMap={soilBump()} bumpScale={1.5} roughness={wet > 0.5 ? 0.25 : 0.9} /></mesh>)}</group>;

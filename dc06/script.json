@@ -1,8 +1,8 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+22%",
+ "rate": "+24%",
  "pitch": "+2Hz",
- "gap": 0.14,
+ "gap": 0.08,
  "group_gap": 0.02,
  "tail": 1.8,
  "scene_whoosh": false,
@@ -27,7 +27,7 @@
   "Por eso, a mediodía, el azul rebota por todo el cielo y llega a tus ojos desde todas partes: el cielo se ve azul.",
   "Pero al atardecer, el Sol está bajo, y su luz tiene que cruzar muchísima más atmósfera antes de llegar a ti.",
   "Por el camino, casi todo el azul se ha dispersado ya… y lo que llega son los naranjas y los rojos.",
-  "Y si en el aire hay polvo o humo, el atardecer puede verse todavía más intenso.",
+  "Y si en el aire hay polvo o humo, el atardecer puede verse todavía más intenso. ¡Y en Marte pasa al revés: allí los atardeceres son azulados!",
   "Así que un atardecer rojo es luz que ha hecho un viaje larguísimo hasta tus ojos. ¡Sígueme para descubrir más curiosidades!"
  ],
  "groups": [
@@ -203,5 +203,7 @@
    "w": "viaje",
    "name": "viaje9"
   }
- ]
+ ],
+ "energy": true,
+ "volume": "+10%"
 }

@@ -1,21 +1,33 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor, Real} from '../../shared/3d/Real';
 
 const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
-/** Cafetería: suelo, pared, mesa con hamburguesa y refresco. */
-export const Cafe = ({food = true}) => (
+/** Cafetería real: fondo fotográfico de un centro comercial, mesa de mármol con hamburguesa y refresco. */
+export const Cafe = ({food = true, rot = 0.6}) => (
   <group>
-    <hemisphereLight args={['#FFF4E6', '#6A5040', 1.1]} /><directionalLight position={[3, 6, 6]} intensity={1.2} />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[20, 20]} /><T c="#C9A27A" /></mesh>
-    <mesh position={[0, 3, -3]}><planeGeometry args={[20, 6]} /><T c="#E8D2A8" /></mesh>
-    {[-3, 0, 3].map((x) => <mesh key={x} position={[x, 3.2, -2.98]}><planeGeometry args={[1.6, 1.0]} /><T c="#F2A23A" /></mesh>)}
+    <Place hdr="royal_esplanade_1k.hdr" rot={rot} blur={0.05} light={1.0} />
+    <ShadowFloor op={0.45} />
+    <directionalLight position={[2, 7, 4]} intensity={1.4} color="#FFF1DE" />
     <group position={[0.9, 0, 0.6]}>
-      <mesh position={[0, 0.95, 0]}><cylinderGeometry args={[0.7, 0.7, 0.06, 24]} /><T c="#F4F0E6" /></mesh>
-      <mesh position={[0, 0.48, 0]}><cylinderGeometry args={[0.06, 0.06, 0.95, 8]} /><T c="#3A3A44" /></mesh>
-      {food && <group position={[-0.2, 1.08, 0.1]}><mesh position={[0, 0, 0]} scale={[1, 0.5, 1]}><sphereGeometry args={[0.18, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /><T c="#D9963A" /></mesh><mesh position={[0, -0.02, 0]}><cylinderGeometry args={[0.19, 0.19, 0.04, 16]} /><T c="#6A3A20" /></mesh><mesh position={[0, -0.05, 0]}><cylinderGeometry args={[0.18, 0.18, 0.03, 16]} /><T c="#D9963A" /></mesh></group>}
-      {food && <group position={[0.25, 1.15, -0.05]}><mesh><cylinderGeometry args={[0.08, 0.07, 0.3, 14]} /><T c="#E0262E" /></mesh><mesh position={[0.02, 0.22, 0]} rotation={[0, 0, 0.2]}><cylinderGeometry args={[0.01, 0.01, 0.2, 6]} /><T c="#FFFFFF" /></mesh></group>}
+      <mesh position={[0, 1.0, 0]}><cylinderGeometry args={[0.72, 0.72, 0.05, 48]} /><meshPhysicalMaterial color="#F2EEE8" roughness={0.18} clearcoat={0.8} /></mesh>
+      <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.05, 0.05, 1.0, 16]} /><meshStandardMaterial color="#2A2A2E" metalness={0.9} roughness={0.3} /></mesh>
+      <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.35, 0.38, 0.04, 32]} /><meshStandardMaterial color="#2A2A2E" metalness={0.9} roughness={0.3} /></mesh>
+      {food && <group position={[-0.2, 1.03, 0.1]}>
+        <mesh position={[0, 0.005, 0]}><cylinderGeometry args={[0.3, 0.26, 0.02, 40]} /><meshStandardMaterial color="#FFFFFF" roughness={0.25} /></mesh>
+        <mesh position={[0, 0.04, 0]}><cylinderGeometry args={[0.17, 0.16, 0.05, 32]} /><meshStandardMaterial color="#C98A45" roughness={0.6} /></mesh>
+        <mesh position={[0, 0.075, 0]}><cylinderGeometry args={[0.185, 0.185, 0.035, 32]} /><meshStandardMaterial color="#4A2414" roughness={0.75} /></mesh>
+        <mesh position={[0, 0.098, 0]}><cylinderGeometry args={[0.19, 0.19, 0.01, 32]} /><meshStandardMaterial color="#F2B630" roughness={0.4} /></mesh>
+        <mesh position={[0, 0.106, 0]} rotation={[0.05, 0, 0.04]}><cylinderGeometry args={[0.195, 0.19, 0.012, 32]} /><meshStandardMaterial color="#4FA33A" roughness={0.6} /></mesh>
+        <mesh position={[0, 0.115, 0]} scale={[1, 0.62, 1]}><sphereGeometry args={[0.18, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#D08A3E" roughness={0.5} /></mesh>
+      </group>}
+      {food && <group position={[0.28, 1.03, -0.08]}>
+        <mesh position={[0, 0.15, 0]}><cylinderGeometry args={[0.075, 0.065, 0.3, 32, 1, true]} /><meshPhysicalMaterial color="#D8241C" roughness={0.25} clearcoat={1} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 0.3, 0]}><cylinderGeometry args={[0.077, 0.077, 0.02, 32]} /><meshStandardMaterial color="#FFFFFF" roughness={0.3} /></mesh>
+        <mesh position={[0.02, 0.4, 0]} rotation={[0, 0, 0.15]}><cylinderGeometry args={[0.008, 0.008, 0.22, 8]} /><meshStandardMaterial color="#F4F4F4" /></mesh>
+      </group>}
     </group>
   </group>
 );
@@ -32,8 +44,7 @@ export const Torso = ({dome = 0, closed = 0, air = 0, nerve = 0, breathe = true}
   return (
     <group>
       <hemisphereLight args={['#FFFFFF', '#40304A', 1.2]} /><directionalLight position={[2, 3, 4]} intensity={1.0} />
-      <mesh position={[0, 0.2, 0]} scale={[1.2, 1.7, 0.8]}><sphereGeometry args={[1, 32, 24]} /><meshPhysicalMaterial color="#EDBE95" transparent opacity={0.18} depthWrite={false} /></mesh>
-      <mesh position={[0, 2.1, 0]}><sphereGeometry args={[0.55, 24, 16]} /><meshPhysicalMaterial color="#EDBE95" transparent opacity={0.25} depthWrite={false} /></mesh>
+      <Real who="alex" xray pos={[0, -5.25, 0]} s={3} speed={0.15} talk={false} />
       <mesh position={[0, 1.55, 0]}><cylinderGeometry args={[0.1, 0.1, 0.7, 12]} /><meshStandardMaterial color="#F0A8A0" transparent opacity={0.8} /></mesh>
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.18 * (1 - closed) + sd * 0.02, 1.6, 0]} rotation={[0, 0, sd * (0.4 - closed * 0.4)]}><boxGeometry args={[0.16, 0.04, 0.12]} /><meshBasicMaterial color="#E0262E" /></mesh>)}
       {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.48, 0.55, 0]} scale={[0.42 * lung, 0.75 * lung, 0.4 * lung]}><sphereGeometry args={[1, 24, 18]} /><meshStandardMaterial color="#F48FA0" /></mesh>)}

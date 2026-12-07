@@ -15,7 +15,12 @@ async def main():
         for intento in range(5):
             try:
                 say = cfg.get("say", {}); spoken = " ".join(next((v for k, v in say.items() if t.startswith(k)), None) and t.replace(next(k for k in say if t.startswith(k)), say[next(k for k in say if t.startswith(k))], 1) or t for t in s.split())
-                c = edge_tts.Communicate(spoken, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=r.get("rate", cfg.get("rate", "+6%")), pitch=r.get("pitch", cfg.get("pitch", "+2Hz")), boundary="WordBoundary", proxy=PROXY)
+                rate, pitch = r.get("rate", cfg.get("rate", "+6%")), r.get("pitch", cfg.get("pitch", "+2Hz"))
+                if cfg.get("energy"):  # entonación viva: gancho, preguntas y exclamaciones más agudas y rápidas; el resto alterna
+                    p0, r0 = int(pitch.replace("Hz", "")), int(rate.replace("%", ""))
+                    up = 7 if i == 0 else 6 if ("?" in s or "¡" in s) else (3 if i % 2 else 0)
+                    pitch, rate = f"{p0 + up:+d}Hz", f"{r0 + (4 if i == 0 else 0):+d}%"
+                c = edge_tts.Communicate(spoken, r.get("voice", cfg.get("voice", "es-MX-JorgeNeural")), rate=rate, pitch=pitch, volume=cfg.get("volume", "+0%"), boundary="WordBoundary", proxy=PROXY)
                 words = []
                 with open(f"{proj}/public/s{i}.mp3", "wb") as f:
                     async for ch in c.stream():

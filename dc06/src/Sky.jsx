@@ -1,6 +1,7 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor} from '../../shared/3d/Real';
 
 const rng = (s) => () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
@@ -8,24 +9,21 @@ const mix = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), Math.
 export const RAINBOW = ['#FF3B3B', '#FF8A2A', '#FFD43B', '#5BE35B', '#3FA9F5', '#3F5BD6', '#8E5BD6'];
 
 /** Paisaje de montañas con cielo que va del azul (sunset=0) al atardecer (sunset=1). */
+let _sg;
+const sunGlow = () => { if (_sg) return _sg; const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.2, 'rgba(255,200,120,0.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return (_sg = new THREE.CanvasTexture(c)); };
 export const Mountains = ({sunset = 0, haze = 0}) => {
-  const f = useCurrentFrame();
-  const top = mix('#3F8EE0', '#2A2A6A', sunset), hor = mix('#CFE8FF', '#FF6A2A', sunset);
-  const u = useMemo(() => ({uTop: {value: new THREE.Color()}, uHor: {value: new THREE.Color()}, uMid: {value: new THREE.Color()}}), []);
-  u.uTop.value.set(top); u.uHor.value.set(hor); u.uMid.value.set(mix('#9CCBFF', '#F2A23A', sunset));
-  const sunY = 30 - sunset * 15;
-  const peaks = useMemo(() => { const R = rng(3); return Array.from({length: 12}).map((_, i) => [(i - 6) * 14 + (R() - 0.5) * 8, -40 - R() * 60, 12 + R() * 18]); }, []);
-  const rock = mix('#6A7A8A', '#3A2A40', sunset), snow = mix('#FFFFFF', '#FFB08A', sunset);
+  const late = sunset > 0.5;
   return (
     <group>
-      <mesh scale={900}><sphereGeometry args={[1, 32, 16]} /><shaderMaterial side={THREE.BackSide} depthWrite={false} uniforms={u} vertexShader={'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }'} fragmentShader={'uniform vec3 uTop; uniform vec3 uHor; uniform vec3 uMid; varying vec3 vP; void main(){ float h = clamp(normalize(vP).y, 0., 1.); vec3 c = h < 0.15 ? mix(uHor, uMid, h / 0.15) : mix(uMid, uTop, (h - 0.15) / 0.85); gl_FragColor = vec4(c, 1.); }'} /></mesh>
-      <mesh position={[6, sunY, -160]}><sphereGeometry args={[8 + sunset * 4, 24, 16]} /><meshBasicMaterial color={mix('#FFFBE6', '#FF5A2A', sunset)} fog={false} /></mesh>
-      <hemisphereLight args={[mix('#FFFFFF', '#FFB070', sunset), mix('#5A6A5A', '#4A2A40', sunset), 1.0]} />
-      <directionalLight position={[30, sunY, -300]} intensity={1.6} color={mix('#FFF6E0', '#FF7A3A', sunset)} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2, 0]}><planeGeometry args={[800, 800]} /><T c={mix('#5A8A4A', '#3A2A30', sunset)} /></mesh>
-      {peaks.map(([x, z, h], i) => <group key={i} position={[x, -2, z]}><mesh position={[0, h / 2, 0]}><coneGeometry args={[h * 0.8, h, 7]} /><T c={rock} /></mesh><mesh position={[0, h * 0.85, 0]}><coneGeometry args={[h * 0.8 * 0.16, h * 0.3, 7]} /><T c={snow} /></mesh></group>)}
-      <mesh position={[0, -1.2, 0]}><coneGeometry args={[4, 3, 8]} /><T c={mix('#7A6A5A', '#4A3030', sunset)} /></mesh>
-      {haze > 0 && Array.from({length: 40}).map((_, i) => <mesh key={i} position={[Math.sin(i * 7) * 20 + Math.sin(f / 60 + i) * 2, 2 + (i % 8), -10 - (i % 5) * 6]}><sphereGeometry args={[1.2, 8, 6]} /><meshBasicMaterial color="#C88A5A" transparent opacity={0.08 * haze} depthWrite={false} /></mesh>)}
+      <Place hdr={late ? 'spruit_sunrise_1k.hdr' : 'rooitou_park_1k.hdr'} rot={3.14} blur={0.03} bg={late ? 0.55 : 1} light={late ? 0.8 : 1} />
+      {late && <mesh scale={600} renderOrder={-1}><sphereGeometry args={[1, 32, 16]} /><meshBasicMaterial color={sunset > 0.85 ? '#FF3A10' : '#FF6A1E'} transparent opacity={0.18 + 0.2 * (sunset - 0.5)} side={THREE.BackSide} depthWrite={false} fog={false} /></mesh>}
+      <ShadowFloor y={1.5} op={0.4} />
+      {late && <group position={[6, 8 - (sunset - 0.5) * 10, -160]}>
+        <mesh><sphereGeometry args={[5, 32, 16]} /><meshBasicMaterial color="#FFD08A" fog={false} toneMapped={false} /></mesh>
+        <sprite scale={[90, 90, 1]}><spriteMaterial map={sunGlow()} color="#FF7A30" transparent opacity={0.9} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
+      </group>}
+      <directionalLight position={[2, 8, -20]} intensity={late ? 1.3 : 1.6} color={late ? '#FF9A5A' : '#FFF6E8'} />
+      {haze > 0 && <mesh position={[0, 6, -30]}><planeGeometry args={[200, 40]} /><meshBasicMaterial color="#C88A5A" transparent opacity={haze * 0.35} depthWrite={false} /></mesh>}
     </group>
   );
 };

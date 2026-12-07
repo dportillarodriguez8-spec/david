@@ -5,14 +5,15 @@ import * as S from './Sc';
 import {Subs} from './Ui';
 const SC = Object.keys(S).filter((k) => /^C\d+$/.test(k)).sort((a, b) => +a.slice(1) - +b.slice(1)).map((k) => S[k]);
 const fr = (s) => Math.round(s * 30);
-const HITS = Object.values(TL.ev).map((t) => fr(t)).concat(TL.scenes.map((sc) => fr(sc.start))).sort((a, b) => a - b);
+const HITS = Object.values(TL.ev).map((t) => fr(t)).concat(TL.scenes.map((sc) => fr(sc.start))).concat(TL.scenes.filter((sc) => (sc.end - sc.start) * 30 > 75).map((sc) => Math.ceil(fr(sc.start) + (fr(sc.end) - fr(sc.start)) * 0.52) + 1)).sort((a, b) => a - b);
 /** Pequeño golpe de zoom en cada efecto y en cada corte. */
 const Punch = ({children}) => {
   const f = useCurrentFrame();
   const last = HITS.filter((h) => h <= f).pop() ?? -100;
   const k = Math.max(0, 1 - (f - last) / 7);
   const cut = TL.scenes.map((sc) => fr(sc.start)).filter((h) => h <= f).pop() ?? -100; const c = Math.max(0, 1 - (f - cut) / 6);
-  return <AbsoluteFill style={{transform: `scale(${1 + 0.05 * k * k + 0.12 * c * c})`, filter: c > 0.05 ? `blur(${(c * 8).toFixed(1)}px)` : undefined, transformOrigin: '540px 960px'}}>{children}</AbsoluteFill>;
+  const dir = (TL.scenes.findIndex((sc) => fr(sc.start) === cut) % 2 ? -1 : 1);
+  return <AbsoluteFill style={{transform: `translateX(${(dir * 140 * c * c).toFixed(1)}px) rotate(${(dir * 1.2 * k * k).toFixed(2)}deg) scale(${1 + 0.07 * k * k + 0.14 * c * c})`, filter: c > 0.05 ? `blur(${(c * 10).toFixed(1)}px)` : undefined, transformOrigin: '540px 960px'}}>{children}</AbsoluteFill>;
 };
 export const Main = () => (
   <AbsoluteFill style={{background: '#000', fontFamily: 'Fredoka'}}>

@@ -8,3 +8,5 @@ output/_doc_mudo.mp4
 output/documental-*.mp4
 */mix.f32
 output/.done_*
+*/public/models/
+rtest/

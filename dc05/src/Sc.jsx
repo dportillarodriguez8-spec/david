@@ -7,6 +7,7 @@ import {Flash} from './Kit';
 import {Stage, Toony} from '../../shared/3d/World';
 import {lerp, L3, shots} from '../../shared/3d/kit';
 import {Cafe, Torso, Womb} from './Body';
+import {Place, ShadowFloor} from '../../shared/3d/Real';
 
 const H = makeHelpers(TL);
 const ev = (k, n) => H.ev(k, n);
@@ -80,10 +81,13 @@ export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.
 
 // 7. Hipo antes de nacer
 export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
-  <Stage cam={L3(f, 0, L, [0, 0.2, 4.4], [0.6, 0.3, 3.6])} look={[0, 0, 0]} fov={46} bg="#2A1420">
-    <Womb />
+  <Stage cam={L3(f, 0, L, [0.3, 2.1, 3.2], [0.1, 1.9, 2.4])} look={[0, 1.75, 0]} fov={44} bg="#2A1420">
+    <Place hdr="lebombo_1k.hdr" rot={0.6} blur={0.07} bg={0.75} light={0.8} /><ShadowFloor op={0.4} /><directionalLight position={[2, 6, 4]} intensity={1.1} color="#FFE8D6" />
+    <Toony who="marta" pos={[0, 0, 0]} rotY={0.1} mouth={0} eyes="happy" anim="idle" />
+    <pointLight position={[0, 1.45, 0.5]} intensity={(f % 40 < 6 ? 3 : 1.5)} distance={1.2} color="#FF9AB8" />
   </Stage>
   <Pop text="¡ANTES DE NACER!" at={ev(k, 'bebés7')} y={200} size={110} color="#F48FA0" />
+  <Pop text="HIPO EN EL ÚTERO 👶" at={ev(k, 'bebés7') + 30} y={1540} size={76} color="#fff" rot={0} />
 </>); };
 
 // 8. El récord: unos 68 años

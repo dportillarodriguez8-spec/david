@@ -1,8 +1,8 @@
 {
  "voice": "es-ES-AlvaroNeural",
- "rate": "+22%",
+ "rate": "+24%",
  "pitch": "+2Hz",
- "gap": 0.14,
+ "gap": 0.08,
  "group_gap": 0.02,
  "tail": 1.8,
  "scene_whoosh": false,
@@ -26,8 +26,8 @@
   "Otras líneas de puntos ayudan a medir la cuadrícula, y el resto de módulos guardan los datos, colocados en zigzag.",
   "Tu móvil hace una foto, encuentra las esquinas, endereza la imagen… y lee los unos y los ceros.",
   "Y lo más ingenioso: el código guarda información de más. Gracias a ella, puede recuperar los datos aunque una parte esté dañada… hasta casi un treinta por ciento.",
-  "Por eso algunos códigos QR llevan un logotipo en el centro… y siguen funcionando.",
-  "Lo inventó en 1994 la empresa japonesa Denso Wave, para seguir piezas de coche en las fábricas.",
+  "Por eso algunos códigos QR llevan un logotipo en el centro… y siguen funcionando. Hoy lo usamos para pagar, ver la carta de un restaurante o conectarnos al wifi.",
+  "Lo inventó en 1994 la empresa japonesa Denso Wave, para seguir piezas de coche en las fábricas. QR significa «Quick Response»: respuesta rápida.",
   "Y el más grande puede guardar más de siete mil números. ¡Sígueme para descubrir más curiosidades!"
  ],
  "groups": [
@@ -217,5 +217,11 @@
    "w": "siete",
    "name": "siete9"
   }
- ]
+ ],
+ "energy": true,
+ "volume": "+10%",
+ "say": {
+  "«Quick": "«Cuík",
+  "Response»": "Rispóns»"
+ }
 }

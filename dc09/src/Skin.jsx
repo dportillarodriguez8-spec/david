@@ -1,6 +1,7 @@
 import React, {useMemo, useLayoutEffect, useRef} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Place, ShadowFloor, Apartment} from '../../shared/3d/Real';
 
 const M = ({c, r = 0.7, e = '#000000', ei = 0, m = 0}) => <meshStandardMaterial color={c} roughness={r} metalness={m} emissive={e} emissiveIntensity={ei} />;
 const rnd = (seed) => { let s = seed; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; };
@@ -115,29 +116,18 @@ export const Section = ({contract = 0, glow = 0, nerve = 0, adr = 0}) => {
 /** Parque nevado con árboles sin hojas, farola, banco y copos cayendo. */
 export const ColdPark = ({snow = true}) => {
   const f = useCurrentFrame();
-  const flakes = useMemo(() => { const R = rnd(5); return Array.from({length: 160}).map(() => [R() * 16 - 8, R() * 7, R() * 10 - 6, R()]); }, []);
+  const flakes = useMemo(() => { const R = rnd(5); return Array.from({length: 220}).map(() => [R() * 16 - 8, R() * 7, R() * 10 - 6, R()]); }, []);
   return (
     <group>
-      <fog attach="fog" args={['#C9D3DE', 9, 32]} />
-      <hemisphereLight args={['#DDE8F5', '#8090A8', 1.1]} /><directionalLight position={[-4, 7, 5]} intensity={1.0} color="#E6EEFF" />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[80, 80]} /><M c="#EEF2F6" r={0.85} /></mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 1]}><planeGeometry args={[2.2, 40]} /><M c="#B9BCC2" r={0.9} /></mesh>
-      {[[-3.2, -3], [3.4, -5], [-5, -9], [5, -12], [-1.5, -14], [1.8, -8]].map(([x, z], i) => (
-        <group key={i} position={[x, 0, z]}>
-          <Seg a={[0, 0, 0]} b={[0.1, 3.4, 0]} r={0.16}><M c="#3E3028" r={0.95} /></Seg>
-          {[[0.9, 4.4, 0.3], [-0.9, 4.2, -0.2], [0.3, 4.9, -0.6], [-0.4, 4.6, 0.7], [1.2, 3.4, -0.5]].map((b, j) => <Seg key={j} a={[0.05, 2.4 + j * 0.2, 0]} b={b} r={0.06}><M c="#3E3028" r={0.95} /></Seg>)}
-        </group>))}
+      <Place hdr="kiara_1_dawn_1k.hdr" rot={1.0} blur={0.05} bg={0.85} light={0.9} />
+      <ShadowFloor op={0.35} />
+      <directionalLight position={[-4, 7, 5]} intensity={1.0} color="#E6EEFF" />
       <group position={[2.3, 0, -1.6]}>
         <mesh position={[0, 0.5, 0]}><boxGeometry args={[2.2, 0.08, 0.6]} /><M c="#7A5232" r={0.8} /></mesh>
         <mesh position={[0, 0.9, -0.28]}><boxGeometry args={[2.2, 0.5, 0.06]} /><M c="#7A5232" r={0.8} /></mesh>
-        <mesh position={[0, 0.56, 0]}><boxGeometry args={[2.1, 0.06, 0.5]} /><M c="#FFFFFF" r={0.9} /></mesh>
         {[-0.9, 0.9].map((x) => <mesh key={x} position={[x, 0.25, 0]}><boxGeometry args={[0.08, 0.5, 0.55]} /><M c="#2A2A30" m={0.6} r={0.4} /></mesh>)}
       </group>
-      <group position={[-2.0, 0, -2.4]}>
-        <mesh position={[0, 2, 0]}><cylinderGeometry args={[0.06, 0.09, 4, 10]} /><M c="#2A2E36" m={0.6} r={0.4} /></mesh>
-        <mesh position={[0, 4.05, 0]}><sphereGeometry args={[0.22, 16, 12]} /><meshStandardMaterial color="#FFF2C8" emissive="#FFD890" emissiveIntensity={1.2} /></mesh>
-      </group>
-      {snow && flakes.map(([x, y, z, r], i) => <mesh key={i} position={[x + Math.sin(f / 30 + i) * 0.2, ((y - f * (0.025 + r * 0.02)) % 7 + 7) % 7, z]}><sphereGeometry args={[0.03 + r * 0.02, 6, 4]} /><meshBasicMaterial color="#FFFFFF" /></mesh>)}
+      {snow && flakes.map(([x, y, z, r], i) => <mesh key={i} position={[x + Math.sin(f / 30 + i) * 0.2, ((y - f * (0.025 + r * 0.02)) % 7 + 7) % 7, z]}><sphereGeometry args={[0.025 + r * 0.02, 6, 4]} /><meshBasicMaterial color="#FFFFFF" transparent opacity={0.85} /></mesh>)}
     </group>
   );
 };
@@ -225,35 +215,15 @@ export const Hen = ({pos = [0, 0, 0], rotY = 0, peck = 0}) => {
 /** Corral: suelo de tierra y hierba, valla de madera y granero. */
 export const Farm = () => (
   <group>
-    <fog attach="fog" args={['#CFE0EE', 12, 40]} />
-    <hemisphereLight args={['#FFF6E0', '#6A5A3A', 1.1]} /><directionalLight position={[5, 8, 4]} intensity={1.6} color="#FFF0D8" />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[80, 80]} /><M c="#8A7A4E" r={0.95} /></mesh>
+    <Place hdr="rooitou_park_1k.hdr" rot={1.6} blur={0.06} /><ShadowFloor op={0.45} /><directionalLight position={[5, 8, 4]} intensity={1.6} color="#FFF0D8" />
     {Array.from({length: 120}).map((_, i) => { const R = rnd(i + 7); return <mesh key={i} position={[R() * 14 - 7, 0.08, R() * 10 - 8]} rotation={[0, R() * 3, 0]}><coneGeometry args={[0.05, 0.2 + R() * 0.15, 3]} /><M c={R() > 0.5 ? '#6A8A3A' : '#7A9A4A'} r={0.9} /></mesh>; })}
     {Array.from({length: 9}).map((_, i) => <mesh key={i} position={[-6 + i * 1.5, 0.6, -2.5]}><boxGeometry args={[0.14, 1.2, 0.14]} /><M c="#8A6440" r={0.95} /></mesh>)}
     {[0.45, 0.95].map((y) => <mesh key={y} position={[0, y, -2.45]}><boxGeometry args={[13, 0.14, 0.06]} /><M c="#9A7450" r={0.95} /></mesh>)}
-    <group position={[2.5, 0, -9]}><mesh position={[0, 2.2, 0]}><boxGeometry args={[6, 4.4, 4]} /><M c="#9A2E26" r={0.9} /></mesh><mesh position={[0, 5.0, 0]} rotation={[0, 0, Math.PI / 4]} scale={[1, 1, 1]}><boxGeometry args={[3.0, 3.0, 4.1]} /><M c="#5A4A40" r={0.9} /></mesh><mesh position={[0, 1.4, 2.01]}><planeGeometry args={[1.8, 2.8]} /><M c="#6A2018" r={0.9} /></mesh></group>
   </group>
 );
 
 /** Salón de noche: sofá, lámpara cálida, estantería y ventana. */
-export const LivingRoom = () => (
-  <group>
-    <hemisphereLight args={['#FFE8CC', '#3A3040', 0.7]} /><directionalLight position={[3, 6, 5]} intensity={0.9} color="#FFE6C8" />
-    <pointLight position={[-2.2, 2.4, -1]} intensity={14} distance={9} color="#FFB868" />
-    <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[20, 20]} /><M c="#8A5E3A" r={0.55} /></mesh>
-    <mesh position={[0, 3, -3]}><planeGeometry args={[20, 6]} /><M c="#C9B8A0" r={0.9} /></mesh>
-    <mesh position={[1.9, 2.4, -2.97]}><planeGeometry args={[1.8, 1.6]} /><meshStandardMaterial color="#1A2A4A" emissive="#18284A" emissiveIntensity={0.6} /></mesh>
-    <mesh position={[1.9, 2.4, -2.96]}><planeGeometry args={[0.06, 1.6]} /><M c="#EEE6DA" /></mesh>
-    <group position={[0, 0, -2.1]}>
-      <mesh position={[0, 0.45, 0]}><boxGeometry args={[3.2, 0.5, 1.0]} /><M c="#3E4E6A" r={0.95} /></mesh>
-      <mesh position={[0, 1.0, -0.4]}><boxGeometry args={[3.2, 0.8, 0.25]} /><M c="#3E4E6A" r={0.95} /></mesh>
-      {[-1.65, 1.65].map((x) => <mesh key={x} position={[x, 0.7, 0]}><boxGeometry args={[0.25, 0.7, 1.0]} /><M c="#36445E" r={0.95} /></mesh>)}
-      <mesh position={[-0.9, 0.85, -0.15]} rotation={[0.2, 0.3, 0.1]}><boxGeometry args={[0.6, 0.5, 0.18]} /><M c="#D9A23A" r={0.95} /></mesh>
-    </group>
-    <group position={[-2.2, 0, -1.2]}><mesh position={[0, 1.1, 0]}><cylinderGeometry args={[0.03, 0.05, 2.2, 8]} /><M c="#2A2A2A" m={0.5} r={0.4} /></mesh><mesh position={[0, 2.35, 0]}><cylinderGeometry args={[0.25, 0.4, 0.45, 20, 1, true]} /><meshStandardMaterial color="#F6E2C0" emissive="#FFB060" emissiveIntensity={0.9} side={THREE.DoubleSide} /></mesh></group>
-    <group position={[-3.6, 0, -2.6]}>{[0.6, 1.4, 2.2].map((y) => <mesh key={y} position={[0, y, 0]}><boxGeometry args={[1.6, 0.06, 0.4]} /><M c="#6A4A30" /></mesh>)}{Array.from({length: 15}).map((_, i) => <mesh key={i} position={[-0.7 + (i % 5) * 0.3, 0.83 + Math.floor(i / 5) * 0.8, 0]}><boxGeometry args={[0.12 + (i % 3) * 0.03, 0.4 + (i % 2) * 0.08, 0.3]} /><M c={['#8A2E2A', '#2E5A8A', '#D9A23A', '#3A6A4A', '#EEE6DA'][i % 5]} r={0.8} /></mesh>)}</group>
-  </group>
-);
+export const LivingRoom = () => <Apartment />;
 
 /** Cascos con cinta (colocados sobre la cabeza del personaje en pos). */
 export const Headphones = ({pos = [0, 0, 0], rotY = 0, s = 1}) => (

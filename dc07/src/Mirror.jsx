@@ -1,19 +1,18 @@
 import React, {useMemo} from 'react';
 import {useCurrentFrame} from 'remotion';
 import * as THREE from 'three';
+import {Apartment} from '../../shared/3d/Real';
 
 const T = ({c, e = '#000000', ei = 0}) => <meshStandardMaterial color={c} emissive={e} emissiveIntensity={ei} />;
 
 /** Probador con espejo en z = 0. Lo que va dentro de <Reflect> se dibuja también reflejado (escala z = -1). */
 export const Room = () => (
   <group>
-    <hemisphereLight args={['#FFF4E6', '#5A5060', 1.15]} /><directionalLight position={[3, 6, 6]} intensity={1.1} />
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 4]}><planeGeometry args={[14, 8]} /><T c="#B08A62" /></mesh>
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -4]}><planeGeometry args={[14, 8]} /><T c="#A07E58" /></mesh>
-    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 1.9, 1.8, 0]}><boxGeometry args={[0.2, 3.8, 0.2]} /><T c="#C9A23A" /></mesh>)}
-    <mesh position={[0, 3.7, 0]}><boxGeometry args={[4, 0.2, 0.2]} /><T c="#C9A23A" /></mesh>
-    <mesh position={[0, 1.8, 0]}><planeGeometry args={[3.6, 3.6]} /><meshBasicMaterial color="#DDF2FF" transparent opacity={0.12} side={THREE.DoubleSide} depthWrite={false} /></mesh>
-    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 6.5, 2, 0]}><boxGeometry args={[9, 4, 0.1]} /><T c="#6C7BC4" /></mesh>)}
+    <Apartment rot={1.4} />
+    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 1.9, 1.8, 0]}><boxGeometry args={[0.2, 3.8, 0.2]} /><meshStandardMaterial color="#C9A23A" metalness={0.8} roughness={0.3} /></mesh>)}
+    <mesh position={[0, 3.7, 0]}><boxGeometry args={[4, 0.2, 0.2]} /><meshStandardMaterial color="#C9A23A" metalness={0.8} roughness={0.3} /></mesh>
+    <mesh position={[0, 1.8, 0]}><planeGeometry args={[3.6, 3.6]} /><meshPhysicalMaterial color="#DDF2FF" transparent opacity={0.1} roughness={0} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+    {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 6.5, 2, 0]}><boxGeometry args={[9, 4, 0.1]} /><meshStandardMaterial color="#E6DCCB" roughness={0.9} /></mesh>)}
   </group>
 );
 export const Reflect = ({children}) => <><group>{children}</group><group scale={[1, 1, -1]}>{children}</group></>;

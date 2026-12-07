@@ -1,9 +1,10 @@
 import React, {useMemo} from 'react';
-import {useCurrentFrame} from 'remotion';
+import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {Human} from './Human';
+import {Real} from './Real';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 /* ---------- utilidades ---------- */
@@ -14,25 +15,26 @@ const toonGrad = () => { if (_toon) return _toon; const d = new Uint8Array([70, 
 const Toon = ({color, emissive = '#000000', rough = 0.7}) => <meshStandardMaterial color={color} emissive={emissive} roughness={rough} metalness={0} />;
 
 /** Cámara: posición y punto al que mira, fijados cada fotograma (con ligero movimiento de cámara en mano). */
-const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); const fr = useCurrentFrame(); const k = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.009; camera.position.set(pos[0] + Math.sin(fr / 23) * k * 2, pos[1] + Math.sin(fr / 17) * k, pos[2] + Math.sin(fr / 29) * k); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); camera.rotation.z += Math.sin(fr / 37) * 0.006; return null; };
+const CamRig = ({pos, look, fov = 45}) => { const {camera} = useThree(); const fr = useCurrentFrame(); const {durationInFrames: dur} = useVideoConfig(); if (dur > 75 && dur < 600 && fr > dur * 0.52) fov = fov * 0.8; // corte a plano más cerrado a mitad de escena (más ritmo)
+  const k = Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.009; camera.position.set(pos[0] + Math.sin(fr / 23) * k * 2, pos[1] + Math.sin(fr / 17) * k, pos[2] + Math.sin(fr / 29) * k); camera.fov = fov; camera.near = 0.05; camera.far = 4000; camera.updateProjectionMatrix(); camera.lookAt(...look); camera.rotation.z += Math.sin(fr / 37) * 0.006; return null; };
 let _env;
 /** Sombras suaves en todo lo que hay en escena + mapa de entorno para materiales realistas. */
 const Realism = () => {
   const {gl, scene} = useThree();
   if (!_env || _env.gl !== gl) { const pm = new THREE.PMREMGenerator(gl); _env = {gl, tex: pm.fromScene(new RoomEnvironment(), 0.04).texture}; }
-  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap; gl.toneMappingExposure = 1.05;
-  scene.environment = _env.tex; scene.environmentIntensity = 0.45;
+  gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMappingExposure = 1.05;
+  if (!scene.userData.place) { scene.environment = _env.tex; scene.environmentIntensity = 0.45; }
   let first = true;
   scene.traverse((o) => {
-    if (o.isMesh && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; }
-    if (o.isDirectionalLight && first) { first = false; o.castShadow = true; o.shadow.mapSize.set(768, 768); o.shadow.bias = -0.0004; o.shadow.radius = 4; const c = o.shadow.camera; c.left = -12; c.right = 12; c.top = 12; c.bottom = -12; c.near = 0.5; c.far = 200; c.updateProjectionMatrix(); }
+    if (o.isMesh && !o.material.transparent && !o.isSkinnedMesh) { o.castShadow = true; o.receiveShadow = true; }
+    if (o.isDirectionalLight && first) { first = false; o.castShadow = true; o.shadow.mapSize.set(1536, 1536); o.shadow.bias = -0.0004; o.shadow.radius = 4; const c = o.shadow.camera; c.left = -12; c.right = 12; c.top = 12; c.bottom = -12; c.near = 0.5; c.far = 200; c.updateProjectionMatrix(); }
   });
   return null;
 };
 
 /** Lienzo 3D (810 × 1440 ampliado a 1080 × 1920). */
 export const Stage = ({cam, look, fov, bg = '#050816', children}) => (
-  <ThreeCanvas width={720} height={1280} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(1.5)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}} shadows>
+  <ThreeCanvas width={810} height={1440} style={{position: 'absolute', left: 0, top: 0, transform: 'scale(1.3333)', transformOrigin: '0 0', background: bg}} gl={{antialias: true}} shadows>
     <CamRig pos={cam} look={look} fov={fov} />
     {children}
     <Realism />
@@ -150,7 +152,8 @@ export const ToonyOld = ({who = 'lucia', pos = [0, 0, 0], rotY = 0, s = 1, mouth
 };
 
 /** Personaje realista (Human) con el reparto de la serie. */
-export const Toony = ({who = 'lucia', skin, ...p}) => { const c = skin ? {...CAST[who], skin} : CAST[who]; return <Human c={c} who={who} {...p} />; };
+export const Toony = ({who = 'lucia', skin, ...p}) => <Real who={who} {...p} />;
+export const ToonyHuman = ({who = 'lucia', skin, ...p}) => { const c = skin ? {...CAST[who], skin} : CAST[who]; return <Human c={c} who={who} {...p} />; };
 
 /* ---------- espacio: Tierra ---------- */
 const earthTex = () => noiseTex(1024, 512, (g, w, h) => {

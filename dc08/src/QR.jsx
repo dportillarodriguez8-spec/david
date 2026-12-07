@@ -65,7 +65,6 @@ export const Factory = () => {
   return (
     <group>
       <hemisphereLight args={['#E6F0FF', '#4A4A52', 1.0]} /><directionalLight position={[4, 8, 6]} intensity={1.4} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[40, 40]} /><meshStandardMaterial color="#6A6A72" roughness={0.9} /></mesh>
       <mesh position={[0, 0.8, 0]}><boxGeometry args={[12, 0.15, 1.4]} /><meshStandardMaterial color="#2A2A30" roughness={0.6} /></mesh>
       {[-5, -2.5, 0, 2.5, 5].map((x) => <mesh key={x} position={[x, 0.4, 0]}><boxGeometry args={[0.15, 0.8, 1.2]} /><meshStandardMaterial color="#F2A23A" /></mesh>)}
       {Array.from({length: 6}).map((_, i) => { const x = ((i * 2.2 + f * 0.03) % 13) - 6.5; return <group key={i} position={[x, 1.15, 0]}><mesh><boxGeometry args={[0.9, 0.55, 0.9]} /><meshStandardMaterial color="#B8BEC8" metalness={0.6} roughness={0.35} /></mesh><mesh position={[0, 0, 0.46]}><planeGeometry args={[0.35, 0.35]} /><meshBasicMaterial color="#FFFFFF" /></mesh>{[0, 1, 2].map((j) => <mesh key={j} position={[-0.1 + (j % 2) * 0.2, 0.1 - Math.floor(j / 2) * 0.2, 0.465]}><planeGeometry args={[0.09, 0.09]} /><meshBasicMaterial color="#15151A" /></mesh>)}</group>; })}
