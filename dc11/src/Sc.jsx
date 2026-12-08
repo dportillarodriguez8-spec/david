@@ -183,7 +183,7 @@ export const C11 = () => { const k = 11; const f = useCurrentFrame(); const L = 
 </>); };
 
 // 12. Fotos de «su vida real» + pregunta + sígueme
-const FOTOS = ['p3', 'p10', 'p2', 'p5', 'p7', 'p4', 'p9', 'p6', 'p8'];
+const FOTOS = ['p3', 'p10', 'p2', 'p5', 'p7', 'p9', 'p6', 'p8'];
 export const C12 = () => { const k = 12; const f = useCurrentFrame(); const L = H.sLen(k); const n = FOTOS.length; const per = L / n; const i = Math.min(n - 1, Math.floor(f / per)); const lf = f - i * per; return (<>
   <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
     <Img src={staticFile(`fotos/${FOTOS[i]}.jpg`)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transformOrigin: i % 2 ? '30% 0%' : '70% 0%', transform: `scale(${1.1 + lf / per * 0.08})`}} />
