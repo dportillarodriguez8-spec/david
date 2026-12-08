@@ -6,7 +6,7 @@ import {useCurrentFrame} from 'remotion';
 const wood = {color: '#6B4A30', roughness: 0.55};
 
 /** Puerta de entrada con marco; open 0–1. */
-export const Door = ({pos = [0, 0, 0], rotY = 0, open = 0}) => (
+export const Door = ({pos = [0, 0, 0], rotY = 0, open = 0, hall = true}) => (
   <group position={pos} rotation={[0, rotY, 0]}>
     <mesh position={[-0.85, 1.7, 0]} castShadow><boxGeometry args={[0.16, 3.4, 0.3]} /><meshStandardMaterial color="#EDE6DA" roughness={0.6} /></mesh>
     <mesh position={[0.85, 1.7, 0]} castShadow><boxGeometry args={[0.16, 3.4, 0.3]} /><meshStandardMaterial color="#EDE6DA" roughness={0.6} /></mesh>
@@ -16,9 +16,9 @@ export const Door = ({pos = [0, 0, 0], rotY = 0, open = 0}) => (
       {[0.95, 2.35].map((y) => <mesh key={y} position={[0.77, y, 0.055]}><boxGeometry args={[1.1, 0.9, 0.02]} /><meshStandardMaterial color="#5E4029" roughness={0.6} /></mesh>)}
       <mesh position={[1.35, 1.65, 0.09]}><sphereGeometry args={[0.06, 16, 12]} /><meshStandardMaterial color="#C9A24A" metalness={1} roughness={0.25} /></mesh>
     </group>
-    <mesh position={[0, 1.9, -2.2]}><boxGeometry args={[5, 3.8, 0.1]} /><meshStandardMaterial color="#7D7466" roughness={0.9} /></mesh>
+    {hall && <><mesh position={[0, 1.9, -2.2]}><boxGeometry args={[5, 3.8, 0.1]} /><meshStandardMaterial color="#7D7466" roughness={0.9} /></mesh>
     <mesh position={[0, 0.01, -1.1]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2, 2.2]} /><meshStandardMaterial color="#5A5048" roughness={0.9} /></mesh>
-    <pointLight position={[0, 3.2, -1.2]} intensity={2.5} distance={4} color="#FFD9A8" />
+    <pointLight position={[0, 3.2, -1.2]} intensity={2.5} distance={4} color="#FFD9A8" /></>}
     {/* pared a ambos lados */}
     {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 2.43, 1.9, -0.02]} receiveShadow><boxGeometry args={[3, 3.8, 0.2]} /><meshStandardMaterial color="#D9D2C4" roughness={0.9} /></mesh>)}
   </group>

@@ -18,6 +18,7 @@
   "happy",
   "mystery",
   "sad",
+  "sad",
   "happy"
  ],
  "sentences": [
@@ -30,8 +31,9 @@
   "Dejó de apostar y se puso a estudiar: gestión del riesgo, paciencia, y nunca arriesgar más del uno por ciento por operación.",
   "Repartía pedidos de día y estudiaba los mercados de noche. Durante años.",
   "Con veintiocho, su cuenta superó el millón. Lo primero: una casa para su madre.",
-  "Y un día, llamaron a la puerta. Era su padre… pidiéndole ayuda.",
+  "Y un día, un hombre apareció frente a su porche. Era su padre… pidiéndole ayuda.",
   "Leo le dijo: «No te guardo rencor. Pero el hombre que soy… lo construyó mi madre».",
+  "Su padre se quedó abajo, en silencio… mirando al hombre en que se había convertido su hijo.",
   "¿Tú qué habrías hecho? ¡Sígueme para más historias!"
  ],
  "groups": [
@@ -70,6 +72,9 @@
   ],
   [
    11
+  ],
+  [
+   12
   ]
  ],
  "keywords": [
@@ -106,7 +111,10 @@
   "rencor",
   "construyó",
   "sígueme",
-  "historias"
+  "historias",
+  "porche",
+  "silencio",
+  "hijo"
  ],
  "cues": [
   {
@@ -146,7 +154,7 @@
   },
   {
    "s": 9,
-   "w": "puerta",
+   "w": "porche",
    "fx": "heart",
    "g": 0.5,
    "name": "puerta9"
@@ -259,9 +267,21 @@
    "name": "rencor10"
   },
   {
-   "s": 11,
+   "s": 12,
    "w": "sígueme",
-   "name": "sigueme11"
+   "name": "sigueme12"
+  },
+  {
+   "s": 11,
+   "w": "mirando",
+   "name": "mirando11"
+  },
+  {
+   "s": 11,
+   "w": "hijo",
+   "fx": "heart",
+   "g": 0.4,
+   "name": "hijo11"
   }
  ],
  "energy": true,

@@ -50,12 +50,30 @@ export const REAL_CAST = {
   marta: {m: 'mujer', hair: '#8A5A3A'},
   lucia: {m: 'mujer', hair: '#C08050', top: '#D9507A'},
   arqueologa: {m: 'mujer', hair: '#6A4028', top: '#4A78B8'},
-  padre: {m: 'hombre', top: '#5B4A3A', hair: '#2E2018'},
-  padreViejo: {m: 'hombre', top: '#55524A', hair: '#8E8A84', flatHair: true},
-  leoNino: {m: 'hombre', top: '#6FA8DC', s: 0.6, beard: false},
-  leoTeen: {m: 'hombre', top: '#3E6E4A', s: 0.86, beard: false},
-  leoRico: {m: 'hombre', top: '#18181C'},
-  madre: {m: 'mujer', hair: '#4A2E22', top: '#8A6F9E'},
+  padre: {m: 'hombre', top: '#7A4E36', hair: '#2E2018', pants: '#2F3A55', shoes: '#3A2A20', toon: true},
+  padreViejo: {m: 'hombre', top: '#6A6658', hair: '#9A968E', flatHair: true, pants: '#4A4A50', shoes: '#3A2A20', toon: true},
+  leoNino: {m: 'hombre', hair: '#4A3020', top: '#F2A23A', s: 0.6, beard: false, pants: '#3A5A9A', shoes: '#E04A4A', toon: true},
+  leoTeen: {m: 'hombre', hair: '#4A3020', top: '#3E8E5A', s: 0.86, beard: false, pants: '#2F3A55', shoes: '#F4F4F4', toon: true},
+  leoJoven: {m: 'hombre', hair: '#4A3020', top: '#3A6EA5', pants: '#2F3A55', shoes: '#F4F4F4', toon: true},
+  leoRico: {m: 'hombre', hair: '#4A3020', top: '#22222A', pants: '#3A3A46', shoes: '#18181C', toon: true},
+  madre: {m: 'mujer', hair: '#4A2E22', top: '#C0607E', toon: true},
+};
+/* ---------- modo caricatura: sombreado por bandas y contorno negro ---------- */
+let _grad;
+const toonGrad = () => { if (_grad) return _grad; _grad = new THREE.DataTexture(new Uint8Array([95, 95, 95, 255, 175, 175, 175, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat); _grad.minFilter = _grad.magFilter = THREE.NearestFilter; _grad.needsUpdate = true; return _grad; };
+const outlineMat = (w) => { const m = new THREE.MeshBasicMaterial({color: '#1B1420', side: THREE.BackSide}); m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <skinning_vertex>', '#include <skinning_vertex>\n transformed += normalize(objectNormal) * ' + w.toFixed(4) + ';'); }; m.customProgramCacheKey = () => 'ol' + w; return m; };
+const toonify = (o, cast) => {
+  const old = o.material; const eye = /Eye|Teeth/.test(o.name);
+  const m = new THREE.MeshToonMaterial({color: old.color, map: old.map, gradientMap: toonGrad(), side: THREE.DoubleSide});
+  if (/Head|Body/.test(o.name)) m.color = new THREE.Color(cast.skinTint || '#FFE2CC').multiply(old.color);
+  if (/Outfit_Bottom/.test(o.name) && cast.pants) { m.map = null; m.color = new THREE.Color(cast.pants); }
+  if (/Footwear/.test(o.name) && cast.shoes) { m.map = null; m.color = new THREE.Color(cast.shoes); }
+  if (eye) { o.material = old; return; }
+  o.material = m;
+  if (!o.isSkinnedMesh) return;
+  const ol = new THREE.SkinnedMesh(o.geometry, outlineMat(/Hair/.test(o.name) ? 0.006 : 0.0045));
+  ol.bind(o.skeleton, o.bindMatrix); ol.morphTargetInfluences = o.morphTargetInfluences; ol.morphTargetDictionary = o.morphTargetDictionary;
+  ol.frustumCulled = false; ol.castShadow = false; o.parent.add(ol);
 };
 /* anim → [archivo, clip] */
 const ANIMS = {
@@ -94,7 +112,7 @@ export const Real = ({who = 'alex', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 0,
   const rig = useMemo(() => {
     if (!g || !A1) return null;
     const root = skClone(g.scene);
-    const bones = {}; const morphs = [];
+    const bones = {}; const morphs = []; const toonMeshes = [];
     root.traverse((o) => {
       if (o.isBone) { o.name = strip(o.name); bones[o.name] = o; }
       if (o.isMesh) {
@@ -110,8 +128,10 @@ export const Real = ({who = 'alex', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 0,
         if (cast.hair && /Hair|Beard/.test(o.name)) { if (cast.flatHair) o.material.map = null; o.material.color.set(cast.hair); }
         if (cast.beard === false && /Beard/.test(o.name)) o.visible = false;
         if (o.morphTargetDictionary) morphs.push(o);
+        if (cast.toon && !xray) toonMeshes.push(o);
       }
     });
+    toonMeshes.forEach((o) => toonify(o, cast));
     root.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(root); const hgt = box.max.y - box.min.y;
     const k = 2.7 / (hgt > 0.5 ? hgt : 1.75);

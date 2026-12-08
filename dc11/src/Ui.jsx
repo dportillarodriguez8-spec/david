@@ -99,7 +99,7 @@ export const Ticket = ({at = 0}) => {
 };
 
 /** Encuesta final: dos opciones. */
-export const Poll = ({at = 0, a, b}) => {
+export const Poll = ({at = 0, a, b, y = 250}) => {
   const f = useCurrentFrame(); if (f < at) return null;
   const card = (lbl, txt, col, d) => {
     const s = sp(f, at + d);
@@ -108,7 +108,7 @@ export const Poll = ({at = 0, a, b}) => {
       <div style={{fontSize: 54, color: INK, lineHeight: 1.05}}>{txt}</div>
     </div>;
   };
-  return <div style={{position: 'absolute', left: 90, right: 90, top: 250, zIndex: 50, fontFamily: 'Fredoka', fontWeight: 700}}>{card('A', a, '#3F7FC2', 0)}{card('B', b, '#F0457A', 8)}</div>;
+  return <div style={{position: 'absolute', left: 90, right: 90, top: y, zIndex: 50, fontFamily: 'Fredoka', fontWeight: 700}}>{card('A', a, '#3F7FC2', 0)}{card('B', b, '#F0457A', 8)}</div>;
 };
 
 /** Flecha hacia los comentarios. */
