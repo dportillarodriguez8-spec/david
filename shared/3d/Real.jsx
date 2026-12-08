@@ -50,6 +50,12 @@ export const REAL_CAST = {
   marta: {m: 'mujer', hair: '#8A5A3A'},
   lucia: {m: 'mujer', hair: '#C08050', top: '#D9507A'},
   arqueologa: {m: 'mujer', hair: '#6A4028', top: '#4A78B8'},
+  padre: {m: 'hombre', top: '#5B4A3A', hair: '#2E2018'},
+  padreViejo: {m: 'hombre', top: '#55524A', hair: '#8E8A84', flatHair: true},
+  leoNino: {m: 'hombre', top: '#6FA8DC', s: 0.6, beard: false},
+  leoTeen: {m: 'hombre', top: '#3E6E4A', s: 0.86, beard: false},
+  leoRico: {m: 'hombre', top: '#18181C'},
+  madre: {m: 'mujer', hair: '#4A2E22', top: '#8A6F9E'},
 };
 /* anim → [archivo, clip] */
 const ANIMS = {
@@ -101,7 +107,8 @@ export const Real = ({who = 'alex', pos = [0, 0, 0], rotY = 0, s = 1, mouth = 0,
         else if (!xray && cast.m === 'mujer' && /Outfit_Top/.test(o.name)) { o.material.map = null; o.material.color.set(cast.top || '#2F8F88'); o.material.roughness = 0.85; o.material.metalness = 0; }
         else if (!xray && cast.m === 'mujer' && /Outfit_Bottom/.test(o.name)) { o.material.map = null; o.material.color.set('#2E3A55'); o.material.roughness = 0.9; o.material.metalness = 0; }
         else if (!xray && cast.top && /Outfit_Top/.test(o.name)) o.material.color.set(cast.top);
-        if (cast.hair && /Hair|Beard/.test(o.name)) o.material.color.set(cast.hair);
+        if (cast.hair && /Hair|Beard/.test(o.name)) { if (cast.flatHair) o.material.map = null; o.material.color.set(cast.hair); }
+        if (cast.beard === false && /Beard/.test(o.name)) o.visible = false;
         if (o.morphTargetDictionary) morphs.push(o);
       }
     });

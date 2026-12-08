@@ -1,0 +1,269 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+24%",
+ "pitch": "+2Hz",
+ "gap": 0.08,
+ "group_gap": 0.02,
+ "tail": 1.8,
+ "scene_whoosh": false,
+ "moods": [
+  "sad",
+  "sad",
+  "sad",
+  "mystery",
+  "epic",
+  "mystery",
+  "epic",
+  "epic",
+  "happy",
+  "mystery",
+  "sad",
+  "happy"
+ ],
+ "sentences": [
+  "Su padre lo abandonó con ocho años… y veinte años después, llamó a su puerta pidiendo dinero.",
+  "Una noche, su padre hizo la maleta, dijo «vuelvo pronto»… y nunca volvió.",
+  "Su madre tenía dos trabajos para pagar el alquiler, y Leo creció viendo facturas sobre la mesa.",
+  "A los diecisiete, con un móvil viejo, descubrió la bolsa: velas verdes, velas rojas… y se obsesionó.",
+  "Su primera operación salió bien. La segunda, también. En la tercera… lo perdió todo.",
+  "Y aprendió lo que nadie cuenta: la mayoría de los que empiezan en el trading pierden dinero.",
+  "Dejó de apostar y se puso a estudiar: gestión del riesgo, paciencia, y nunca arriesgar más del uno por ciento por operación.",
+  "Repartía pedidos de día y estudiaba los mercados de noche. Durante años.",
+  "Con veintiocho, su cuenta superó el millón. Lo primero: una casa para su madre.",
+  "Y un día, llamaron a la puerta. Era su padre… pidiéndole ayuda.",
+  "Leo le dijo: «No te guardo rencor. Pero el hombre que soy… lo construyó mi madre».",
+  "¿Tú qué habrías hecho? ¡Sígueme para más historias!"
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "padre",
+  "abandonó",
+  "puerta",
+  "dinero",
+  "leo",
+  "maleta",
+  "pronto",
+  "volvió",
+  "madre",
+  "alquiler",
+  "facturas",
+  "bolsa",
+  "verdes",
+  "rojas",
+  "obsesionó",
+  "bien",
+  "también",
+  "todo",
+  "verdad",
+  "pierde",
+  "estudiar",
+  "riesgo",
+  "paciencia",
+  "uno",
+  "día",
+  "noche",
+  "años",
+  "millón",
+  "casa",
+  "ayuda",
+  "rencor",
+  "construyó",
+  "sígueme",
+  "historias"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "puerta",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "puerta0"
+  },
+  {
+   "s": 1,
+   "w": "volvió",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "volvio1"
+  },
+  {
+   "s": 3,
+   "w": "bolsa",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "bolsa3"
+  },
+  {
+   "s": 4,
+   "w": "todo",
+   "fx": "wrong",
+   "g": 0.4,
+   "name": "todo4"
+  },
+  {
+   "s": 8,
+   "w": "millón",
+   "fx": "ding",
+   "g": 0.4,
+   "name": "millon8"
+  },
+  {
+   "s": 9,
+   "w": "puerta",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "puerta9"
+  },
+  {
+   "s": 10,
+   "w": "madre",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "madre10"
+  },
+  {
+   "s": 0,
+   "w": "veinte",
+   "name": "veinte0"
+  },
+  {
+   "s": 1,
+   "w": "maleta",
+   "name": "maleta1"
+  },
+  {
+   "s": 1,
+   "w": "pronto",
+   "name": "pronto1"
+  },
+  {
+   "s": 2,
+   "w": "facturas",
+   "name": "facturas2"
+  },
+  {
+   "s": 3,
+   "w": "diecisiete",
+   "name": "diecisiete3"
+  },
+  {
+   "s": 3,
+   "w": "verdes",
+   "name": "verdes3"
+  },
+  {
+   "s": 3,
+   "w": "rojas",
+   "name": "rojas3"
+  },
+  {
+   "s": 4,
+   "w": "bien",
+   "name": "bien4"
+  },
+  {
+   "s": 4,
+   "w": "también",
+   "name": "tambien4"
+  },
+  {
+   "s": 4,
+   "w": "tercera",
+   "name": "tercera4"
+  },
+  {
+   "s": 5,
+   "w": "mayoría",
+   "name": "mayoria5"
+  },
+  {
+   "s": 6,
+   "w": "estudiar",
+   "name": "estudiar6"
+  },
+  {
+   "s": 6,
+   "w": "uno",
+   "name": "uno6"
+  },
+  {
+   "s": 7,
+   "w": "noche",
+   "name": "noche7"
+  },
+  {
+   "s": 7,
+   "w": "años",
+   "name": "anos7"
+  },
+  {
+   "s": 8,
+   "w": "veintiocho",
+   "name": "veintiocho8"
+  },
+  {
+   "s": 8,
+   "w": "casa",
+   "name": "casa8"
+  },
+  {
+   "s": 9,
+   "w": "padre",
+   "name": "padre9"
+  },
+  {
+   "s": 9,
+   "w": "ayuda",
+   "name": "ayuda9"
+  },
+  {
+   "s": 10,
+   "w": "rencor",
+   "name": "rencor10"
+  },
+  {
+   "s": 11,
+   "w": "sígueme",
+   "name": "sigueme11"
+  }
+ ],
+ "energy": true,
+ "volume": "+10%"
+}

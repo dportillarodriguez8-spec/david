@@ -1,0 +1,184 @@
+import React from 'react';
+import {useCurrentFrame} from 'remotion';
+import TL from './timeline.json';
+import {makeHelpers} from '../../shared/src/helpers';
+import {Pop, Poll} from './Ui';
+import {Flash} from './Kit';
+import {Stage, Toony} from '../../shared/3d/World';
+import {lerp, L3} from '../../shared/3d/kit';
+import {Apartment, Place, ShadowFloor} from '../../shared/3d/Real';
+import {Door, Suitcase, Table, Laptop, Monitors, Books, Parcel, Key, LiveChart, Balance, People, Tag, Memory} from './Story';
+
+const H = makeHelpers(TL);
+const ev = (k, n) => H.ev(k, n);
+const mo = (k, f) => Math.min(1, H.mouth(k, f) * 1.3);
+const BG = '#14121C';
+const PI = Math.PI;
+/** Piso de noche: misma casa, luz baja y fría. */
+const NightFlat = ({rot = 0.6}) => (<>
+  <Place hdr="lebombo_1k.hdr" rot={rot} blur={0.12} bg={0.18} light={0.28} /><ShadowFloor op={0.5} />
+  <directionalLight position={[-3, 6, 3]} intensity={0.55} color="#9DB4FF" />
+</>);
+
+// 0. Gancho: 20 años después, su padre llama a la puerta
+export const C0 = () => { const k = 0; const f = useCurrentFrame(); const L = H.sLen(k); const p = ev(k, 'puerta0'); return (<>
+  <Stage cam={L3(f, 0, L, [0.9, 2.5, 2.6], [0.55, 2.35, 1.2])} look={[0, 2.1, -2.6]} fov={42} bg={BG}>
+    <Apartment rot={2.2} bg={0.7} />
+    <Door pos={[0, 0, -2]} open={lerp(f, 4, 22, 0, 1)} />
+    <Toony who="padreViejo" pos={[0, 0, -3.1]} eyes="open" brows={-0.8} arms={[12, 12]} mouth={f > p ? 0.25 * Math.abs(Math.sin(f / 3)) : 0} speed={0.6} />
+    <Toony who="leoRico" pos={[0.15, 0, 0]} rotY={PI} arms={[10, 10]} />
+  </Stage>
+  <Memory amt={0.4} />
+  <Pop text="20 AÑOS DESPUÉS…" at={ev(k, 'veinte0') - 4} y={190} size={96} color="#FFD43B" />
+  <Pop text="ABANDONADO A LOS 8" at={6} y={330} size={64} color="#fff" rot={2} />
+</>); };
+
+// 1. La noche que se fue: «vuelvo pronto»
+export const C1 = () => { const k = 1; const f = useCurrentFrame(); const L = H.sLen(k); const v = ev(k, 'volvio1'); const z = lerp(f, 0, L - 4, 0.2, -2.6); return (<>
+  <Stage cam={L3(f, 0, L, [-0.9, 2.0, 3.2], [-0.7, 1.9, 2.7])} look={[-0.25, 1.6, -1.4]} fov={46} bg={BG}>
+    <NightFlat rot={2.2} />
+    <Door pos={[0, 0, -2]} open={lerp(f, 0, 12, 0.3, 1) * (f > v ? lerp(f, v, v + 6, 1, 0) : 1)} />
+    <Toony who="padre" pos={[-0.25, 0, z]} rotY={PI} anim="walk" arms={[10, 10]} />
+    <Suitcase pos={[0.22, 0, z + 0.05]} rotY={PI} />
+    <Toony who="leoNino" pos={[-0.85, 0, 1.3]} rotY={PI + 0.25} eyes={f > v ? 'closed' : 'wide'} brows={-0.8} anim={f > v ? 'cry' : 'idle'} />
+  </Stage>
+  <Memory amt={0.7} />
+  {f > v && f < v + 4 && <Flash color="#000" />}
+  <Pop text="«VUELVO PRONTO»" at={ev(k, 'pronto1') - 6} y={200} size={100} color="#fff" />
+  <Pop text="NUNCA VOLVIÓ" at={v} y={330} size={110} color="#FF5A5A" rot={3} />
+</>); };
+
+// 2. Su madre, dos trabajos y las facturas
+export const C2 = () => { const k = 2; const f = useCurrentFrame(); const L = H.sLen(k); const fa = ev(k, 'facturas2'); return (<>
+  <Stage cam={f < fa ? L3(f, 0, fa, [0.4, 2.5, 4.2], [0.2, 2.4, 3.6]) : L3(f, fa, L, [0.9, 3.0, 2.6], [0.6, 2.9, 2.1])} look={f < fa ? [0, 1.9, -0.3] : [-0.1, 1.5, -0.3]} fov={44} bg={BG}>
+    <NightFlat rot={1.0} />
+    <Table pos={[0, 0, 0.1]} bills={f < fa ? 5 : 11} lamp />
+    <Toony who="madre" pos={[-0.3, 0, -0.75]} eyes="closed" brows={-0.8} anim="cry" speed={0.5} />
+    <Toony who="leoNino" pos={[1.45, 0, 0.6]} rotY={-1.9} brows={-0.6} />
+  </Stage>
+  <Memory amt={0.6} />
+  <Pop text="2 TRABAJOS" at={10} y={190} size={110} color="#FFD43B" />
+  <Pop text="FACTURAS" at={fa} y={330} size={100} color="#FF5A5A" rot={3} />
+</>); };
+
+// 3. A los 17, un móvil viejo y la bolsa
+export const C3 = () => { const k = 3; const f = useCurrentFrame(); const L = H.sLen(k); const b = ev(k, 'bolsa3'); return (<>
+  <Stage cam={L3(f, 0, L, [0.8, 2.4, 3.2], [0.4, 2.3, 2.6])} look={[0, 2.25, 0]} fov={44} bg={BG}>
+    <NightFlat rot={3.6} />
+    <Toony who="leoTeen" pos={[0, 0, 0]} rotY={0.25} phone arms={[10, 75]} eyes={f > b ? 'wide' : 'open'} look={-0.2} />
+    <pointLight position={[0.1, 2.1, 0.6]} intensity={2.2} distance={1.6} color="#8FC0FF" />
+  </Stage>
+  <LiveChart at={b - 4} y={1370} h={420} />
+  <Pop text="17 AÑOS" at={ev(k, 'diecisiete3') - 4} y={170} size={90} color="#FFD43B" rot={-3} />
+  <Pop text="VELAS VERDES" at={ev(k, 'verdes3')} y={300} size={70} color="#26C281" rot={0} />
+  <Pop text="VELAS ROJAS" at={ev(k, 'rojas3')} y={390} size={70} color="#EF4B5A" rot={0} />
+</>); };
+
+// 4. Gana, gana… y lo pierde todo
+export const C4 = () => { const k = 4; const f = useCurrentFrame(); const L = H.sLen(k); const b = ev(k, 'bien4'), t = ev(k, 'tambien4'), d = ev(k, 'todo4'); const lose = f >= d; return (<>
+  <Stage cam={lose ? L3(f, d, L, [0.2, 2.4, 2.3], [0.1, 2.38, 1.8]) : L3(f, 0, d, [0.9, 2.4, 3.3], [0.6, 2.35, 2.7])} look={[0, 2.25, 0]} fov={44} bg={BG}>
+    <NightFlat rot={3.6} />
+    <Toony who="leoTeen" pos={[0, 0, 0]} rotY={0.2} phone={!lose} arms={lose ? [10, 10] : [10, 75]} anim={lose ? 'scared' : f > b ? 'laugh' : 'idle'} eyes={lose ? 'wide' : f > b ? 'happy' : 'open'} brows={lose ? -0.9 : 0} />
+    <pointLight position={[0.1, 2.1, 0.6]} intensity={lose ? 0.6 : 2.2} distance={1.6} color={lose ? '#FF6060' : '#8FC0FF'} />
+  </Stage>
+  <LiveChart at={0} y={1370} h={420} crash={d} />
+  <Balance at={2} y={170} value={f < b ? '500 €' : f < t ? '620 €' : f < d ? '930 €' : '0 €'} color={lose ? '#EF4B5A' : '#26C281'} label="SU CUENTA" />
+  {lose && f < d + 5 && <Flash color="#FF3030" />}
+  <Pop text="¡LO PERDIÓ TODO!" at={d + 2} y={380} size={92} color="#FF5A5A" rot={0} />
+</>); };
+
+// 5. La verdad: la mayoría pierde dinero
+export const C5 = () => { const k = 5; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
+  <Stage cam={L3(f, 0, L, [0, 2.2, 3.0], [0, 2.15, 2.6])} look={[0, 1.95, -0.6]} fov={46} bg={BG}>
+    <NightFlat rot={3.6} />
+    <Toony who="leoTeen" pos={[0, 0, -0.6]} rotY={0} anim="cry" eyes="closed" speed={0.6} />
+  </Stage>
+  <Memory amt={0.75} />
+  <People at={ev(k, 'mayoria5') - 14} n={8} y={150} />
+  <Pop text="LA MAYORÍA PIERDE" at={ev(k, 'mayoria5') + 10} y={1440} size={96} color="#FF5A5A" rot={-3} />
+  <Tag text="ESMA: 74–89 % de cuentas minoristas de CFD pierden dinero" at={ev(k, 'mayoria5') + 10} y={1660} />
+</>); };
+
+// 6. Estudiar: riesgo, paciencia, 1 %
+export const C6 = () => { const k = 6; const f = useCurrentFrame(); const L = H.sLen(k); const e = ev(k, 'estudiar6'), u = ev(k, 'uno6'); return (<>
+  <Stage cam={L3(f, 0, L, [1.5, 2.9, 3.6], [1.0, 2.7, 3.0])} look={[0, 2.0, -0.5]} fov={44} bg={BG}>
+    <NightFlat rot={4.4} />
+    <Table pos={[0, 0, 0]} lamp />
+    <Laptop pos={[0.1, 1.16, 0.15]} rotY={PI} trend={0.6} />
+    <Books pos={[-0.75, 1.16, 0.1]} n={5} />
+    <Books pos={[-0.35, 1.16, 0.3]} n={2} />
+    <Toony who="alex" pos={[0.1, 0, -0.95]} rotY={0} look={Math.sin(f / 25) * 0.15} eyes="open" brows={0.4} />
+  </Stage>
+  <Pop text="GESTIÓN DEL RIESGO" at={e + 14} y={180} size={84} color="#FFD43B" />
+  <Pop text="PACIENCIA" at={e + 40} y={300} size={84} color="#5EC8F2" rot={3} />
+  <Pop text="MÁX. 1 % POR OPERACIÓN" at={u} y={1520} size={72} color="#fff" rot={0} />
+  <Tag text="Historia inspiradora · no es consejo financiero" at={4} y={1660} />
+</>); };
+
+// 7. Repartidor de día, mercados de noche
+export const C7 = () => { const k = 7; const f = useCurrentFrame(); const L = H.sLen(k); const n = ev(k, 'noche7'); const day = f < n; const x = lerp(f, 0, n, -1.6, 1.4); return (<>
+  {day ? <Stage cam={[x + 1.4, 2.2, 4.2]} look={[x, 1.6, 0]} fov={44} bg={BG}>
+    <Place hdr="potsdamer_platz_1k.hdr" rot={1.2} blur={0.06} bg={1} light={1} /><ShadowFloor op={0.4} /><directionalLight position={[4, 8, 5]} intensity={1.2} color="#FFF2DE" />
+    <Toony who="alex" pos={[x, 0, 0]} rotY={PI / 2} anim="walk" arms={[60, 60]} />
+    <Parcel pos={[x + 0.45, 1.55, 0]} />
+  </Stage> : <Stage cam={L3(f, n, L, [0.9, 2.6, 3.0], [0.5, 2.5, 2.5])} look={[0, 2.05, -0.6]} fov={44} bg={BG}>
+    <NightFlat rot={4.4} />
+    <Table pos={[0, 0, 0]} lamp />
+    <Laptop pos={[0.1, 1.16, 0.15]} rotY={PI} trend={1} />
+    <Books pos={[-0.75, 1.16, 0.1]} n={6} />
+    <Toony who="alex" pos={[0.1, 0, -0.95]} eyes="open" brows={0.5} speed={0.7} />
+  </Stage>}
+  <Pop text={day ? 'DE DÍA: REPARTIDOR' : 'DE NOCHE: MERCADOS'} at={day ? 4 : n} y={190} size={84} color={day ? '#F2A23A' : '#5EC8F2'} />
+  {!day && <Pop text={`AÑO ${Math.min(7, 1 + Math.floor((f - n) / 6))}…`} at={ev(k, 'anos7') - 10} y={1520} size={100} color="#fff" rot={0} />}
+</>); };
+
+// 8. El millón… y una casa para su madre
+export const C8 = () => { const k = 8; const f = useCurrentFrame(); const L = H.sLen(k); const m = ev(k, 'millon8'), c = ev(k, 'casa8'); const home = f >= c; const val = Math.round(lerp(f, 0, m, 12000, 1000000)); return (<>
+  {!home ? <Stage cam={L3(f, 0, c, [0.9, 2.5, 4.4], [0.5, 2.4, 3.6])} look={[0, 2.0, 0]} fov={44} bg={BG}>
+    <Apartment rot={4.4} bg={0.55} light={0.7} />
+    <Table pos={[0, 0, -0.1]} />
+    <Monitors pos={[0, 1.16, -0.4]} />
+    <Toony who="leoRico" pos={[0.1, 0, 0.75]} rotY={f > m ? 0.3 : PI} eyes={f > m ? 'happy' : 'open'} arms={f > m ? [150, 150] : [10, 10]} />
+  </Stage> : <Stage cam={L3(f, c, L, [0.2, 2.3, 4.6], [0.1, 2.2, 3.6])} look={[0, 1.9, 0]} fov={44} bg={BG}>
+    <Place hdr="rooitou_park_1k.hdr" rot={0.4} blur={0.06} bg={0.95} light={1} /><ShadowFloor op={0.4} /><directionalLight position={[4, 8, 5]} intensity={1.2} color="#FFF2DE" />
+    <Toony who="madre" pos={[-0.6, 0, 0]} rotY={0.3} anim="laugh" eyes="happy" />
+    <Toony who="leoRico" pos={[0.65, 0, 0]} rotY={-0.35} eyes="happy" arms={[10, 70]} />
+    <Key pos={[0.1, 2.0, 0.6]} spin={f / 6} />
+  </Stage>}
+  <Balance at={2} y={190} value={`${val.toLocaleString('es-ES')} €`} label="SU CUENTA" />
+  {f > m && f < m + 5 && <Flash color="#FFE9A0" />}
+  {home && <Pop text="UNA CASA PARA MAMÁ 🏡" at={c} y={1520} size={78} color="#FFD43B" rot={0} />}
+</>); };
+
+// 9. Alguien llama a la puerta: su padre
+export const C9 = () => { const k = 9; const f = useCurrentFrame(); const L = H.sLen(k); const p = ev(k, 'padre9'), a = ev(k, 'ayuda9'); return (<>
+  <Stage cam={f < p ? L3(f, 0, p, [1.1, 2.4, 2.8], [0.8, 2.4, 2.0]) : L3(f, p, L, [0.5, 2.45, 0.6], [0.4, 2.4, 0.2])} look={[0, 2.2, -3.1]} fov={f < p ? 44 : 36} bg={BG}>
+    <Apartment rot={2.2} bg={0.7} />
+    <Door pos={[0, 0, -2]} open={lerp(f, 12, 30, 0, 1)} />
+    <Toony who="padreViejo" pos={[0, 0, -3.1]} brows={-0.9} eyes="open" mouth={f > a - 4 && f < a + 20 ? 0.4 * Math.abs(Math.sin(f / 2.5)) : 0} arms={f > a ? [12, 40] : [12, 12]} speed={0.6} />
+    <Toony who="leoRico" pos={[0.2, 0, 0]} rotY={PI} arms={[10, 10]} />
+  </Stage>
+  <Pop text="PAPÁ…" at={p} y={190} size={120} color="#fff" />
+  <Pop text="PIDE AYUDA" at={a} y={330} size={96} color="#FFD43B" rot={3} />
+</>); };
+
+// 10. «No te guardo rencor… lo construyó mi madre»
+export const C10 = () => { const k = 10; const f = useCurrentFrame(); const L = H.sLen(k); const r = ev(k, 'rencor10'), m = ev(k, 'madre10'); const wide = f >= m - 12; return (<>
+  <Stage cam={wide ? L3(f, m - 12, L, [0.3, 2.3, 4.4], [0.2, 2.25, 3.6]) : L3(f, 0, m, [0.4, 2.4, 2.5], [0.3, 2.38, 2.0])} look={[0.2, wide ? 2.05 : 2.25, 0]} fov={wide ? 44 : 40} bg={BG}>
+    <Apartment rot={0.6} bg={0.75} />
+    <Toony who="leoRico" pos={[0.25, 0, 0]} rotY={-0.1} mouth={mo(k, f)} eyes="open" brows={0.2} speed={0.8} />
+    {wide && <Toony who="madre" pos={[-0.85, 0, -0.3]} rotY={0.35} eyes="happy" />}
+  </Stage>
+  <Pop text="SIN RENCOR" at={r} y={190} size={110} color="#5EC8F2" />
+  <Pop text="«LO CONSTRUYÓ MI MADRE»" at={m} y={330} size={74} color="#F48FA0" rot={2} />
+</>); };
+
+// 11. ¿Tú qué habrías hecho? + sígueme
+export const C11 = () => { const k = 11; const f = useCurrentFrame(); const L = H.sLen(k); return (<>
+  <Stage cam={L3(f, 0, L, [0.2, 2.3, 3.4], [0.1, 2.28, 2.9])} look={[0, 2.25, 0]} fov={44} bg={BG}>
+    <Apartment rot={0.6} bg={0.75} />
+    <Toony who="leoRico" pos={[0, 0, 0]} mouth={mo(k, f)} eyes="happy" arms={f > ev(k, 'sigueme11') ? [10, 150 + Math.sin(f / 3) * 15] : [10, 10]} />
+  </Stage>
+  <Poll at={4} a="LE AYUDO" b="CIERRO LA PUERTA" />
+  <Pop text="¡SÍGUEME!" at={ev(k, 'sigueme11')} y={1540} size={120} color="#FFD43B" rot={0} />
+</>); };
