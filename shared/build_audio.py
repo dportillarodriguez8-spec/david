@@ -230,7 +230,36 @@ for c in cfg.get("cues", []):
 add(sfx, boom(), 0.0, 0.45); add(sfx, pop(), 0.05, 0.35)
 if cfg.get("scene_whoosh", True):
     for k in range(1, len(scenes)): add(sfx, whoosh(), scenes[k]["start"]-0.15, 0.42)
-mix = voice*1.0 + music*0.9 + sfx*0.8
+# ---- «edit» final opcional: beat fuerte tras una frase (cfg["edit"] = {"after": i, "lead": s, "bpm": n}) ----
+EDIT = None; editbuf = np.zeros(N, np.float32)
+if cfg.get("edit"):
+    ec = cfg["edit"]; E0 = round(sent[ec["after"]]["end"] + ec.get("lead", 0.45), 3); bt = 60/ec.get("bpm", 150)
+    EDIT = {"start": E0, "bpm": ec.get("bpm", 150)}
+    fi = int(E0*SR); fd = int(0.25*SR); music[fi-fd:fi] *= np.linspace(1, 0, fd); music[fi:] = 0
+    def k808(f0=43, d=1.0):
+        n = int(d*SR); tt = np.arange(n)/SR
+        x = np.sin(2*np.pi*np.cumsum(f0+120*np.exp(-tt*28))/SR)*np.exp(-tt*2.6)
+        return np.tanh(x*2.2)*0.8
+    def snare():
+        n = int(0.25*SR); x = rng.standard_normal(n); tt = np.arange(n)/SR
+        return (x-lp(x,1200))*np.exp(-tt*16)*0.8 + np.sin(2*np.pi*190*tt)*np.exp(-tt*25)*0.6
+    def bell(f, d=0.22):
+        n = int(d*SR); tt = np.arange(n)/SR
+        x = np.sign(np.sin(2*np.pi*f*tt))*0.5 + np.sign(np.sin(2*np.pi*f*1.48*tt))*0.35
+        return lp(x.astype(np.float32), 3000)*np.exp(-tt*14)
+    mel = [63, 63, 66, 63, 70, 68, 66, 63]; bass = [27, 27, 30, 25]
+    add(editbuf, boom(), E0, 1.0); add(editbuf, whoosh(0.5), E0-0.5, 0.8)
+    nb = int((TOTAL - E0)/bt)
+    for q in range(nb):
+        t0 = E0 + q*bt; bar_i = q//4
+        if q % 4 in (0,) or (q % 8 == 6): add(editbuf, k808(note(bass[bar_i % 4]), 0.9), t0, 0.85)
+        if q % 4 in (1, 3): add(editbuf, snare(), t0, 0.5)
+        for h in range(2 if q % 8 != 7 else 4):
+            add(editbuf, hat, t0 + h*bt/(2 if q % 8 != 7 else 4), 0.22)
+        for j in range(2): add(editbuf, bell(note(mel[(q*2+j) % 8]+12)), t0 + j*bt/2, 0.16)
+    fo2 = int(1.2*SR); editbuf[-fo2:] *= np.linspace(1, 0, fo2)
+if EDIT: editbuf *= (1-0.45*np.clip(m,0,1)).astype(np.float32)
+mix = voice*1.0 + music*0.9 + sfx*0.8 + editbuf*0.75
 mix = mix/np.max(np.abs(mix))*0.95
 tmp = f"{proj}/mix.f32"; np.stack([mix,mix],1).astype(np.float32).tofile(tmp)
 subprocess.run(["ffmpeg","-y","-v","error","-f","f32le","-ar",str(SR),"-ac","2","-i",tmp,"-af","loudnorm=I=-14:TP=-1.5:LRA=11","-ar",str(SR),"-c:a","pcm_s16le",f"{proj}/public/audio.wav"],check=True)
@@ -238,6 +267,9 @@ os.remove(tmp)
 nf = int(np.ceil(TOTAL*FPS)); spf = SR//FPS
 mouth = np.array([float(np.sqrt(np.mean(voice[f*spf:(f+1)*spf]**2))) if f*spf < N else 0 for f in range(nf)])
 mouth = np.clip(mouth/np.percentile(mouth[mouth>0.005],90),0,1)
+if EDIT:
+    gi = next(k for k, g in enumerate(groups) if cfg["edit"]["after"] in g)
+    scenes[gi]["end"] = EDIT["start"]; scenes[gi+1]["start"] = EDIT["start"]
 json.dump({"fps":FPS,"total":TOTAL,"frames":nf,"sentences":sent,"scenes":scenes,"ev":ev,"keywords":cfg.get("keywords",[]),
-           "mouth":[round(float(x),2) for x in mouth]}, open(f"{proj}/src/timeline.json","w"), ensure_ascii=False)
+           "edit":EDIT,"mouth":[round(float(x),2) for x in mouth]}, open(f"{proj}/src/timeline.json","w"), ensure_ascii=False)
 print(proj, "TOTAL", TOTAL, [(round(s["start"],1), round(s["end"],1)) for s in scenes])

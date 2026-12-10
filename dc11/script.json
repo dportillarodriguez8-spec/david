@@ -4,7 +4,7 @@
  "pitch": "+2Hz",
  "gap": 0.08,
  "group_gap": 0.02,
- "tail": 1.8,
+ "tail": 1.6,
  "scene_whoosh": false,
  "moods": [
   "sad",
@@ -285,5 +285,13 @@
   }
  ],
  "energy": true,
- "volume": "+10%"
+ "volume": "+10%",
+ "edit": {
+  "after": 11,
+  "lead": 0.45,
+  "bpm": 150
+ },
+ "pause_after": {
+  "11": 5.9
+ }
 }

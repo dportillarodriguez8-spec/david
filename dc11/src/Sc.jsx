@@ -4,7 +4,7 @@ import TL from './timeline.json';
 import {makeHelpers} from '../../shared/src/helpers';
 import {Pop, Poll} from './Ui';
 import {Flash} from './Kit';
-import {Toony} from '../../shared/3d/World';
+import {Simple as Toony} from './Simple';
 import {lerp, L3} from '../../shared/3d/kit';
 import {Door, Suitcase, Table, Laptop, Monitors, Books, Parcel, Key, LiveChart, Balance, People, Tag, Memory} from './Story';
 import {TStage as Stage, Room, Street, House, Outside, DayLight, NightLight} from './Sets';
@@ -23,7 +23,7 @@ export const C0 = () => { const k = 0; const f = useCurrentFrame(); const L = H.
     <DayLight k={0.9} /><Outside /><InFloor />
     <Door pos={[0, 0, -2]} open={lerp(f, 4, 22, 0, 1)} hall={false} />
     <Toony who="padreViejo" pos={[0, 0, -3.1]} eyes="open" brows={-0.8} arms={[12, 12]} mouth={f > p ? 0.25 * Math.abs(Math.sin(f / 3)) : 0} speed={0.6} />
-    <Toony who="leoRico" pos={[0.15, 0, 0]} rotY={PI} arms={[10, 10]} />
+    <Toony who="leoRico" pos={[-0.42, 0, 0]} rotY={PI} arms={[10, 10]} />
   </Stage>
   <Pop text="20 AÑOS DESPUÉS…" at={ev(k, 'veinte0') - 4} y={190} size={96} color="#FFD43B" />
   <Pop text="ABANDONADO A LOS 8" at={6} y={330} size={64} color="#fff" rot={2} />
@@ -149,7 +149,7 @@ export const C8 = () => { const k = 8; const f = useCurrentFrame(); const L = H.
 
 // 9. Un hombre aparece frente al porche: su padre
 export const C9 = () => { const k = 9; const f = useCurrentFrame(); const L = H.sLen(k); const p = ev(k, 'padre9'), a = ev(k, 'ayuda9'); const z = lerp(f, 0, p, 6.0, 2.4); return (<>
-  <Stage cam={f < p ? L3(f, 0, p, [1.6, 2.7, 8.2], [1.3, 2.6, 7.4]) : L3(f, p, L, [0.35, 2.85, 0.5], [0.3, 2.8, 0.9])} look={f < p ? [0, 2.0, 1.2] : [-0.45, 2.3, 2.4]} fov={f < p ? 44 : 38} bg={BG}>
+  <Stage cam={f < p ? L3(f, 0, p, [1.6, 2.7, 8.2], [1.3, 2.6, 7.4]) : L3(f, p, L, [0.35, 2.85, 0.5], [0.3, 2.8, 0.9])} look={f < p ? [0, 2.0, 1.2] : [-0.45, 2.3, 2.4]} fov={f < p ? 44 : 56} bg={BG}>
     <House doorOpen={lerp(f, 0, 14, 0, 1)} />
     <Toony who="leoRico" pos={[0.3, 0.45, -0.5]} rotY={0} eyes={f > p ? 'wide' : 'open'} arms={[10, 10]} />
     <Toony who="padreViejo" pos={[-0.45, 0, z]} rotY={PI} anim={f < p ? 'walk' : undefined} brows={-0.9} eyes="open" mouth={f > a - 4 && f < a + 20 ? 0.4 * Math.abs(Math.sin(f / 2.5)) : 0} arms={f > a ? [12, 40] : [12, 12]} speed={0.6} />
@@ -172,7 +172,7 @@ export const C10 = () => { const k = 10; const f = useCurrentFrame(); const L = 
 
 // 11. El padre se queda abajo, mirando a su hijo en el porche
 export const C11 = () => { const k = 11; const f = useCurrentFrame(); const L = H.sLen(k); const mi = ev(k, 'mirando11'); const close = f >= mi; return (<>
-  <Stage cam={close ? L3(f, mi, L, [-1.15, 2.85, 4.5], [-1.0, 2.8, 4.0]) : L3(f, 0, mi, [-1.6, 2.4, 7.4], [-1.2, 2.5, 6.0])} look={close ? [0.1, 2.5, -0.4] : [0, 2.1, 0.4]} fov={close ? 38 : 44} bg={BG}>
+  <Stage cam={close ? L3(f, mi, L, [-1.7, 3.6, 5.6], [-1.55, 3.5, 5.1]) : L3(f, 0, mi, [-1.6, 2.4, 7.4], [-1.2, 2.5, 6.0])} look={close ? [0.1, 2.6, -0.4] : [0, 2.1, 0.4]} fov={close ? 38 : 44} bg={BG}>
     <House doorOpen={1} night />
     <Toony who="leoRico" pos={[0.3, 0.45, -0.5]} rotY={-0.15} eyes="open" brows={-0.2} />
     <Toony who="madre" pos={[-0.55, 0.45, -0.75]} rotY={0.25} eyes="open" />
@@ -182,16 +182,56 @@ export const C11 = () => { const k = 11; const f = useCurrentFrame(); const L = 
   <Pop text="SE QUEDÓ MIRANDO…" at={mi} y={190} size={84} color="#fff" />
 </>); };
 
-// 12. Fotos de «su vida real» + pregunta + sígueme
-const FOTOS = ['p3', 'p10', 'p2', 'p5', 'p7', 'p9', 'p6', 'p8'];
-export const C12 = () => { const k = 12; const f = useCurrentFrame(); const L = H.sLen(k); const n = FOTOS.length; const per = L / n; const i = Math.min(n - 1, Math.floor(f / per)); const lf = f - i * per; return (<>
-  <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
-    <Img src={staticFile(`fotos/${FOTOS[i]}.jpg`)} style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', transformOrigin: i % 2 ? '30% 0%' : '70% 0%', transform: `scale(${1.1 + lf / per * 0.08})`}} />
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.55) 100%)'}} />
-    {lf < 3 && <AbsoluteFill style={{background: '#fff', opacity: 1 - lf / 3}} />}
-  </AbsoluteFill>
-  <Pop text="LEO HOY 📸" at={0} y={170} size={92} color="#FFD43B" rot={-2} />
-  <Poll at={8} a="LE AYUDO" b="CIERRO LA PUERTA" y={300} />
+// 12. «Edit» final: cortes al ritmo del beat (150 BPM = 12 fotogramas por golpe) + pregunta + sígueme
+const BT = 12;
+const SHOTS = [
+  ['p11', 12, 'LEO HOY'], ['p13', 12], ['p10', 6], ['p15', 6],
+  ['p3', 12, 'DISCIPLINA'], ['p14', 12], ['p2', 6], ['p9', 6],
+  ['p1', 12, 'PACIENCIA'], ['p16', 12], ['p7', 6], ['p5', 6],
+  ['p6', 12, 'LIBERTAD'], ['p8', 12], ['COUNT', 36],
+];
+const LOOP = ['p14', 'p16', 'p13', 'p11', 'p10', 'p6', 'p3', 'p8'];
+const shotAt = (f) => {
+  let t = 0;
+  for (let i = 0; i < SHOTS.length; i++) { const [img, d, txt] = SHOTS[i]; if (f < t + d) return {i, img, d, txt, lf: f - t}; t += d; }
+  const j = Math.floor((f - t) / (BT * 2)); return {i: SHOTS.length + j, img: LOOP[j % LOOP.length], d: BT * 2, lf: (f - t) % (BT * 2), calm: true};
+};
+const rnd = (n) => { const x = Math.sin(n * 91.7) * 43758.5; return x - Math.floor(x); };
+const Photo = ({img, lf, d, i, calm}) => {
+  const k = Math.exp(-lf / (calm ? 6 : 3));
+  const sc = 1.13 + (calm ? 0.12 : 0.28) * k + (lf / d) * 0.06;
+  const rot = (i % 2 ? 1 : -1) * 2.2 * k;
+  const sh = lf < 4 && !calm ? (rnd(i * 7 + lf) - 0.5) * 40 : 0, sv = lf < 4 && !calm ? (rnd(i * 13 + lf) - 0.5) * 30 : 0;
+  const bw = d === 6 && i % 4 === 3;
+  const st = (extra) => ({position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transformOrigin: '50% 18%', transform: `translate(${sh + (extra || 0)}px, ${sv}px) rotate(${rot}deg) scale(${sc})`});
+  const split = !calm && lf < 5 ? (5 - lf) * 6 : 0;
+  return <AbsoluteFill style={{overflow: 'hidden', background: '#000', filter: bw ? 'grayscale(1) contrast(1.35)' : 'contrast(1.15) saturate(1.25)'}}>
+    <Img src={staticFile(`fotos/${img}.jpg`)} style={st()} />
+    {split > 0 && <><Img src={staticFile(`fotos/${img}.jpg`)} style={{...st(split), opacity: 0.3, mixBlendMode: 'screen', filter: 'sepia(1) saturate(6) hue-rotate(-40deg)'}} />
+      <Img src={staticFile(`fotos/${img}.jpg`)} style={{...st(-split), opacity: 0.3, mixBlendMode: 'screen', filter: 'sepia(1) saturate(6) hue-rotate(160deg)'}} /></>}
+  </AbsoluteFill>;
+};
+const Slam = ({text, lf}) => {
+  const k = Math.max(0, 1 - lf / 4);
+  return <div style={{position: 'absolute', left: 0, right: 0, top: 820, textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: Math.min(130, 880 / (text.length * 0.66)), whiteSpace: 'nowrap', color: '#fff', letterSpacing: 4, transform: `scale(${1 + 0.35 * k * k})`, opacity: lf < 1 ? 0.6 : 1, textShadow: '0 0 0 #000, 6px 6px 0 #000, -6px -6px 0 #000, 6px -6px 0 #000, -6px 6px 0 #000, 0 14px 30px rgba(0,0,0,0.7)', zIndex: 42}}>{text}</div>;
+};
+const Count = ({lf}) => {
+  const p = Math.min(1, lf / 26); const e = 1 - Math.pow(1 - p, 3);
+  const v = Math.round(500 + (1000000 - 500) * e);
+  const pts = Array.from({length: 40}, (_, j) => { const x = j / 39; const y = Math.pow(x, 2.2) + Math.sin(j * 1.7) * 0.03; return `${60 + x * 960},${1250 - y * 520}`; }).slice(0, Math.max(2, Math.round(40 * e)));
+  return <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 45%, #10301E 0%, #050807 70%)'}}>
+    <svg width={1080} height={1920} style={{position: 'absolute'}}><polyline points={pts.join(' ')} fill="none" stroke="#2BE07A" strokeWidth={14} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 18px #2BE07A)'}} /></svg>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: 70, color: '#9FF5C4'}}>DE 500 € A…</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: 'Fredoka', fontWeight: 700, fontSize: p >= 1 ? 150 : 140, color: p >= 1 ? '#FFD43B' : '#fff', textShadow: '0 8px 0 #000', transform: `scale(${p >= 1 ? 1 + 0.15 * Math.exp(-(lf - 26) / 3) : 1})`}}>{v.toLocaleString('es-ES')} €</div>
+  </AbsoluteFill>;
+};
+export const C12 = () => { const k = 12; const f = useCurrentFrame(); const sh = shotAt(f); const cta = Math.round((TL.sentences[12].start - TL.scenes[12].start) * 30); return (<>
+  {sh.img === 'COUNT' ? <Count lf={sh.lf} /> : <Photo {...sh} />}
+  {!sh.calm && sh.img !== 'COUNT' && <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.6) 100%)'}} />}
+  {sh.calm && <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.1) 35%, rgba(0,0,0,0.1) 60%, rgba(0,0,0,0.6) 100%)'}} />}
+  {sh.lf < 3 && sh.d >= 12 && <AbsoluteFill style={{background: '#fff', opacity: (3 - sh.lf) / 3 * (sh.calm ? 0.5 : 0.9), zIndex: 41}} />}
+  {sh.txt && <Slam text={sh.txt} lf={sh.lf} />}
+  {f >= cta - 10 && <Poll at={cta - 10} a="LE AYUDO" b="CIERRO LA PUERTA" y={230} />}
   <Pop text="¡SÍGUEME!" at={ev(k, 'sigueme12')} y={1540} size={120} color="#FFD43B" rot={0} />
-  <Tag text="Imágenes ilustrativas" at={0} y={1700} />
+  <Tag text="Imágenes ilustrativas" at={0} y={1760} />
 </>); };
