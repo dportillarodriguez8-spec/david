@@ -1,0 +1,280 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+26%",
+ "pitch": "+2Hz",
+ "gap": 0.08,
+ "group_gap": 0.02,
+ "tail": 1.6,
+ "scene_whoosh": true,
+ "moods": [
+  "mystery",
+  "epic",
+  "mystery",
+  "mystery",
+  "epic",
+  "mystery",
+  "mystery",
+  "mystery",
+  "mystery",
+  "epic",
+  "happy",
+  "happy"
+ ],
+ "sentences": [
+  "Mañana te despiertas y descubres que Internet ha desaparecido en todo el planeta.",
+  "Más de cinco mil quinientos millones de personas, desconectadas de golpe.",
+  "Vas a pagar el café con el móvil… y nada. Tarjetas, Bizum y muchos cajeros fallan: solo vale el efectivo.",
+  "En el hospital, los historiales digitales no cargan. Vuelven el papel y el bolígrafo.",
+  "Y no es ciencia ficción: en 2024, un fallo informático bloqueó ocho millones y medio de ordenadores y se cancelaron miles de vuelos.",
+  "Los aviones siguen volando con radio y radar, pero sin reservas ni facturación, los aeropuertos se colapsan.",
+  "En la oficina, sin correo ni nube, todo se para. Cada día se envían más de trescientos mil millones de emails.",
+  "Las redes sociales, en silencio. En 2021, solo seis horas sin WhatsApp ni Instagram ya fueron un caos mundial.",
+  "Las llamadas y los SMS de siempre podrían funcionar… pero con la red saturada.",
+  "Los que más sufrirían: bancos, tiendas online y logística, que dependen de la red cada segundo.",
+  "Y por la noche, la gente sale a la calle… y vuelve a hablar con sus vecinos.",
+  "¿Qué harías tú sin Internet un día entero? Te leo en comentarios, y sígueme para más."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ],
+  [
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6
+  ],
+  [
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ]
+ ],
+ "keywords": [
+  "internet",
+  "desaparecido",
+  "planeta",
+  "millones",
+  "golpe",
+  "nada",
+  "efectivo",
+  "hospital",
+  "papel",
+  "bolígrafo",
+  "2024",
+  "ocho",
+  "vuelos",
+  "radio",
+  "radar",
+  "colapsan",
+  "oficina",
+  "para",
+  "trescientos",
+  "emails",
+  "silencio",
+  "2021",
+  "caos",
+  "saturada",
+  "bancos",
+  "online",
+  "logística",
+  "noche",
+  "vecinos",
+  "comentarios",
+  "sígueme"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "desaparecido",
+   "fx": "warp",
+   "g": 0.35,
+   "name": "desap0"
+  },
+  {
+   "s": 0,
+   "w": "planeta",
+   "name": "planeta0"
+  },
+  {
+   "s": 1,
+   "w": "millones",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "millones1"
+  },
+  {
+   "s": 1,
+   "w": "golpe",
+   "name": "golpe1"
+  },
+  {
+   "s": 2,
+   "w": "nada",
+   "fx": "wrong",
+   "g": 0.4,
+   "name": "nada2"
+  },
+  {
+   "s": 2,
+   "w": "tarjetas",
+   "name": "tarjetas2"
+  },
+  {
+   "s": 2,
+   "w": "efectivo",
+   "fx": "clink",
+   "g": 0.4,
+   "name": "efectivo2"
+  },
+  {
+   "s": 3,
+   "w": "cargan",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "cargan3"
+  },
+  {
+   "s": 3,
+   "w": "papel",
+   "name": "papel3"
+  },
+  {
+   "s": 4,
+   "w": "2024",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "y2024"
+  },
+  {
+   "s": 4,
+   "w": "ocho",
+   "name": "ocho4"
+  },
+  {
+   "s": 4,
+   "w": "vuelos",
+   "name": "vuelos4"
+  },
+  {
+   "s": 5,
+   "w": "radio",
+   "fx": "radio",
+   "g": 0.3,
+   "name": "radio5"
+  },
+  {
+   "s": 5,
+   "w": "colapsan",
+   "name": "colapsan5"
+  },
+  {
+   "s": 6,
+   "w": "para",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "para6"
+  },
+  {
+   "s": 6,
+   "w": "trescientos",
+   "name": "tres6"
+  },
+  {
+   "s": 7,
+   "w": "silencio",
+   "name": "silencio7"
+  },
+  {
+   "s": 7,
+   "w": "2021",
+   "fx": "beep",
+   "g": 0.3,
+   "name": "y2021"
+  },
+  {
+   "s": 7,
+   "w": "caos",
+   "name": "caos7"
+  },
+  {
+   "s": 8,
+   "w": "saturada",
+   "fx": "beep",
+   "g": 0.3,
+   "name": "saturada8"
+  },
+  {
+   "s": 9,
+   "w": "bancos",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "bancos9"
+  },
+  {
+   "s": 9,
+   "w": "tiendas",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "tiendas9"
+  },
+  {
+   "s": 9,
+   "w": "logística",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "logistica9"
+  },
+  {
+   "s": 10,
+   "w": "noche",
+   "name": "noche10"
+  },
+  {
+   "s": 10,
+   "w": "vecinos",
+   "name": "vecinos10"
+  },
+  {
+   "s": 11,
+   "w": "comentarios",
+   "name": "comentarios11"
+  },
+  {
+   "s": 11,
+   "w": "sígueme",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "sigueme11"
+  }
+ ],
+ "say": {
+  "WhatsApp": "guasap",
+  "Bizum": "bísum",
+  "emails.": "imeils."
+ },
+ "energy": true,
+ "volume": "+10%"
+}
