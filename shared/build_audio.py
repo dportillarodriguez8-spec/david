@@ -123,6 +123,25 @@ if MOODS:
             for off in (0, 1.5, 2.5, 3.5):
                 for m in ch: add(music, pluck(note(m+12), bt*1.2, 0.22), t+off*bt, 0.06)
         t += br; b += 1
+if cfg.get("score") == "suspense":  # música de suspense que crece: dron grave, acordes, latido y tic-tac
+    tt = np.arange(N)/SR; prog = tt/TOTAL
+    music = (np.sin(2*np.pi*55*tt) + 0.7*np.sin(2*np.pi*55.4*tt) + 0.5*np.sin(2*np.pi*82.4*tt)) * (0.18 + 0.22*prog) * (0.8 + 0.2*np.sin(2*np.pi*0.13*tt))
+    music += lp(rng.standard_normal(N).astype(np.float32), 300) * 1.2 * (0.3 + 0.7*prog)
+    CH = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]; seg = 8.0
+    for j in range(int(TOTAL/seg)+1):
+        n = int(seg*SR); t2 = np.arange(n)/SR; sw = np.sin(np.pi*np.clip(t2/seg, 0, 1))**1.5
+        x = sum(np.sin(2*np.pi*note(m)*t2) + 0.3*np.sin(2*np.pi*note(m)*2.003*t2) for m in CH[j % 4]) * sw
+        add(music, x.astype(np.float32), j*seg, 0.035 + 0.03*min(1, j*seg/TOTAL))
+    t = 0.5
+    while t < TOTAL - 1:
+        bpm = 56 + 44*(t/TOTAL); b = 60/bpm; g = 0.35 + 0.55*(t/TOTAL)
+        for off, gg in ((0, 1.0), (0.22, 0.7)):
+            nn = int(0.25*SR); t3 = np.arange(nn)/SR
+            add(music, (np.sin(2*np.pi*(48+40*np.exp(-t3*30))*t3)*np.exp(-t3*14)).astype(np.float32), t+off, g*gg)
+        if t > TOTAL*0.22:
+            for h in (0, 0.5):
+                nn = int(0.02*SR); add(music, (rng.standard_normal(nn)*env(nn, 0.0005, 0.004)).astype(np.float32), t+h*b, 0.05 + 0.08*(t/TOTAL))
+        t += b
 music = lp(music, 5200).astype(np.float32)
 music[:int(0.05*SR)] *= np.linspace(0,1,int(0.05*SR)); fo = int(1.5*SR); music[-fo:] *= np.linspace(1,0,fo)
 venv = np.sqrt(np.convolve(voice**2, np.ones(1300)/1300, mode="same"))

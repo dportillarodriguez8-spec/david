@@ -1,0 +1,369 @@
+{
+ "voice": "es-ES-AlvaroNeural",
+ "rate": "+4%",
+ "pitch": "-9Hz",
+ "gap": 0.16,
+ "group_gap": 0.12,
+ "tail": 2.4,
+ "scene_whoosh": true,
+ "score": "suspense",
+ "sentences": [
+  "Robó el banco más seguro del mundo… y nadie ha vuelto a verle la cara.",
+  "Zúrich. Banque Steinhaus.",
+  "Un banco tan exclusivo que ni siquiera tiene un cartel en la puerta.",
+  "Su cámara acorazada está bajo tierra, tras una puerta de veinte toneladas.",
+  "En ciento cuarenta años, nadie había conseguido entrar.",
+  "Hasta la noche del catorce de noviembre.",
+  "Llovía. Una cámara de la calle grabó a un hombre con abrigo oscuro y sombrero.",
+  "Nunca levantó la cabeza.",
+  "A las dos y diecisiete, todas las cámaras del edificio se quedaron en negro… durante cuatro minutos.",
+  "Cuando volvió la imagen, el pasillo estaba vacío.",
+  "Por la mañana, la cámara acorazada seguía cerrada. Intacta.",
+  "Pero dentro faltaban ciento ochenta millones de francos.",
+  "Y en su lugar, alguien había dejado una sola cosa: una rosa blanca.",
+  "En pocas horas, la noticia dio la vuelta al mundo.",
+  "La policía abrió una investigación internacional.",
+  "Un vigilante declaró: «Era como si conociera el edificio mejor que nosotros».",
+  "¿Un empleado? ¿Una banda profesional? ¿Un fantasma?",
+  "La única huella encontrada no coincidía con nadie. En ningún país.",
+  "Su rastro terminaba en una estación de tren, a las seis de la mañana.",
+  "Después… nada. Ni un nombre. Ni una foto. Ni un solo franco.",
+  "Años después, el caso se archivó sin culpable.",
+  "Hasta que el banco recibió un sobre sin remitente.",
+  "Dentro había otra rosa blanca… y una fotografía antigua.",
+  "Un joven vigilante, sonriendo delante del banco.",
+  "Era el mismo vigilante que declaró aquella noche.",
+  "Y detrás, escrito a mano: «Solo recuperé lo que le quitaron a mi abuelo».",
+  "¿Ladrón… o alguien que vino a cobrar una deuda?",
+  "¿Quién crees que era realmente? Déjame tu teoría en los comentarios."
+ ],
+ "groups": [
+  [
+   0
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   5
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8
+  ],
+  [
+   9
+  ],
+  [
+   10
+  ],
+  [
+   11
+  ],
+  [
+   12
+  ],
+  [
+   13
+  ],
+  [
+   14
+  ],
+  [
+   15
+  ],
+  [
+   16
+  ],
+  [
+   17
+  ],
+  [
+   18
+  ],
+  [
+   19
+  ],
+  [
+   20
+  ],
+  [
+   21
+  ],
+  [
+   22
+  ],
+  [
+   23
+  ],
+  [
+   24
+  ],
+  [
+   25
+  ],
+  [
+   26
+  ],
+  [
+   27
+  ]
+ ],
+ "keywords": [
+  "banco",
+  "seguro",
+  "cara",
+  "zúrich",
+  "steinhaus",
+  "cartel",
+  "veinte",
+  "toneladas",
+  "nadie",
+  "noviembre",
+  "sombrero",
+  "cabeza",
+  "negro",
+  "cuatro",
+  "vacío",
+  "intacta",
+  "ciento",
+  "ochenta",
+  "millones",
+  "rosa",
+  "blanca",
+  "mundo",
+  "policía",
+  "internacional",
+  "conociera",
+  "empleado",
+  "banda",
+  "fantasma",
+  "huella",
+  "país",
+  "estación",
+  "nada",
+  "franco",
+  "archivó",
+  "sobre",
+  "remitente",
+  "fotografía",
+  "vigilante",
+  "mismo",
+  "abuelo",
+  "deuda",
+  "ladrón",
+  "teoría",
+  "comentarios"
+ ],
+ "cues": [
+  {
+   "s": 0,
+   "w": "seguro",
+   "name": "seguro0"
+  },
+  {
+   "s": 0,
+   "w": "cara",
+   "fx": "boom",
+   "g": 0.4,
+   "name": "cara0"
+  },
+  {
+   "s": 1,
+   "w": "steinhaus",
+   "name": "stein1"
+  },
+  {
+   "s": 2,
+   "w": "cartel",
+   "name": "cartel2"
+  },
+  {
+   "s": 3,
+   "w": "veinte",
+   "fx": "boom",
+   "g": 0.25,
+   "name": "veinte3"
+  },
+  {
+   "s": 4,
+   "w": "nadie",
+   "name": "nadie4"
+  },
+  {
+   "s": 5,
+   "w": "noviembre",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "nov5"
+  },
+  {
+   "s": 6,
+   "w": "sombrero",
+   "name": "sombrero6"
+  },
+  {
+   "s": 7,
+   "w": "cabeza",
+   "name": "cabeza7"
+  },
+  {
+   "s": 8,
+   "w": "negro",
+   "fx": "boom",
+   "g": 0.35,
+   "name": "negro8"
+  },
+  {
+   "s": 8,
+   "w": "cuatro",
+   "name": "cuatro8"
+  },
+  {
+   "s": 9,
+   "w": "vacío",
+   "fx": "heart",
+   "g": 0.4,
+   "name": "vacio9"
+  },
+  {
+   "s": 10,
+   "w": "intacta",
+   "name": "intacta10"
+  },
+  {
+   "s": 11,
+   "w": "ciento",
+   "fx": "boom",
+   "g": 0.45,
+   "name": "ciento11"
+  },
+  {
+   "s": 12,
+   "w": "rosa",
+   "fx": "ding",
+   "g": 0.25,
+   "name": "rosa12"
+  },
+  {
+   "s": 13,
+   "w": "noticia",
+   "fx": "radio",
+   "g": 0.25,
+   "name": "noticia13"
+  },
+  {
+   "s": 14,
+   "w": "internacional",
+   "name": "inter14"
+  },
+  {
+   "s": 15,
+   "w": "vigilante",
+   "name": "vig15"
+  },
+  {
+   "s": 15,
+   "w": "conociera",
+   "name": "conociera15"
+  },
+  {
+   "s": 16,
+   "w": "empleado",
+   "fx": "pop",
+   "g": 0.25,
+   "name": "emp16"
+  },
+  {
+   "s": 16,
+   "w": "banda",
+   "fx": "pop",
+   "g": 0.25,
+   "name": "banda16"
+  },
+  {
+   "s": 16,
+   "w": "fantasma",
+   "fx": "pop",
+   "g": 0.3,
+   "name": "fant16"
+  },
+  {
+   "s": 17,
+   "w": "huella",
+   "name": "huella17"
+  },
+  {
+   "s": 17,
+   "w": "nadie",
+   "fx": "wrong",
+   "g": 0.3,
+   "name": "nadie17"
+  },
+  {
+   "s": 18,
+   "w": "estación",
+   "name": "estacion18"
+  },
+  {
+   "s": 19,
+   "w": "nada",
+   "name": "nada19"
+  },
+  {
+   "s": 20,
+   "w": "archivó",
+   "fx": "boom",
+   "g": 0.3,
+   "name": "archivo20"
+  },
+  {
+   "s": 21,
+   "w": "sobre",
+   "fx": "heart",
+   "g": 0.5,
+   "name": "sobre21"
+  },
+  {
+   "s": 22,
+   "w": "fotografía",
+   "name": "foto22"
+  },
+  {
+   "s": 24,
+   "w": "mismo",
+   "fx": "boom",
+   "g": 0.55,
+   "name": "mismo24"
+  },
+  {
+   "s": 25,
+   "w": "recuperé",
+   "name": "recupere25"
+  },
+  {
+   "s": 26,
+   "w": "deuda",
+   "name": "deuda26"
+  },
+  {
+   "s": 27,
+   "w": "comentarios",
+   "fx": "ding",
+   "g": 0.3,
+   "name": "coment27"
+  }
+ ],
+ "say": {
+  "Steinhaus.": "Stáinjaus."
+ },
+ "volume": "+6%"
+}

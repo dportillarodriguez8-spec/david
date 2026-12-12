@@ -10,3 +10,4 @@ dc09 Piel dc09-piel-de-gallina.mp4
 dc10 Deja dc10-deja-vu.mp4
 dc11 Padre dc11-padre-trading.mp4
 dc12 Internet dc12-internet-24h.mp4
+dc13 Banco dc13-banco-zurich.mp4
