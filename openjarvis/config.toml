@@ -1,0 +1,24 @@
+# Configuración de OpenJarvis para este proyecto.
+# Cópiala a  %USERPROFILE%\.openjarvis\config.toml  (Windows)
+#        o   ~/.openjarvis/config.toml              (Linux / macOS / WSL2)
+# y comprueba con:  jarvis doctor
+
+[engine]
+default = "ollama"                  # modelo local, sin coste ni API keys
+
+[intelligence]
+default_model = "qwen3.5:4b"        # rápido y ligero (~3 GB)
+# default_model = "qwen3.5:9b"      # mejor calidad si tienes 16 GB RAM o GPU
+
+[agent]
+default_agent = "simple"            # chat sin herramientas
+# default_agent = "orchestrator"    # con selección automática de herramientas
+
+[server]
+host = "127.0.0.1"                  # solo accesible desde tu PC
+port = 8000
+
+[security]
+profile = "personal"                # recomendado por `jarvis doctor`
+enabled = true
+mode = "warn"
