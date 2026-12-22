@@ -3,12 +3,17 @@
 #        o   ~/.openjarvis/config.toml              (Linux / macOS / WSL2)
 # y comprueba con:  jarvis doctor
 
+# La API key de NVIDIA se lee de la variable de entorno NIM_API_KEY
+# (consíguela gratis en https://build.nvidia.com). Nunca la pongas aquí.
+
 [engine]
-default = "ollama"                  # modelo local, sin coste ni API keys
+default = "nim"                     # API de NVIDIA (integrate.api.nvidia.com)
+# default = "ollama"                # alternativa 100 % local con Ollama
 
 [intelligence]
-default_model = "qwen3.5:4b"        # rápido y ligero (~3 GB)
-# default_model = "qwen3.5:9b"      # mejor calidad si tienes 16 GB RAM o GPU
+default_model = "meta/llama-3.3-70b-instruct"     # buen equilibrio calidad/velocidad
+# default_model = "nvidia/llama-3.3-nemotron-super-49b-v1"
+# default_model = "qwen3.5:4b"                     # si usas Ollama
 
 [agent]
 default_agent = "simple"            # chat sin herramientas
