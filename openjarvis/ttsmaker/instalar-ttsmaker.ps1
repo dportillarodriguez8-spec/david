@@ -4,9 +4,10 @@
 # Vuelve a ejecutarlo después de `jarvis self-update`, que puede borrar el cambio.
 
 $ErrorActionPreference = "Stop"
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072  # TLS 1.2
 $speech = Join-Path $env:LOCALAPPDATA "OpenJarvis\src\src\openjarvis\speech"
 if (-not (Test-Path $speech)) {
-    throw "No encuentro OpenJarvis en $speech. Instálalo primero."
+    throw "No encuentro OpenJarvis en $speech. Instalalo primero."
 }
 
 $url = "https://raw.githubusercontent.com/dportillarodriguez8-spec/david/refs/heads/claude/amazing-ramanujan-3f6d3z/openjarvis/ttsmaker/ttsmaker_tts.py"
@@ -17,7 +18,7 @@ $text = [IO.File]::ReadAllText($init)
 if ($text -notmatch '"ttsmaker_tts"') {
     $new = $text -replace '"openai_tts"\):', '"openai_tts", "ttsmaker_tts"):'
     if ($new -eq $text) {
-        throw "No pude registrar TTSMaker: OpenJarvis ha cambiado ese fichero."
+        throw "No pude registrar TTSMaker: OpenJarvis ha cambiado ese archivo."
     }
     [IO.File]::WriteAllText($init, $new)
 }

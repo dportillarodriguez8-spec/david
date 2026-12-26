@@ -46,6 +46,34 @@ uv run jarvis serve                 # API en http://127.0.0.1:8000
 uv run jarvis gui                   # interfaz en el navegador (requiere Node 22+)
 ```
 
+## 5. Voces con TTSMaker
+
+OpenJarvis no trae TTSMaker de serie; esta carpeta lo añade.
+
+1. Consigue tu token de API en [ttsmaker.com](https://ttsmaker.com) (sección
+   de API / desarrolladores) y guárdalo. Después abre una PowerShell nueva:
+
+   ```powershell
+   setx TTSMAKER_TOKEN "TU_TOKEN"
+   ```
+
+2. Instala el complemento (vuelve a ejecutarlo si haces `jarvis self-update`):
+
+   ```powershell
+   irm https://raw.githubusercontent.com/dportillarodriguez8-spec/david/refs/heads/claude/amazing-ramanujan-3f6d3z/openjarvis/ttsmaker/instalar-ttsmaker.ps1 | iex
+   ```
+
+3. Habla con Jarvis y escucha sus respuestas:
+
+   ```powershell
+   cd "$env:LOCALAPPDATA\OpenJarvis\src"
+   uv run jarvis chat --voice
+   ```
+
+La sección `[speech]` de `config.toml` ya usa TTSMaker. Con `voice_id = ""`
+elige la primera voz en español; para otra voz, pon su número de ttsmaker.com
+(p. ej. `voice_id = "1502"`). `voice_speed` va de 0.5 a 2.0.
+
 ## Qué contiene `config.toml`
 
 | Sección | Valor | Por qué |
@@ -55,6 +83,7 @@ uv run jarvis gui                   # interfaz en el navegador (requiere Node 22
 | `agent` | `simple` | Chat directo; cambia a `orchestrator` para usar herramientas |
 | `server` | `127.0.0.1:8000` | Solo accesible desde tu PC |
 | `security` | `personal` | Perfil recomendado por `jarvis doctor` |
+| `speech` | `ttsmaker` | Voces de TTSMaker en español |
 
 Otros modelos: lista completa en <https://build.nvidia.com/models>; pon su
 nombre (p. ej. `nvidia/llama-3.3-nemotron-super-49b-v1`) en `default_model`.
