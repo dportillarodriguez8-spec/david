@@ -27,3 +27,10 @@ port = 8000
 profile = "personal"                # recomendado por `jarvis doctor`
 enabled = true
 mode = "warn"
+
+[speech]
+# Voces con TTSMaker (requiere instalar-ttsmaker.ps1 y la variable TTSMAKER_TOKEN)
+tts_backend = "ttsmaker"
+voice_id = ""                       # vacío = primera voz en español; pon un ID para elegir otra
+voice_speed = 1.0
+language = "es"
