@@ -56,6 +56,8 @@ function accion(a) {
 const lienzo = $('escena'), render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' });
 render.toneMapping = THREE.NoToneMapping; let escala = Math.min(devicePixelRatio || 1, op.calidad === 'alta' ? 2 : 1.25);
 const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, 2, 62000); let ANCHO = 1, ALTO = 1;
+const LIMITE = [-36000, 11000, -11000, 54000]; // zona de vuelo en metros: del Abra del Pas al Ebro
+{ const px = op.calidad === 'alta' ? 2.4e6 : 1.1e6; escala = Math.min(escala, Math.max(.6, Math.sqrt(px / (innerWidth * innerHeight)))); } const ESC0 = escala; // tope de píxeles: una pantalla 4K no puede costar cuatro veces más
 function medir() { ANCHO = innerWidth; ALTO = innerHeight; render.setPixelRatio(escala); render.setSize(ANCHO, ALTO, false); cam.aspect = ANCHO / ALTO; cam.updateProjectionMatrix(); Post.medir(); if (Humo.alto) Humo.alto.value = ALTO * escala * .8; HUD.medir(); }
 let aros = [], cintas = [], balasM, sombra;
 
@@ -101,7 +103,7 @@ function volar(dt) {
     const meta = ent.turbo ? 400 : ent.freno ? 105 : 220; yo.vel += (meta - yo.vel) * (1 - Math.exp(-dt * (ent.turbo ? .55 : .7))) - 11 * yo.fwd.y * dt - Math.abs(yo.p) * yo.vel * .035 * dt;
     yo.vel = clamp(yo.vel, 50, 520); if (yo.vel < 78) giraM(yo.der, -.35 * dt);
     yo.pos.addScaledVector(yo.fwd, yo.vel * dt); yo.g = lerp(yo.g, 1 + (Math.max(0, yo.p) * 1.12 + Math.abs(Math.sin(banco)) * .5) * auto * yo.vel / 45, 1 - Math.exp(-dt * 5));
-    const lim = Math.max(Math.abs(yo.pos.x), Math.abs(yo.pos.z)); J.fuera = lim > 11000; if (lim > 11800) { const c = V(-yo.pos.x, 0, -yo.pos.z).normalize(), d = V(yo.fwd.x, 0, yo.fwd.z).normalize(), cr = d.x * c.z - d.z * c.x; giraM(EJE.y, -(d.dot(c) < 0 && Math.abs(cr) < .3 ? 1 : cr) * .9 * dt); }
+    const Z = LIMITE, px = yo.pos.x, pz = yo.pos.z, lim = Math.max(Z[0] - px, px - Z[1], Z[2] - pz, pz - Z[3]); J.fuera = lim > 0; if (lim > 800) { const c = V(clamp(px, Z[0] + 6000, Z[1] - 6000) - px, 0, clamp(pz, Z[2] + 6000, Z[3] - 6000) - pz).normalize(), d = V(yo.fwd.x, 0, yo.fwd.z).normalize(), cr = d.x * c.z - d.z * c.x; giraM(EJE.y, -(d.dot(c) < 0 && Math.abs(cr) < .3 ? 1 : cr) * .9 * dt); }
     if (yo.pos.y > 5200) giraM(V().crossVectors(yo.fwd, EJE.y).normalize(), -.8 * dt * Math.max(0, yo.fwd.y + .1));
     const suelo = altura(yo.pos.x, yo.pos.z), h = yo.pos.y - suelo;
     if (h < 2.4) { if (enPista(yo.pos.x, yo.pos.z) && yo.fwd.y * yo.vel > -16 && yo.up.y > .86 && yo.vel < 175) { yo.suelo = true; orientar(yo.q, V(yo.fwd.x, 0, yo.fwd.z).normalize(), 0); Audio80.golpe(); J.sacude = .5; radio('Torre', 'Toma confirmada. Frena con ' + (TACTIL ? 'FRENO' : 'Z') + '.', 4); } else morir(suelo < 1 ? 'Al agua' : 'Contra el terreno'); }
@@ -198,7 +200,7 @@ function fase(id) { J.fase = FASES[id]; J.faseId = id; J.fase.ini(); if (id !== 
 function limpiar() { J.bandidos.forEach(b => { escena.remove(b.o); b.c.quitar(); }); J.misiles.forEach(m => escena.remove(m.m)); J.bandidos = []; J.misiles = []; J.balas = []; J.bengalas = []; J.blanco = null; quitarAros(); }
 const enVuelo = () => { const p = UTM(433600, 4809900); p.y = 620; colocar(p, V(-1, 0, .35), 230); };
 function empezar(modo) {
-  if (Calle.on) { Gente.limpia(); Calle.salir(); if (modo !== 'mundo') Luz.original(); } if (modo === 'mundo') return entraMundo(); limpiar(); Audio80.iniciar(); Audio80.ponMusica(op.musica); Object.assign(J, { modo, estado: 'juego', t: 0, crono: 0, puntos: 0, derribos: 0, vidas: 3, nf: 0, ola: 0, fase: null, espera: 0, dolor: 0, vista: 0, rasante: 0 }); $('menu').hidden = $('fin').hidden = $('pausa').hidden = true; $('juego').hidden = false; $('tactil').hidden = !TACTIL; document.body.classList.add('volando');
+  if (Calle.on) { Gente.limpia(); Calle.salir(); if (modo !== 'mundo') Luz.original(); } if (modo === 'mundo') return entraMundo(); document.body.dataset.quien = ''; $('barra').hidden = true; if ($('benc')) $('benc').hidden = true; limpiar(); Audio80.iniciar(); Audio80.ponMusica(op.musica); Object.assign(J, { modo, estado: 'juego', t: 0, crono: 0, puntos: 0, derribos: 0, vidas: 3, nf: 0, ola: 0, fase: null, espera: 0, dolor: 0, vista: 0, rasante: 0 }); $('menu').hidden = $('fin').hidden = $('pausa').hidden = true; $('juego').hidden = false; $('tactil').hidden = !TACTIL; document.body.classList.add('volando');
   if (modo === 'campana') fase('despegue'); if (modo === 'combate') { enVuelo(); siguienteOla(); }
   if (modo === 'crono') { const p = UTM(434000, 4809600); p.y = 260; colocar(p, V(-1, 0, .08), 220); J.fase = FASES.valle; ponerAros(); cartel('Contrarreloj', '12 aros por el valle de Camargo', 2.6); }
   if (modo === 'libre') { enCabecera(); J.fase = { n: 'Vuelo libre', o: () => yo.suelo && yo.vel < 75 ? `Mantén ${T('TURBO', 'Mayús')} para acelerar` : yo.suelo ? `¡Tira con ${T('la palanca ↓', '↓')}!` : '', fin: () => false }; J.vidas = 1e9; radio('Torre', 'Cormorán, el cielo es suyo. Disfrute de las vistas.', 6); } lienzo.focus?.();
@@ -260,11 +262,13 @@ function paso(dt, ult = true, dtc = dt) {
   if (jugando) { Audio80.motor(!yo.muerto, yo.vel, ent.turbo); J.dolor = Math.max(0, J.dolor - dt * 1.4); }
   if (ult) { Mundo.actualizar(dtc, cam); Humo.simular(dtc); }
 }
+let holgura = 0, subidas = 0;
 function cuadro(t) {
   requestAnimationFrame(cuadro); const real = Math.min(100, t - ant); ant = t; const dt = real / 1000; if (J.estado === 'carga' || J.estado === 'entrando' || J.estado === 'mapa') return;
   if (J.estado === 'panel') Creador.cuadro(dt); else if (J.estado !== 'pausa' && J.estado !== 'fin') { const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n; i++) paso(dt / n, i === n - 1, dt); }
   dibujar(J.estado === 'pausa' || J.estado === 'fin' ? 0 : dt); if (!$('juego').hidden && J.estado !== 'panel') HUD.pintar(dt);
-  media = lerp(media, real, .05); if (++cuenta > 90) { cuenta = 0; const min = .6; if (media > 27 && escala > min) { escala = Math.max(min, escala * .82); medir(); } else if (media > 30 && Post.alta && Post.fn < 4) { Post.fn = 4; medir(); } } // resolución adaptable
+  media = lerp(media, real, .05); // calidad adaptable: baja resolución, luego nubes; y la recupera si sobra tiempo varias veces seguidas
+  if (++cuenta > 50) { cuenta = 0; const min = .55; if (media > 22) { holgura = -4; if (escala > ESC0 * .8) escala = Math.max(min, escala * .88); else if (Post.alta && Post.fn < 4) Post.fn = 4; else if (escala > min) escala = Math.max(min, escala * .88); else return; medir(); } else if (media < 17.5 && ++holgura > 5 && subidas < 3 && escala < ESC0) { holgura = 0; subidas++; escala = Math.min(ESC0, escala * 1.1); medir(); } }
 }
 
 // ---------- arranque ----------
