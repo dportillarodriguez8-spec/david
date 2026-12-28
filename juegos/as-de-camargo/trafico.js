@@ -2,10 +2,11 @@
 // Tráfico sobre la red viaria: cada vehículo recorre aristas del grafo, circula por su derecha, respeta los
 // sentidos únicos, guarda distancia, frena en las curvas y cede el paso en los cruces. Vive alrededor de la cámara.
 const Trafico = {
-  VEL: [32, 25, 14, 15, 19, 14, 8.5, 5.5, 9, 5], coches: [], porVia: new Map(), celdas: new Map(), PASO: 40,
+  VEL: [32, 25, 14, 15, 19, 14, 8.5, 5.5, 9, 5], coches: [], porVia: new Map(), celdas: new Map(),
   // altura exacta de la malla del terreno, para que las ruedas no se hundan ni floten
-  suelo(x, z) { const P = this.PASO, k = P / 40, u = clamp((x + MITAD) / P, 0, 512 / k - .001), v = clamp((z + MITAD) / P, 0, 512 / k - .001), i = u | 0, j = v | 0, a = u - i, b = v - j, h = (m, n) => ALT[n * k * NA + m * k] / 50 * VE; return a + b < 1 ? h(i, j) * (1 - a - b) + h(i + 1, j) * a + h(i, j + 1) * b : h(i + 1, j + 1) * (a + b - 1) + h(i + 1, j) * (1 - b) + h(i, j + 1) * (1 - a); },
-  cota(e, s, x, z) { const g = this.suelo(x, z); if (!e.pu) return g; const k = s / e.L; return Math.max(lerp(e.pu.ya, e.pu.yb, k) + e.pu.fl * Math.sin(Math.PI * k), Math.max(0, g) + .15) + .02; },
+  suelo(x, z) { const T = trozo(x, z); if (T === -1) return altura(x, z); let u = (x + MITAD) / 40, v = (z + MITAD) / 40, A = ALT, n = NA, o = 0, q = 50; if (T >= 0) { const c = REINOSA.trozos[T]; u -= c[0] * 64; v -= c[1] * 64; A = ALT3; n = 65; o = T * 4225; q = 40; } u = clamp(u, 0, n - 1.001); v = clamp(v, 0, n - 1.001);
+    const i = u | 0, j = v | 0, a = u - i, b = v - j, k = o + j * n + i, h = (a + b < 1 ? A[k] * (1 - a - b) + A[k + 1] * a + A[k + n] * b : A[k + n + 1] * (a + b - 1) + A[k + 1] * (1 - b) + A[k + n] * (1 - a)); return h / q * VE; },
+  cota(e, s, x, z) { const k = s / e.L; if (e.pu && e.pu.tu) return lerp(e.pu.ya, e.pu.yb, k) + e.pu.fl * Math.sin(Math.PI * k); const g = this.suelo(x, z); if (!e.pu) return g; return Math.max(lerp(e.pu.ya, e.pu.yb, k) + e.pu.fl * Math.sin(Math.PI * k), Math.max(0, g) + .15) + .02; },
   aparca: e => (e.f & MARCA.DETALLE) && (e.f & MARCA.URBANA) && e.t >= 6 && e.t <= 8 && e.w > 5.8 && !(e.f & 3) && !(e.f & MARCA.TIERRA),
   // desplazamiento lateral (positivo: derecha de a→b) del carril que toca
   carril(e, d, k) { const h = e.w / 2; if (e.f & 3) return h > 2.9 ? (k ? h / 2 : -h / 2) * d : 0; const der = this.aparca(e) ? h - 2.05 : h, m = (der - h) / 2; return d > 0 ? (m + der) / 2 : (m - h) / 2; },
@@ -33,8 +34,8 @@ const Trafico = {
     const c = this._c || (this._c = new THREE.Color()); if (t === 3) return c.setRGB(.10, .28, .55); if (t === 2 && azar(0, 1) < .75) return c.setRGB(.72, .72, .70);
     const q = azar(0, 1); return q < .27 ? c.setRGB(.74, .74, .72) : q < .47 ? c.setRGB(.36, .37, .39) : q < .60 ? c.setRGB(.13, .135, .145) : q < .73 ? c.setRGB(.045, .046, .05) : q < .84 ? c.setRGB(.04, .10, .26) : q < .94 ? c.setRGB(.42, .035, .03) : q < .97 ? c.setRGB(.05, .16, .09) : c.setRGB(.55, .27, .03); },
   crear(escena, calidad) {
-    const alta = calidad === 'alta'; this.PASO = alta ? 40 : 80; this.N = alta ? 420 : 130; this.R = alta ? 1300 : 750; this.mod = this.modelos();
-    for (const e of Vias.aristas) { if (e.t > 9 || e.L < 25 || (e.f & MARCA.TIERRA)) continue; const q = Vias.punto(e, e.L / 2), k = ((q.x + MITAD) >> 8) * 100 + ((q.z + MITAD) >> 8), den = [5, 4, 2, 4, 2.6, 2, 1, .4, .5, .12][e.t] * (e.f & MARCA.URBANA ? 1.5 : 1); (this.celdas.get(k) || this.celdas.set(k, []).get(k)).push([e, e.L * den]); }
+    const alta = calidad === 'alta'; this.N = alta ? 420 : 130; this.R = alta ? 1300 : 750; this.mod = this.modelos();
+    for (const e of Vias.aristas) { if (e.t > 9 || e.L < 25 || (e.f & MARCA.TIERRA)) continue; const q = Vias.punto(e, e.L / 2), k = ((q.x + MITAD) >> 8) * 4096 + ((q.z + MITAD) >> 8), den = [5, 4, 2, 4, 2.6, 2, 1, .4, .5, .12][e.t] * (e.f & MARCA.URBANA ? 1.5 : 1); (this.celdas.get(k) || this.celdas.set(k, []).get(k)).push([e, e.L * den]); }
     const mat = this.pintura(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .3, metalness: .25, envMap: Mundo.entorno, envMapIntensity: .8, side: THREE.DoubleSide }));
     this.im = this.mod.map(m => { const i = new THREE.InstancedMesh(m.g, mat, this.N); i.setColorAt(0, this.color(0)); i.count = 0; i.frustumCulled = false; escena.add(i); return i; });
     // sombra de contacto, alargada en la dirección contraria al sol
@@ -47,7 +48,7 @@ const Trafico = {
   aparcados(escena, mat, alta) {
     const C = new Map(), M = new THREE.Matrix4(); this.nap = 0;
     for (const e of Vias.aristas) { if (!this.aparca(e) || e.L < 32) continue;
-      for (let i = 3; i * 5.2 < e.L - 13; i++) { if (azar(0, 1) > .66) continue; const s = i * 5.2, q = Vias.punto(e, s), t = e.w / 2 - 1.02, x = q.x - q.dz * t, z = q.z + q.dx * t, k = ((x + MITAD) >> 9) * 100 + ((z + MITAD) >> 9), tp = azar(0, 1) < .6 ? 0 : azar(0, 1) < .8 ? 1 : 2, c = k + '|' + tp; (C.get(c) || C.set(c, []).get(c)).push([x, this.suelo(x, z), z, q.dx, q.dz]); this.nap++; } }
+      for (let i = 3; i * 5.2 < e.L - 13; i++) { if (azar(0, 1) > .66) continue; const s = i * 5.2, q = Vias.punto(e, s), t = e.w / 2 - 1.02, x = q.x - q.dz * t, z = q.z + q.dx * t, k = ((x + MITAD) >> 9) * 4096 + ((z + MITAD) >> 9), tp = azar(0, 1) < .6 ? 0 : azar(0, 1) < .8 ? 1 : 2, c = k + '|' + tp; (C.get(c) || C.set(c, []).get(c)).push([x, this.suelo(x, z), z, q.dx, q.dz]); this.nap++; } }
     for (const [c, L] of C) { const tp = +c.split('|')[1], im = new THREE.InstancedMesh(this.mod[tp].gp || (this.mod[tp].gp = this.sinLuces(this.mod[tp].g)), mat, L.length); L.forEach((p, i) => { this.base(M, p[0], p[1], p[2], p[3], p[4], 2.6, null); im.setMatrixAt(i, M); im.setColorAt(i, this.color(tp)); }); im.computeBoundingSphere(); im.userData.lim = alta ? 1100 : 450; escena.add(proyecta(im)); Mundo.celdas.push(im); }
   },
   sinLuces(g) { const h = g.clone(), c = h.attributes.color; for (let i = 0; i < c.count; i++) if (c.getX(i) > 1.5) c.setXYZ(i, c.getY(i) > 1 ? .8 : .35, c.getY(i) > 1 ? .8 : .03, c.getY(i) > 1 ? .78 : .03); return h; },
@@ -60,14 +61,14 @@ const Trafico = {
     for (const q of S) { if (q.L < .5 || (q.f & MARCA.TIERRA)) continue; const d = q.a === n ? 1 : -1; if (q.f & MARCA.IDA && d < 0 || q.f & MARCA.VUELTA && d > 0) continue; const r = Vias.punto(q, d > 0 ? 0 : q.L), co = (r.dx * ux + r.dz * uz) * d; if (co < -.75 || (c.tp > 2 && q.t > 6)) continue; const w = (.12 + Math.max(0, co + .3) ** 3) * (q.t === 9 ? .04 : q.t >= 7 ? .4 : 1 + (6 - q.t) * .3); tot += w; O.push([q, d, co, w]); }
     let r = azar(0, tot); for (const o of O) if ((r -= o[3]) <= 0) return { e: o[0], d: o[1], co: o[2] }; return null; },
   nuevo(cam, lejos) {
-    const a = azar(0, 6.2832), r = lejos ? azar(.55, 1) * this.R : Math.sqrt(azar(0, 1)) * this.R, x = cam.x + Math.cos(a) * r, z = cam.z + Math.sin(a) * r, L = this.celdas.get(((x + MITAD) >> 8) * 100 + ((z + MITAD) >> 8)); if (!L) return null;
+    const a = azar(0, 6.2832), r = lejos ? azar(.55, 1) * this.R : Math.sqrt(azar(0, 1)) * this.R, x = cam.x + Math.cos(a) * r, z = cam.z + Math.sin(a) * r, L = this.celdas.get(((x + MITAD) >> 8) * 4096 + ((z + MITAD) >> 8)); if (!L) return null;
     let w = 0; for (const q of L) w += q[1]; if (azar(0, 1) > w / 2200) return null; let k = azar(0, w), e = null; for (const q of L) if ((k -= q[1]) <= 0) { e = q[0]; break; } if (!e) return null;
     const d = e.f & MARCA.IDA ? 1 : e.f & MARCA.VUELTA ? -1 : azar(0, 1) < .5 ? 1 : -1, s = azar(6, e.L - 6), u = azar(0, 1), tp = e.t <= 5 && u < .05 ? 3 : e.t <= 4 && u < .13 ? 4 : u < .28 ? 2 : u < .58 ? 1 : 0;
     for (const o of this.porVia.get(e.id * 2 + (d > 0 ? 1 : 0)) || []) if (Math.abs(o.s - s) < 16) return null;
     const c = { e, d, s, tp, v: this.VEL[e.t] * .8, k: azar(0, 1) < .3 ? 1 : 0, br: azar(.85, 1.1), sig: undefined, col: this.color(tp).clone(), par: 0 }; if (d < 0) c.s = s; const q = this.meta(c); c.x = q[0]; c.z = q[1]; c.dx = q[2]; c.dz = q[3]; return c; },
   meta(c) { const p = Vias.punto(c.e, c.s), t = this.carril(c.e, c.d, c.k); return [p.x - p.dz * t, p.z + p.dx * t, p.dx * c.d, p.dz * c.d]; },
   actualizar(dt, cam) {
-    if (!this.im) return; const P = cam.position, alto = P.y > 1900; for (const i of this.im) i.visible = !alto; this.so.visible = !alto; if (alto || dt <= 0) return; dt = Math.min(dt, .1); this.t = (this.t || 0) + dt;
+    if (!this.im) return; const P = cam.position, alto = P.y - altura(P.x, P.z) > 1900; for (const i of this.im) i.visible = !alto; this.so.visible = !alto; if (alto || dt <= 0) return; dt = Math.min(dt, .1); this.t = (this.t || 0) + dt;
     const f = _s.set(0, 0, -1).applyQuaternion(cam.quaternion), l = Math.hypot(f.x, f.z) || 1, C = { x: P.x + f.x / l * this.R * .6, z: P.z + f.z / l * this.R * .6 };
     this.coches = this.coches.filter(c => !c.fuera && Math.hypot(c.x - C.x, c.z - C.z) < this.R * 1.15);
     const via = this.porVia; via.clear(); for (const c of this.coches) { const k = c.e.id * 2 + (c.d > 0 ? 1 : 0); (via.get(k) || via.set(k, []).get(k)).push(c); }

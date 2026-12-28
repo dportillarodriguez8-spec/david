@@ -26,7 +26,7 @@ const Mar = {
         gl_FragColor=vec4(colorAgua(q0,vFogW,mar,n,max(smoothstep(.62,.30,j),esp*.8),t),1.);${GL_NIEBLA}${FIN}}` }));
     this.malla.frustumCulled = false; escena.add(this.malla);
   },
-  actualizar(cam) { this.centro.value.set(cam.position.x, cam.position.z); this.malla.visible = cam.position.y < 3500; }
+  actualizar(cam) { this.centro.value.set(cam.position.x, cam.position.z); this.malla.visible = cam.position.y < 3500 && cam.position.z < 9000; }
 };
 // n: normal analítica; j: jacobiano horizontal (bajo en las crestas que rompen); paso: filtro de ondas menores que la malla
 const GL_OLAS = `

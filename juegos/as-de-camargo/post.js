@@ -47,7 +47,7 @@ const Post = {
   pintar(escena, cam, dt, cerca) {
     const r = this.r, e = this.esc; r.info.autoReset = false; r.info.reset(); r.autoClear = true;
     if (this.alta) {
-      cam.layers.set(0); r.setRenderTarget(e); r.render(escena, cam); const u = Nubes.mat.uniforms; u.prof.value = e.depthTexture; u.iP.value.copy(cam.projectionMatrixInverse); u.iV.value.copy(cam.matrixWorld); u.ojo.value.copy(cam.position); this.pase(Nubes.mat, this.nub);
+      cam.layers.set(0); r.setRenderTarget(e); r.render(escena, cam); const u = Nubes.mat.uniforms; u.prof.value = e.depthTexture; u.iP.value.copy(cam.projectionMatrixInverse); u.iV.value.copy(cam.matrixWorld); u.ojo.value.copy(cam.position); u.ojo.value.y -= 1500 * clamp((cam.position.z - 11000) / 16000, 0, 1); /* la capa sube con la meseta */ this.pase(Nubes.mat, this.nub);
       const o = this.mAo.uniforms; o.prof.value = e.depthTexture; o.iP.value.copy(cam.projectionMatrixInverse); this.pase(this.mAo, this.ao); const n = this.mNub.uniforms; n.nub.value = this.nub.texture; n.ao.value = this.ao.texture; n.prof.value = e.depthTexture; n.px.value.set(1 / this.nub.width, 1 / this.nub.height); n.pa.value.set(1 / this.ao.width, 1 / this.ao.height); this.pase(this.mNub, e); cam.layers.set(CAPA_FX); r.autoClear = false; r.render(escena, cam); cam.layers.enableAll();
     } else { cam.layers.enableAll(); r.setRenderTarget(e); r.render(escena, cam); }
     let img = e.texture; const vista = this.vista.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
