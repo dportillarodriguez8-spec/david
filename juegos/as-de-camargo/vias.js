@@ -56,7 +56,7 @@ const Vias = {
             if(!uni&&k==1)pin=max(pin,raya(at-3.4,.06)*disc);
             if(uni&&h>2.9)pin=max(pin,raya(t,.06)*disc*libre);
             if(k<=5&&!ur)pin=max(pin,raya(at-h+.35,k<=1?.10:.075)*step(5.,dj));
-            if(det&&ur&&k>=5&&k<=8&&h>2.9&&!uni){float b=h-2.05;if(t>0.&&dj>10.){pin=max(pin,raya(t-b,.05)*step(.35,fract(s/1.2)));if(t>b)pin=max(pin,raya((fract(s/5.2)-.5)*5.2,.06));}} // aparcamiento
+            if(det&&ur&&k>=6&&k<=8&&h>2.9&&!uni){float b=h-2.05;if(t>0.&&dj>10.){pin=max(pin,raya(t-b,.05)*step(.35,fract(s/1.2)));if(t>b)pin=max(pin,raya((fract(s/5.2)-.5)*5.2,.06));}} // aparcamiento
             if(ur&&k>=3&&k<=8){float u=(f&1)!=0?db:(f&2)!=0?da:(t>0.?db:da);pin=max(pin,raya(u-5.2,.2)*step(at,h-.3)*step(L*0.+12.,L));} // línea de detención
           }
           gl_FragDepth=z;gl_FragColor=vec4(1.,pin,0.,0.);}` });
@@ -73,7 +73,7 @@ const Vias = {
   },
   puentes(escena) {
     const M = new Malla(), as = [.105, .105, .115], ho = [.52, .50, .47], bl = [.8, .78, .72], es = q => q.ar.filter(i => this.aristas[i].f & MARCA.PUENTE && this.aristas[i].t !== VIA.SENDA).length > 1, y0 = q => Math.max(0, altura(q.x, q.z)) + (es(q) ? 5.5 : .15);
-    for (const e of this.aristas) { if (!(e.f & MARCA.PUENTE) || e.t === VIA.SENDA || e.L < 4) continue; const ya = y0(e.a), yb = y0(e.b), fl = es(e.a) || es(e.b) ? 0 : Math.min(5.5, e.L * .09), n = Math.max(2, Math.ceil(e.L / 7)), h = e.w / 2 + .5, F = []; let pil = 12;
+    for (const e of this.aristas) { if (!(e.f & MARCA.PUENTE) || e.t === VIA.SENDA || e.L < 4) continue; const ya = y0(e.a), yb = y0(e.b), fl = es(e.a) || es(e.b) ? 0 : Math.min(5.5, e.L * .09), pu = e.pu = { ya, yb, fl }, n = Math.max(2, Math.ceil(e.L / 7)), h = e.w / 2 + .5, F = []; let pil = 12;
       for (let i = 0; i <= n; i++) { const s = e.L * i / n, q = this.punto(e, s), y = Math.max(lerp(ya, yb, i / n) + fl * Math.sin(Math.PI * i / n), Math.max(0, altura(q.x, q.z)) + .15), nx = -q.dz, nz = q.dx, P = (t, d) => [q.x + nx * t, y + d, q.z + nz * t]; F.push({ P, y, q }); if (s > pil && s < e.L - 8) { pil += 26; const g = altura(q.x, q.z) - 7; if (y - g > 9) for (const t of e.w > 7 ? [-h * .55, h * .55] : [0]) M.barra(ho, [q.x + nx * t, g, q.z + nz * t], [q.x + nx * t, y - 1, q.z + nz * t], .8); } }
       for (let i = 1; i <= n; i++) { const a = F[i - 1].P, b = F[i].P; M.cara(e.t >= 10 && e.t < 13 ? ho : as, a(-h, 0), b(-h, 0), b(h, 0), a(h, 0)); if (e.t <= 5 && !(e.f & 3) && i % 2) M.cara(bl, a(-.08, .05), b(-.08, .05), b(.08, .05), a(.08, .05));
         for (const k of [-1, 1]) M.cara(ho, a(h * k, -1.3), b(h * k, -1.3), b(h * k, .95), a(h * k, .95)).cara(ho, a(h * k - .3 * k, 0), b(h * k - .3 * k, 0), b(h * k - .3 * k, .95), a(h * k - .3 * k, .95)).cara(ho, a(h * k, .95), b(h * k, .95), b(h * k - .3 * k, .95), a(h * k - .3 * k, .95)); M.cara(ho, a(-h, -1.3), b(-h, -1.3), b(h, -1.3), a(h, -1.3)); } }

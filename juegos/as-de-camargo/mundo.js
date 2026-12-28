@@ -190,7 +190,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(id); g.computeVertexNormals();
     const m = new THREE.Mesh(g, matT(true)); m.renderOrder = 1; escena.add(m);
   }
-  Mar.crear(escena, tex, calidad); this.edificios(escena, calidad); this.celdas.push(...Geo.tendidos(escena)); Geo.depositos(escena); this.hitos(escena); this.prepararArboles(tex.mas.image); if (calidad !== 'alta') this.nubes(escena, calidad);
+  Mar.crear(escena, tex, calidad); this.edificios(escena, calidad); this.celdas.push(...Geo.tendidos(escena)); Geo.depositos(escena); this.hitos(escena); Trafico.crear(escena, calidad); this.prepararArboles(tex.mas.image); if (calidad !== 'alta') this.nubes(escena, calidad);
 };
 
 // ---------- edificios (huellas reales) ----------
@@ -308,7 +308,7 @@ Mundo.nubes = function (escena, calidad) {
   m.frustumCulled = false; m.renderOrder = 5; escena.add(capaFX(m));
 };
 Mundo.actualizar = function (dt, cam) {
-  this.tiempo.value += dt; Mar.actualizar(cam); Vias.actualizar(cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
+  this.tiempo.value += dt; Mar.actualizar(cam); Vias.actualizar(cam); Trafico.actualizar(dt, cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
   const lim = this.calidad === 'alta' ? 9000 : 5000;
   for (const c of this.celdas) c.visible = c.boundingSphere.center.distanceTo(cam.position) - c.boundingSphere.radius < Math.min(lim, c.userData.lim || lim);
   const R = this.calidad === 'alta' ? 7 : 4, ci = Math.floor((cam.position.x + MITAD) / 260), cj = Math.floor((cam.position.z + MITAD) / 260), alto = cam.position.y > 1500, DET = this.calidad === 'alta' ? 2.3 : 1;
