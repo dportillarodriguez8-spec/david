@@ -2,7 +2,8 @@
 // Tráfico sobre la red viaria: cada vehículo recorre aristas del grafo, circula por su derecha, respeta los
 // sentidos únicos, guarda distancia, frena en las curvas y cede el paso en los cruces. Vive alrededor de la cámara.
 const Trafico = {
-  VEL: [32, 25, 14, 15, 19, 14, 8.5, 5.5, 9, 5], coches: [], porVia: new Map(), celdas: new Map(),
+  VEL: [32, 25, 14, 15, 19, 14, 8.5, 5.5, 9, 5], coches: [], porVia: new Map(), celdas: new Map(), obst: [], apar: new Map(), apC: new Set(),
+  IDS: ['cagiga', 'sejos', 'raquera', null, null, 'pisuena', 'mouro', 'dobra', 'cabarga'], pesa: t => t === 3 || t === 4,
   // altura exacta de la malla del terreno, para que las ruedas no se hundan ni floten
   suelo(x, z) { const T = trozo(x, z); if (T === -1) return altura(x, z); let u = (x + MITAD) / 40, v = (z + MITAD) / 40, A = ALT, n = NA, o = 0, q = 50; if (T >= 0) { const c = REINOSA.trozos[T]; u -= c[0] * 64; v -= c[1] * 64; A = ALT3; n = 65; o = T * 4225; q = 40; } u = clamp(u, 0, n - 1.001); v = clamp(v, 0, n - 1.001);
     const i = u | 0, j = v | 0, a = u - i, b = v - j, k = o + j * n + i, h = (a + b < 1 ? A[k] * (1 - a - b) + A[k + 1] * a + A[k + n] * b : A[k + n + 1] * (a + b - 1) + A[k + 1] * (1 - b) + A[k + n] * (1 - a)); return h / q * VE; },
@@ -22,6 +23,7 @@ const Trafico = {
     { const M = new Malla(); cuerpo(M, C, [[-2.5, .93, .86, .34, 2.0], [1.15, .95, .88, .34, 2.05, G], [1.95, .95, .86, .34, 1.22], [2.5, .86, .80, .40, .92]]); cuerpo(M, C, [[1.14, .955, .955, .34, 1.15], [1.96, .955, .94, .34, 1.18]]); luces(M, .68, .82, 2.46, -2.46); M.caja(G, -.66, 1.25, -2.53, .66, 1.75, -2.48); for (const x of [-.96, .96]) for (const z of [-1.55, 1.6]) rueda(M, x, z, .36); L.push({ g: M.fin(), l: 5, b: 3.1 }); }
     { const M = new Malla(), T = [.55, .85, 1]; cuerpo(M, C, [[-5.7, 1.2, 1.18, .35, 3.0], [5.6, 1.2, 1.16, .35, 3.0], [5.8, 1.12, 1.1, .4, 2.9]]); for (const s of [-1, 1]) { M.caja(G, s * 1.21 - .015, 1.35, -5.3, s * 1.21 + .015, 2.45, 5.3); for (let i = -3; i <= 3; i++) M.caja(C, s * 1.215 - .02, 1.3, i * 1.5 - .06, s * 1.215 + .02, 2.5, i * 1.5 + .06); } M.caja(G, -1.05, 1.1, 5.72, 1.05, 2.5, 5.83).caja([3, 1.6, .3], -.7, 2.6, 5.72, .7, 2.82, 5.84).caja(P, -.8, 3, -3, .8, 3.25, 1); luces(M, .9, .75, 5.8, -5.7); for (const x of [-1.21, 1.21]) for (const z of [-3.1, 3.3]) rueda(M, x, z, .48); L.push({ g: M.fin(), l: 11.6, b: 6 }); }
     { const M = new Malla(), B = [.8, .8, .78]; M.caja(B, -1.22, 1.05, -4.1, 1.22, 3.45, 1.75).caja(N, -.5, .55, -4.1, .5, 1.05, 2.4); cuerpo(M, C, [[1.95, 1.15, 1.12, .5, 2.75], [3.7, 1.15, 1.08, .5, 2.7], [4.0, 1.12, 1.1, .5, 1.5]]); M.caja(G, -1.0, 1.55, 3.68, 1.0, 2.45, 3.86); for (const s of [-1, 1]) M.caja(G, s * 1.15 - .015, 1.6, 2.5, s * 1.15 + .015, 2.35, 3.4); luces(M, .85, .85, 4.02, -4.1); for (const x of [-1.18, 1.18]) for (const z of [-2.7, 2.9]) rueda(M, x, z, .48); L.push({ g: M.fin(), l: 8.1, b: 5.4 }); }
+    const k = (i, x, y, z, l, b) => L.push({ g: L[i].g.clone().scale(x, y, z), l, b }); k(0, 1.02, .98, 1.09, 4.7, 2.82); k(0, 1.06, .83, 1.03, 4.42, 2.58); k(0, 1.03, .93, 1.13, 4.82, 2.76); k(1, 1.02, 1.13, .98, 4.2, 2.74);
     return L;
   },
   pintura(m) {
@@ -43,14 +45,29 @@ const Trafico = {
     // faros y pilotos: solo se ven desde el lado al que apuntan
     const g = this.gl = new THREE.BufferGeometry(); for (const n of ['position', 'dir']) g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(this.N * 12), 3).setUsage(THREE.DynamicDrawUsage)); { const t = new Float32Array(this.N * 4); for (let i = 0; i < t.length; i++) t[i] = i % 4 < 2 ? 0 : 1; g.setAttribute('tr', new THREE.BufferAttribute(t, 1)); }
     const p = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { alto: Humo.alto || (Humo.alto = { value: 800 }) }, vertexShader: 'attribute vec3 dir;attribute float tr;uniform float alto;varying vec3 c;void main(){vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;float f=max(dot(normalize(cameraPosition-position),dir),0.),s=mix(1.5,.8,tr)*alto/max(1.,-v.z);gl_PointSize=clamp(s,1.5,34.);c=mix(vec3(3.4,3.,2.3)*pow(f,2.5),vec3(2.6,.12,.05)*sqrt(f),tr)*min(1.,s*.6+.15)*exp(v.z/2600.);}', fragmentShader: 'varying vec3 c;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(c*exp(-r*r*5.)*step(r,1.),1.);}' })); p.frustumCulled = false; escena.add(capaFX(p));
-    this.aparcados(escena, mat, alta);
+    this.aparcados(escena, mat, alta); this.matC = mat; this.alta = alta;
   },
   aparcados(escena, mat, alta) {
     const C = new Map(), M = new THREE.Matrix4(); this.nap = 0;
     for (const e of Vias.aristas) { if (!this.aparca(e) || e.L < 32) continue;
-      for (let i = 3; i * 5.2 < e.L - 13; i++) { if (azar(0, 1) > .66) continue; const s = i * 5.2, q = Vias.punto(e, s), t = e.w / 2 - 1.02, x = q.x - q.dz * t, z = q.z + q.dx * t, k = ((x + MITAD) >> 9) * 4096 + ((z + MITAD) >> 9), tp = azar(0, 1) < .6 ? 0 : azar(0, 1) < .8 ? 1 : 2, c = k + '|' + tp; (C.get(c) || C.set(c, []).get(c)).push([x, this.suelo(x, z), z, q.dx, q.dz]); this.nap++; } }
-    for (const [c, L] of C) { const tp = +c.split('|')[1], im = new THREE.InstancedMesh(this.mod[tp].gp || (this.mod[tp].gp = this.sinLuces(this.mod[tp].g)), mat, L.length); L.forEach((p, i) => { this.base(M, p[0], p[1], p[2], p[3], p[4], 2.6, null); im.setMatrixAt(i, M); im.setColorAt(i, this.color(tp)); }); im.computeBoundingSphere(); im.userData.lim = alta ? 1100 : 450; escena.add(proyecta(im)); Mundo.celdas.push(im); }
+      for (let i = 3; i * 5.2 < e.L - 13; i++) { if (azar(0, 1) > .66) continue; const s = i * 5.2, q = Vias.punto(e, s), t = e.w / 2 - 1.02, x = q.x - q.dz * t, z = q.z + q.dx * t, k = ((x + MITAD) >> 9) * 4096 + ((z + MITAD) >> 9), tp = (r => r < .42 ? 0 : r < .62 ? 1 : r < .72 ? 2 : r < .95 ? 5 : r < .98 ? 8 : 7)(azar(0, 1)), c = k + '|' + tp; (C.get(c) || C.set(c, []).get(c)).push([x, this.suelo(x, z), z, q.dx, q.dz]); this.nap++; } }
+    for (const [c, L] of C) { const tp = +c.split('|')[1], im = new THREE.InstancedMesh(this.mod[tp].gp || (this.mod[tp].gp = this.sinLuces(this.mod[tp].g)), mat, L.length); L.forEach((p, i) => { this.base(M, p[0], p[1], p[2], p[3], p[4], 2.6, null); im.setMatrixAt(i, M); const co = this.color(tp); im.setColorAt(i, co); const a = { ap: true, im, i, x: p[0], z: p[2], dx: p[3], dz: p[4], tp, v: 0, col: co.clone() }, kk = (p[0] >> 6) * 8192 + (p[2] >> 6); (this.apar.get(kk) || this.apar.set(kk, []).get(kk)).push(a); }); im.computeBoundingSphere(); im.userData.lim = alta ? 1100 : 450; escena.add(proyecta(im)); Mundo.celdas.push(im); }
   },
+  // versión cercana: la misma carrocería que se conduce, en una sola malla con colores
+  async cercanosModelos(escena) {
+    const C = { pint: [1, 1, 1], raya: [.8, .78, .7], neg: [.062, .062, .065], int: [.065, .065, .07], vid: [.012, .017, .017], crom: [.72, .73, .75], lla: [.48, .49, .50], llN: [.062, .062, .066], oro: [.4, .28, .1], gom: [.062, .062, .062], disc: [.25, .25, .26], espe: [.6, .65, .7], met: [.2, .2, .21], cue: [.07, .06, .055], pant: [.065, .07, .075], stop: [3, .12, .05], luz: [3, 2.7, 2.2], luz2: [.8, .35, .06], mat: [.75, .74, .70] }, L = [];
+    for (let t = 0; t < this.IDS.length; t++) { const id = this.IDS[t]; let M, E, R; if (id) { ({ M, E, R } = Vehiculos.coche(id, this.alta ? .3 : .15)); for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const m = new THREE.Matrix4().makeTranslation(sx * (E.W / 2 - E.aw / 2 - .025), E.r, sz * E.b / 2); if (sx < 0) m.multiply(new THREE.Matrix4().makeRotationY(Math.PI)); for (const k in R.m) M.geo(k, R.geometria(k), m); } } else M = Taller[t === 3 ? 'autobus' : 'camion'](.35);
+      const im = new THREE.InstancedMesh(M.unida(C), this.matC, 24); im.setColorAt(0, this.color(0)); im.count = 0; im.frustumCulled = false; im.layers.enable(3); escena.add(im); L.push(im); await new Promise(r => setTimeout(r)); } this.near = L; },
+  aparcadosCerca(P) { // cambia los aparcados próximos por su versión detallada
+    if ((this.tA = (this.tA || 0) - 1) > 0) return; this.tA = 12; const h = P.y - altura(P.x, P.z) < 60, Q = this._Q0 ??= new THREE.Matrix4().makeScale(0, 0, 0); for (const a of this.apC) if (!h || a.fuera || Math.hypot(a.x - P.x, a.z - P.z) > 78) { this.apC.delete(a); if (!a.fuera) { this.base(this._M, a.x, 0, a.z, a.dx, a.dz, 2.6, null); a.im.setMatrixAt(a.i, this._M); a.im.instanceMatrix.needsUpdate = true; } }
+    if (h) this.enAparcados(P.x, P.z, 64, a => { if (!this.apC.has(a)) { this.apC.add(a); a.im.setMatrixAt(a.i, Q); a.im.instanceMatrix.needsUpdate = true; } }); },
+  enAparcados(x, z, r, f) { for (let i = (x - r) >> 6; i <= (x + r) >> 6; i++) for (let j = (z - r) >> 6; j <= (z + r) >> 6; j++) for (const a of this.apar.get(i * 8192 + j) || []) if (!a.fuera && Math.abs(a.x - x) < r && Math.abs(a.z - z) < r) f(a); },
+  cercanos(x, z, r, f) { for (const c of this.coches) if (Math.abs(c.x - x) < r && Math.abs(c.z - z) < r) f(c); this.enAparcados(x, z, r, f); },
+  suelta(a) { a.fuera = true; a.im.setMatrixAt(a.i, this._Q0 ??= new THREE.Matrix4().makeScale(0, 0, 0)); a.im.instanceMatrix.needsUpdate = true; this.apC.delete(a); const c = { suelto: true, x: a.x, z: a.z, y: this.suelo(a.x, a.z), dx: a.dx, dz: a.dz, tp: a.tp, col: a.col, v: 0, e: Vias.aristas[0], d: 1, s: 0 }; this.coches.push(c); return c; },
+  saca(c) { if (c.ap) c = this.suelta(c); this.coches.splice(this.coches.indexOf(c), 1); },
+  despeja(x, z, r) { this.coches = this.coches.filter(c => Math.hypot(c.x - x, c.z - z) > r); this.enAparcados(x, z, r, a => { if (Math.hypot(a.x - x, a.z - z) < r) { a.fuera = true; a.im.setMatrixAt(a.i, this._Q0 ??= new THREE.Matrix4().makeScale(0, 0, 0)); a.im.instanceMatrix.needsUpdate = true; } }); },
+  empuja(c, vx, vz, px, pz) { if (c.ap) c = this.suelta(c); const g = c.gol ??= { x: c.dx * c.v, z: c.dz * c.v, r: 0, t: 0 }; g.x += vx; g.z += vz; g.t = 0; g.r += clamp(((pz - c.z) * vx - (px - c.x) * vz) * .55, -3, 3); c.v = 0; },
+  golpes(dt) { for (const c of this.coches) { const g = c.gol; if (!g) continue; const v = Math.hypot(g.x, g.z), k = Math.max(0, v - 6.2 * dt) / (v || 1); g.x *= k; g.z *= k; g.r *= Math.exp(-dt * 2.4); g.t += dt; c.x += g.x * dt; c.z += g.z * dt; if (c.suelto) c.y = Vias.piso(c.x, c.z, c.y + 1); const a = g.r * dt, s = Math.sin(a), q = Math.cos(a), dx = c.dx * q + c.dz * s, dz = c.dz * q - c.dx * s, l = Math.hypot(dx, dz); c.dx = dx / l; c.dz = dz / l; for (const d of [1.2, -1.2]) Choque.casas(c.x + c.dx * d, c.z + c.dz * d, this.suelo(c.x, c.z) + .5, .95, (nx, nz, p) => { c.x += nx * p; c.z += nz * p; const vn = g.x * nx + g.z * nz; if (vn < 0) { g.x -= 1.2 * vn * nx; g.z -= 1.2 * vn * nz; } }); if (v < .15 && g.t > (c.suelto ? .5 : 5)) c.gol = null; } },
   sinLuces(g) { const h = g.clone(), c = h.attributes.color; for (let i = 0; i < c.count; i++) if (c.getX(i) > 1.5) c.setXYZ(i, c.getY(i) > 1 ? .8 : .35, c.getY(i) > 1 ? .8 : .03, c.getY(i) > 1 ? .78 : .03); return h; },
   // matriz de un vehículo apoyado en el suelo por sus dos ejes
   base(M, x, y, z, dx, dz, b, cota) {
@@ -58,28 +75,30 @@ const Trafico = {
     M.set(X[0], U[0], F[0], x, X[1], U[1], F[1], (f + r) / 2, X[2], U[2], F[2], z, 0, 0, 0, 1); },
   elige(c) { // siguiente calle: prefiere seguir recto y por vías importantes
     const n = c.d > 0 ? c.e.b : c.e.a, S = Vias.salidas(c.e, n), g = c.d > 0 ? c.e.L : 0, p = Vias.punto(c.e, g), ux = p.dx * c.d, uz = p.dz * c.d; let tot = 0; const O = [];
-    for (const q of S) { if (q.L < .5 || (q.f & MARCA.TIERRA)) continue; const d = q.a === n ? 1 : -1; if (q.f & MARCA.IDA && d < 0 || q.f & MARCA.VUELTA && d > 0) continue; const r = Vias.punto(q, d > 0 ? 0 : q.L), co = (r.dx * ux + r.dz * uz) * d; if (co < -.75 || (c.tp > 2 && q.t > 6)) continue; const w = (.12 + Math.max(0, co + .3) ** 3) * (q.t === 9 ? .04 : q.t >= 7 ? .4 : 1 + (6 - q.t) * .3); tot += w; O.push([q, d, co, w]); }
+    for (const q of S) { if (q.L < .5 || (q.f & MARCA.TIERRA)) continue; const d = q.a === n ? 1 : -1; if (q.f & MARCA.IDA && d < 0 || q.f & MARCA.VUELTA && d > 0) continue; const r = Vias.punto(q, d > 0 ? 0 : q.L), co = (r.dx * ux + r.dz * uz) * d; if (co < -.75 || (this.pesa(c.tp) && q.t > 6)) continue; const w = (.12 + Math.max(0, co + .3) ** 3) * (q.t === 9 ? .04 : q.t >= 7 ? .4 : 1 + (6 - q.t) * .3); tot += w; O.push([q, d, co, w]); }
     let r = azar(0, tot); for (const o of O) if ((r -= o[3]) <= 0) return { e: o[0], d: o[1], co: o[2] }; return null; },
-  nuevo(cam, lejos) {
-    const a = azar(0, 6.2832), r = lejos ? azar(.55, 1) * this.R : Math.sqrt(azar(0, 1)) * this.R, x = cam.x + Math.cos(a) * r, z = cam.z + Math.sin(a) * r, L = this.celdas.get(((x + MITAD) >> 8) * 4096 + ((z + MITAD) >> 8)); if (!L) return null;
+  nuevo(cam, lejos, R) {
+    const a = azar(0, 6.2832), r = lejos ? azar(.4, 1) * R : Math.sqrt(azar(0, 1)) * R, x = cam.x + Math.cos(a) * r, z = cam.z + Math.sin(a) * r, L = this.celdas.get(((x + MITAD) >> 8) * 4096 + ((z + MITAD) >> 8)); if (!L) return null;
     let w = 0; for (const q of L) w += q[1]; if (azar(0, 1) > w / 2200) return null; let k = azar(0, w), e = null; for (const q of L) if ((k -= q[1]) <= 0) { e = q[0]; break; } if (!e) return null;
-    const d = e.f & MARCA.IDA ? 1 : e.f & MARCA.VUELTA ? -1 : azar(0, 1) < .5 ? 1 : -1, s = azar(6, e.L - 6), u = azar(0, 1), tp = e.t <= 5 && u < .05 ? 3 : e.t <= 4 && u < .13 ? 4 : u < .28 ? 2 : u < .58 ? 1 : 0;
+    const d = e.f & MARCA.IDA ? 1 : e.f & MARCA.VUELTA ? -1 : azar(0, 1) < .5 ? 1 : -1, s = azar(6, e.L - 6), u = azar(0, 1), tp = e.t <= 5 && u < .05 ? 3 : e.t <= 4 && u < .13 ? 4 : u < .26 ? 2 : u < .46 ? 1 : u < .68 ? 5 : u < .72 ? 8 : u < .735 ? 6 : u < .75 ? 7 : 0;
     for (const o of this.porVia.get(e.id * 2 + (d > 0 ? 1 : 0)) || []) if (Math.abs(o.s - s) < 16) return null;
     const c = { e, d, s, tp, v: this.VEL[e.t] * .8, k: azar(0, 1) < .3 ? 1 : 0, br: azar(.85, 1.1), sig: undefined, col: this.color(tp).clone(), par: 0 }; if (d < 0) c.s = s; const q = this.meta(c); c.x = q[0]; c.z = q[1]; c.dx = q[2]; c.dz = q[3]; return c; },
   meta(c) { const p = Vias.punto(c.e, c.s), t = this.carril(c.e, c.d, c.k); return [p.x - p.dz * t, p.z + p.dx * t, p.dx * c.d, p.dz * c.d]; },
   actualizar(dt, cam) {
-    if (!this.im) return; const P = cam.position, alto = P.y - altura(P.x, P.z) > 1900; for (const i of this.im) i.visible = !alto; this.so.visible = !alto; if (alto || dt <= 0) return; dt = Math.min(dt, .1); this.t = (this.t || 0) + dt;
-    const f = _s.set(0, 0, -1).applyQuaternion(cam.quaternion), l = Math.hypot(f.x, f.z) || 1, C = { x: P.x + f.x / l * this.R * .6, z: P.z + f.z / l * this.R * .6 };
-    this.coches = this.coches.filter(c => !c.fuera && Math.hypot(c.x - C.x, c.z - C.z) < this.R * 1.15);
-    const via = this.porVia; via.clear(); for (const c of this.coches) { const k = c.e.id * 2 + (c.d > 0 ? 1 : 0); (via.get(k) || via.set(k, []).get(k)).push(c); }
-    for (let n = this.primera ? 60 : 4000; n-- && this.coches.length < this.N;) { const c = this.nuevo(C, this.primera); if (c) { this.coches.push(c); const k = c.e.id * 2 + (c.d > 0 ? 1 : 0); (via.get(k) || via.set(k, []).get(k)).push(c); } } this.primera = true;
+    if (!this.im) return; const P = cam.position, alto = P.y - altura(P.x, P.z) > 1900; for (const i of this.im) i.visible = !alto; this.so.visible = !alto; if (alto || dt <= 0) return; dt = Math.min(dt, .1); this.t = (this.t || 0) + dt; const calle = P.y - altura(P.x, P.z) < 60, RM = calle ? this.R * .55 : this.R, NM = calle ? this.N * .45 | 0 : this.N; this.calle = calle;
+    const f = _s.set(0, 0, -1).applyQuaternion(cam.quaternion), l = Math.hypot(f.x, f.z) || 1, C = { x: P.x + f.x / l * RM * .5, z: P.z + f.z / l * RM * .5 };
+    this.coches = this.coches.filter(c => !c.fuera && Math.hypot(c.x - C.x, c.z - C.z) < RM * 1.15);
+    this.golpes(dt, P); const via = this.porVia; via.clear(); for (const c of this.coches) { if (c.suelto) continue; const k = c.e.id * 2 + (c.d > 0 ? 1 : 0); (via.get(k) || via.set(k, []).get(k)).push(c); }
+    for (let n = this.primera ? 60 : 4000; n-- && this.coches.length < NM;) { const c = this.nuevo(C, this.primera, RM); if (c && Math.hypot(c.x - P.x, c.z - P.z) > (this.primera ? calle ? 260 : 0 : 30)) { this.coches.push(c); const k = c.e.id * 2 + (c.d > 0 ? 1 : 0); (via.get(k) || via.set(k, []).get(k)).push(c); } } this.primera = true;
     const av = c => c.d > 0 ? c.s : c.e.L - c.s; for (const L of via.values()) L.sort((a, b) => av(b) - av(a));
     for (const [, L] of via) for (let i = 0; i < L.length; i++) {
       const c = L[i], e = c.e, resta = e.L - av(c), lg = this.mod[c.tp].l; if (c.sig === undefined) c.sig = this.elige(c);
-      let vm = this.VEL[e.t] * (e.f & MARCA.URBANA ? Math.min(1, 13.5 / this.VEL[e.t]) : 1) * c.br * (c.tp > 2 ? .85 : 1), del = null, hueco = 1e3;
+      let vm = this.VEL[e.t] * (e.f & MARCA.URBANA ? Math.min(1, 13.5 / this.VEL[e.t]) : 1) * c.br * (this.pesa(c.tp) ? .85 : 1), del = null, hueco = 1e3;
       for (let j = i - 1; j >= 0; j--) if (L[j].k === c.k || !(e.f & 3) || e.w < 5.8) { del = L[j]; hueco = av(del) - av(c) - (lg + this.mod[del.tp].l) / 2; break; }
       const frena = (d, v) => { vm = Math.min(vm, Math.sqrt(Math.max(0, v * v + 2 * 2.6 * Math.max(0, d)))); };
       if (!del && c.sig && resta < 70) { const Q = via.get(c.sig.e.id * 2 + (c.sig.d > 0 ? 1 : 0)); if (Q && Q.length) { const o = Q[Q.length - 1]; if (o !== c) { del = o; hueco = resta + av(o) - (lg + this.mod[o.tp].l) / 2; } } }
+      if (c.gol) { c.v = 0; continue; }
+      for (const o of this.obst) { const ox = o.x - c.x, oz = o.z - c.z, l = ox * c.dx + oz * c.dz; if (l > 0 && l < 60 && Math.abs(ox * c.dz - oz * c.dx) < (c.par > 6 ? .25 + o.r * .8 : 1.05 + o.r)) { frena(l - lg / 2 - o.l - 1.6 - c.v * .5, Math.max(0, o.vx * c.dx + o.vz * c.dz)); if (o.yo && c.par > 3.5 && Math.random() < dt * .35) Sonido.pita(Math.hypot(c.x - P.x, c.z - P.z)); } }
       if (del) frena(hueco - 2 - c.v * .9, del.v);
       if (c.sig) { const g = c.sig.co; if (g < .92) frena(resta - 3, g < .35 ? 4 : g < .7 ? 6.5 : 10); if (c.sig.e.t > e.t) frena(resta, this.VEL[c.sig.e.t]); } else frena(resta - 6, 2.5);
       const n = c.d > 0 ? e.b : e.a; if (n.cr === undefined) n.cr = Vias.cruce(n) && !n.ar.some(q => Vias.aristas[q].t < 2);
@@ -91,12 +110,13 @@ const Trafico = {
       const q = this.meta(c), b = this.mod[c.tp].b / 2, fx = q[0] + q[2] * b, fz = q[1] + q[3] * b; let ax = c.x + c.dx * b, az = c.z + c.dz * b; const vx = fx - ax, vz = fz - az, D = Math.hypot(vx, vz), mx = c.v * dt * 1.35 + .004; if (D > 14) { c.x = q[0]; c.z = q[1]; c.dx = q[2]; c.dz = q[3]; } else { const m = D > mx ? mx / D : 1; ax += vx * m; az += vz * m; let rx = c.x - c.dx * b, rz = c.z - c.dz * b, ux = ax - rx, uz = az - rz; const u = Math.hypot(ux, uz) || 1; c.dx = ux / u; c.dz = uz / u; c.x = ax - c.dx * b; c.z = az - c.dz * b; }
     }
     // volcado a la GPU
-    const N = this.im.map(() => 0), M = this._M || (this._M = new THREE.Matrix4()), S = this._S || (this._S = new THREE.Matrix4()), po = this.gl.attributes.position, di = this.gl.attributes.dir; let k = 0;
+    const N = this.im.map(() => 0), NC = N.slice(), r2 = this.near ? 75 * 75 : 0, M = this._M || (this._M = new THREE.Matrix4()), S = this._S || (this._S = new THREE.Matrix4()), po = this.gl.attributes.position, di = this.gl.attributes.dir; let k = 0;
     for (const c of this.coches) {
-      const m = this.mod[c.tp], i = N[c.tp]++, im = this.im[c.tp]; this.base(M, c.x, 0, c.z, c.dx, c.dz, m.b, c.e.pu ? (x, z) => this.cota(c.e, clamp(c.s + ((x - c.x) * c.dx + (z - c.z) * c.dz) * c.d, 0, c.e.L), x, z) : null); im.setMatrixAt(i, M); im.setColorAt(i, c.col);
-      const E = M.elements, an = c.tp > 2 ? 3.1 : 2.3, w = c.tp > 2 ? .88 : .6; S.copy(M); const s = S.elements; for (let q = 0; q < 3; q++) { s[q] *= an; s[8 + q] *= m.l * 1.12; } s[12] = E[12] - SOL_LUZ.x * .35; s[13] = E[13] + .06; s[14] = E[14] - SOL_LUZ.z * .35; this.so.setMatrixAt(k, S);
+      const m = this.mod[c.tp], ce = (c.x - P.x) ** 2 + (c.z - P.z) ** 2 < r2 && NC[c.tp] < 24, i = ce ? NC[c.tp]++ : N[c.tp]++, im = (ce ? this.near : this.im)[c.tp]; this.base(M, c.x, 0, c.z, c.dx, c.dz, m.b, c.suelto ? (x, z) => Vias.piso(x, z, c.y + 1) : c.e.pu ? (x, z) => this.cota(c.e, clamp(c.s + ((x - c.x) * c.dx + (z - c.z) * c.dz) * c.d, 0, c.e.L), x, z) : null); im.setMatrixAt(i, M); im.setColorAt(i, c.col);
+      const E = M.elements, an = this.pesa(c.tp) ? 3.1 : 2.3, w = this.pesa(c.tp) ? .88 : .6; S.copy(M); const s = S.elements; for (let q = 0; q < 3; q++) { s[q] *= an; s[8 + q] *= m.l * 1.12; } s[12] = E[12] - SOL_LUZ.x * .35; s[13] = E[13] + .06; s[14] = E[14] - SOL_LUZ.z * .35; this.so.setMatrixAt(k, S);
       for (let q = 0; q < 4; q++) { const d = q < 2 ? 1 : -1, lx = q % 2 ? w : -w, lz = d * (m.l / 2 + .08), o = k * 4 + q; po.setXYZ(o, E[12] + E[0] * lx + E[8] * lz + E[4] * .72, E[13] + E[1] * lx + E[9] * lz + E[5] * .72, E[14] + E[2] * lx + E[10] * lz + E[6] * .72); di.setXYZ(o, E[8] * d, E[9] * d, E[10] * d); } k++;
     }
+    if (this.near) { this.aparcadosCerca(P); for (const a of this.apC) { if (NC[a.tp] >= 24) break; this.base(M, a.x, 0, a.z, a.dx, a.dz, 2.6, null); const im = this.near[a.tp], i = NC[a.tp]++; im.setMatrixAt(i, M); im.setColorAt(i, a.col); } this.near.forEach((im, i) => { im.count = NC[i]; im.visible = NC[i] > 0; if (NC[i]) im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; }); }
     this.im.forEach((im, i) => { im.count = N[i]; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true; }); this.so.count = k; this.so.instanceMatrix.needsUpdate = true; this.gl.setDrawRange(0, k * 4); po.needsUpdate = di.needsUpdate = true;
   }
 };

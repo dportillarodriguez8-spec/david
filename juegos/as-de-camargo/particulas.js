@@ -10,7 +10,8 @@ const TIPOS = {
   destello: { c: [4, 2.2, 1], o: 0, v: .26, a: 80, b: 150, g: 0, d: 0, t: 0, r: 0 },
   agua: { c: [.52, .47, .48], o: .5, v: 1.9, a: 3, b: 17, g: -26, d: .7, t: 5, r: 0 },
   bengala: { c: [6, 3.2, 1.3], o: 0, v: .09, a: 4.5, b: 2.5, g: 0, d: 0, t: 0, r: 0 },
-  polvo: { c: [.26, .22, .17], o: .55, v: 1.2, a: 2, b: 13, g: 1, d: 1.5, t: 6, r: 0 }
+  polvo: { c: [.26, .22, .17], o: .55, v: 1.2, a: 2, b: 13, g: 1, d: 1.5, t: 6, r: 0 },
+  derrape: { c: [.50, .47, .46], o: .34, v: 2.4, a: 1.6, b: 11, g: 1.2, d: 1.6, t: 4, r: 0 }
 };
 const NTIPO = Object.fromEntries(Object.keys(TIPOS).map((k, i) => [k, i]));
 const Humo = { ME: 64,

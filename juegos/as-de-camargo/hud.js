@@ -3,6 +3,7 @@ const HUD = { c: null,
   medir() { const c = this.c = document.getElementById('hud'); this.k = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * this.k; c.height = innerHeight * this.k; this.x = c.getContext('2d'); if (!this.mapa && Mundo.celdas.length) { const m = this.mapa = document.createElement('canvas'); m.width = m.height = 768; const i = $('satm'); m.getContext('2d').drawImage(i, 0, 0, 768, 768); } },
   proy(p) { const v = p.clone().applyMatrix4(cam.matrixWorldInverse), d = v.z > -1; v.applyMatrix4(cam.projectionMatrix); return { x: (v.x * .5 + .5) * ANCHO, y: (-v.y * .5 + .5) * ALTO, d }; },
   pintar(dt) {
+    if (J.modo === 'mundo' && Calle.quien !== 'avion') return Mapa.hud(dt);
     const x = this.x, W = ANCHO, H = ALTO, V1 = '#b6ffc9', R = '#ff5a3c', A = '#ffc061', mini = W < 700 || H < 480; x.setTransform(this.k, 0, 0, this.k, 0, 0); x.clearRect(0, 0, W, H); x.lineWidth = 1.6; x.lineJoin = 'round'; x.shadowColor = 'rgba(0,18,10,.95)'; x.shadowBlur = 4;
     const F = (s, w = 400) => { x.font = `${w} ${s}px "B612 Mono",ui-monospace,monospace`; }, tx = (t, a, b, al = 'left', c = V1) => { x.fillStyle = c; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(t, a, b); }, ln = (...p) => { x.beginPath(); for (let i = 0; i < p.length; i += 2) i ? x.lineTo(p[i], p[i + 1]) : x.moveTo(p[i], p[i + 1]); x.stroke(); };
     x.strokeStyle = V1; if (yo.muerto) return;

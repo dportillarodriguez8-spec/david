@@ -1,0 +1,31 @@
+'use strict';
+// Cosas que hacer por el mundo abierto: carreras contra el reloj, reparto y derrapes. Sin violencia y con récords.
+const Encargos = {
+  L: [], act: null, cerca: null,
+  crear() {
+    if (this.L.length) return; const en = (id, s, n, d, e, u, o) => { const p = UTM(e, u), v = Vias.cercana(p.x, p.z, 126, q => q.t >= 3 && q.t <= 8 && !q.pu && !(q.f & MARCA.TIERRA)) || Vias.cercana(p.x, p.z, 126, q => q.t <= 9 && !q.pu); if (!v) return; let m = 1e9, k = 0; for (let i = 0; i <= v.L; i += 3) { const q = Vias.punto(v, i), D = Math.hypot(q.x - p.x, q.z - p.z); if (D < m) { m = D; k = i; } } const q = Vias.punto(v, k), t = v.w / 2 - 1; this.L.push({ id, s, n, d, x: q.x - q.dz * t, z: q.z + q.dx * t, ...o }); };
+    en('reinosa', '1', 'De Camargo a Reinosa', 'Baja a Reinosa por la A-67 o por las Hoces de Bárcena, tan rápido como puedas.', 430560, 4808700, { tipo: 'carrera', a: ['Reinosa'], t: 2100 });
+    en('cabarga', '2', 'Subida a Peña Cabarga', 'Del llano al mirador, todo curvas.', 432900, 4805950, { tipo: 'carrera', a: ['Peña Cabarga'], t: 700 });
+    en('bahia', '3', 'Vuelta a la bahía', 'Santander, El Sardinero y la Magdalena contra el reloj.', 431693, 4807414, { tipo: 'carrera', a: ['Santander', 'El Sardinero', 'Palacio de la Magdalena'], t: 900 });
+    en('reparto', '4', 'Reparto en Camargo', 'Cinco paquetes por los pueblos del valle antes de que acabe el tiempo.', 430262, 4808939, { tipo: 'reparto' });
+    en('derrape', '5', 'Escuela de derrapes', 'Un minuto para sumar todo el derrape que puedas.', 430096, 4808231, { tipo: 'derrape', t: 60 });
+    const g = new THREE.CylinderGeometry(1, 1, 1, 40, 1, true); g.translate(0, .5, 0); const mk = c => { const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color(...c) }, t: Mundo.tiempo }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform vec3 c;uniform float t;void main(){float a=pow(1.-u.y,2.4)*(.75+.25*sin(t*3.));gl_FragColor=vec4(c*a,1.);}' })); m.frustumCulled = false; escena.add(capaFX(m)); return m; };
+    for (const e of this.L) { e.m = mk([1.5, 1.05, .25]); this.pon(e.m, e.x, e.z, 2.2, 1.6); } this.mD = mk([1.5, .35, 1.4]); this.mD.visible = false;
+  },
+  pon(m, x, z, r, h) { m.position.set(x, Vias.piso(x, z, 1e4) + .05, z); m.scale.set(r, h, r); },
+  lugar(n) { const l = LUGARES.find(q => q.n === n).p, e = Ruta.nodoCerca(l.x, l.z), q = Vias.punto(e.e, e.s); return { x: q.x, z: q.z, n }; },
+  empieza() {
+    const e = this.cerca; if (!e || this.act) return; if (!Calle.veh) return radio('', 'Vuelve con un vehículo', 2.5); const A = this.act = { e, t: 0, k: 0, P: [], pts: 0 }; if (e.tipo === 'carrera') { A.P = e.a.map(n => this.lugar(n)); A.lim = e.t; }
+    if (e.tipo === 'reparto') { let p = { x: e.x, z: e.z }, L = 0; for (let i = 0; i < 5; i++) for (let n = 0; n < 60; n++) { const a = azar(0, 6.283), r = azar(500, 1700), q = Vias.cercana(p.x + Math.sin(a) * r, p.z + Math.cos(a) * r, 100, q => q.t >= 6 && q.t <= 8 && q.nom && !q.pu && Ruta.red(q)); if (!q) continue; const k = Vias.punto(q, q.L / 2); if (Math.hypot(k.x - e.x, k.z - e.z) > 3200) continue; const c = Ruta.calcula(p, k); if (!c) continue; for (let j = 1; j < c.length; j++) L += Math.hypot(c[j][0] - c[j - 1][0], c[j][1] - c[j - 1][1]); p = { x: k.x, z: k.z, n: CALLES.nombres[q.nom] }; A.P.push(p); break; } A.lim = L / 11 + 45; }
+    if (e.tipo === 'derrape') A.lim = e.t; for (const q of this.L) q.m.visible = false; cartel(e.n, e.d, 3.5); if (A.P.length) this.va(); Audio80.anillo(); botonera();
+  },
+  va() { const A = this.act, p = A.P[A.k]; Ruta.marca(p.x, p.z, p.n); Ruta.destino.fijo = true; this.mD.visible = true; this.pon(this.mD, p.x, p.z, 6, 5); },
+  acaba(ok, t) { const A = this.act, e = A.e; this.act = null; this.mD.visible = false; Ruta.borra(); for (const q of this.L) q.m.visible = true; if (ok) { const k = 'enc.' + e.id, v = e.tipo === 'derrape' ? Math.round(A.pts) : A.t, r = guarda.leer(k, null), rec = r === null || (e.tipo === 'derrape' ? v > r : v < r); if (rec) guarda.poner(k, v); cartel(rec ? 'Nuevo récord' : 'Completado', this.marca(e, v) + (rec || r === null ? '' : '. Tu récord: ' + this.marca(e, r)), 5); Audio80.anillo(); } else cartel('Se acabó', t, 3); botonera(); },
+  marca: (e, v) => e.tipo === 'derrape' ? v.toLocaleString('es-ES') + ' puntos' : reloj(v),
+  actualizar(dt) {
+    const P = Calle.P, A = this.act; this.t = (this.t || 0) - dt; if (this.t < 0) { this.t = .2; const c = A || Calle.quien === 'avion' || (Calle.veh && Calle.veh.vel > 5) ? null : this.L.find(e => Math.hypot(e.x - P.x, e.z - P.z) < 5.5); if (c !== this.cerca) { this.cerca = c; const b = $('benc'); b.hidden = !c; if (c) { const r = guarda.leer('enc.' + c.id, null); b.textContent = (TACTIL ? '' : 'E  ') + 'Empezar: ' + c.n + (r === null ? '' : ' (récord ' + this.marca(c, r) + ')'); } } }
+    if (!A) return; A.t += dt; if (A.t > A.lim) return A.e.tipo === 'derrape' ? this.acaba(true) : this.acaba(false, 'Te has quedado sin tiempo'); if (A.P.length) { const p = A.P[A.k]; if (Math.hypot(P.x - p.x, P.z - p.z) < 14) { A.k++; Audio80.anillo(); if (A.k >= A.P.length) return this.acaba(true); aviso(A.e.tipo === 'reparto' ? 'Entregado' : 'Punto de paso'); this.va(); } }
+    else if (Calle.veh) { const v = Calle.veh, be = Math.abs(Math.atan2(v.w, Math.abs(v.u) + .1)); if (v.vel > 6 && be > .18 && v.u > 0) { A.co = Math.min(5, (A.co || 1) + dt * .6); A.pts += be * v.vel * dt * 14 * A.co; } else A.co = Math.max(1, (A.co || 1) - dt * 2); }
+  },
+  hud(x, F, tx, W, H, mini, s) { const A = this.act; if (!A) return; const q = Math.max(0, A.lim - A.t), y = mini ? 100 : 128; F(34, 700); tx(A.e.tipo === 'carrera' ? reloj(A.t) : reloj(q), W / 2, y, 'center', q < 15 ? '#ff7a5c' : '#fff'); F(18, 500); tx(A.e.tipo === 'derrape' ? Math.round(A.pts).toLocaleString('es-ES') + ' puntos, x' + (A.co || 1).toFixed(1).replace('.', ',') : A.e.tipo === 'reparto' ? 'Paquete ' + (A.k + 1) + ' de ' + A.P.length : 'Límite ' + reloj(A.lim), W / 2, y + 22 * s, 'center', '#ffd9a8'); }
+};

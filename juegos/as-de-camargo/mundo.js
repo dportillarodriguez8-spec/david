@@ -239,16 +239,26 @@ Mundo.densidad = function () {
   const U = new Uint8Array(N * N * 4); A.forEach((v, i) => { U[i * 4] = Math.min(255, v * 255); U[i * 4 + 3] = 255; });
   const t = new THREE.DataTexture(U, N, N); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 };
+// Los rectángulos de las casas son aproximados y a veces pisan la calle: se recorta lo que invade la calzada
+Mundo.despejaCalles = function (hash) {
+  for (const e of Vias.aristas) { if (e.t > 9 || e.pu) continue; const R = e.w / 2 + (e.t < 9 ? .9 : .2); for (let s = 0; s <= e.L; s += 3) { const q = Vias.punto(e, s);
+    for (let a = Math.floor((q.x - R) / 32); a <= Math.floor((q.x + R) / 32); a++) for (let b = Math.floor((q.z - R) / 32); b <= Math.floor((q.z + R) / 32); b++) for (const h of hash.get(a * 8192 + b) || []) {
+      if (h.fuera) continue; const c = h.co ??= Math.cos(h.r), n = h.si ??= Math.sin(h.r), dx = q.x - h.x, dz = q.z - h.z, u = dx * c - dz * n, v = dx * n + dz * c, A = h.a / 2, B = h.b / 2, cu = clamp(u, -A, A), cv = clamp(v, -B, B); if (Math.hypot(u - cu, v - cv) >= R) continue;
+      const O = [[u - R + A, h.b, (u - R - A) / 2, 0, 0], [A - u - R, h.b, (u + R + A) / 2, 0, 0], [h.a, v - R + B, 0, (v - R - B) / 2, 1], [h.a, B - v - R, 0, (v + R + B) / 2, 1]]; let m = -1, r = null; for (const o of O) if (o[0] > 0 && o[1] > 0 && o[0] * o[1] > m) { m = o[0] * o[1]; r = o; }
+      if (!r || Math.min(r[0], r[1]) < 4.2) { h.fuera = true; continue; } h.a = r[0]; h.b = r[1]; h.x += r[2] * c + r[3] * n; h.z += -r[2] * n + r[3] * c; } } }
+  for (const [k, L] of hash) if (L.some(h => h.fuera)) hash.set(k, L.filter(h => !h.fuera));
+};
 Mundo.edificios = function (escena) {
   const cb = UTM(434933, 4812237), propios = [[cb.x, cb.z, 48], ...CALLES.iglesias.map(g => [g[0], g[1], g[2] * .42])];
   const dv = new DataView(bytes(DATOS.edificios)), n = dv.byteLength / 8, d3 = new DataView(bytes(REINOSA.edificios)), n3 = d3.byteLength / 10, cel = new Map(), hash = this.casas = new Map();
-  for (let i = 0; i < n + n3; i++) {
+  const todas = []; for (let i = 0; i < n + n3; i++) {
     let e; if (i < n) { const o = i * 8; e = { x: dv.getUint16(o, true) / 3 - MITAD, z: dv.getUint16(o + 2, true) / 3 - MITAD, a: dv.getUint8(o + 4), b: dv.getUint8(o + 5), r: dv.getUint8(o + 6) / 256 * Math.PI, h: dv.getUint8(o + 7) / 2 }; }
     else { const o = (i - n) * 10, [ci, cj] = REINOSA.trozos[d3.getUint8(o)]; e = { x: d3.getUint16(o + 2, true) / 25 + ci * TROZO - MITAD, z: d3.getUint16(o + 4, true) / 25 + cj * TROZO - MITAD, a: d3.getUint8(o + 6), b: d3.getUint8(o + 7), r: d3.getUint8(o + 8) / 256 * Math.PI, h: d3.getUint8(o + 9) / 2 }; }
     if (propios.some(p => Math.hypot(p[0] - e.x, p[1] - e.z) < p[2])) continue;
-    const pl = Geo.tipoEdificio(e), k = Math.floor((e.x + MITAD) / 1024) + ',' + Math.floor((e.z + MITAD) / 1024) + ',' + pl; { const R = Math.hypot(e.a, e.b) / 2; for (let a = Math.floor((e.x - R) / 32); a <= Math.floor((e.x + R) / 32); a++) for (let b = Math.floor((e.z - R) / 32); b <= Math.floor((e.z + R) / 32); b++) { const q = a * 8192 + b; (hash.get(q) || hash.set(q, []).get(q)).push(e); } }
-    (cel.get(k) || cel.set(k, []).get(k)).push(e);
+    { const R = Math.hypot(e.a, e.b) / 2; for (let a = Math.floor((e.x - R) / 32); a <= Math.floor((e.x + R) / 32); a++) for (let b = Math.floor((e.z - R) / 32); b <= Math.floor((e.z + R) / 32); b++) { const q = a * 8192 + b; (hash.get(q) || hash.set(q, []).get(q)).push(e); } }
+    todas.push(e);
   }
+  this.despejaCalles(hash); for (const e of todas) { if (e.fuera) continue; const pl = Geo.tipoEdificio(e), k = Math.floor((e.x + MITAD) / 1024) + ',' + Math.floor((e.z + MITAD) / 1024) + ',' + pl; (cel.get(k) || cel.set(k, []).get(k)).push(e); }
   const mat = PBR.edificio(new THREE.MeshStandardMaterial({ vertexColors: true, envMap: this.entorno, envMapIntensity: .55 }));
   const gs = Geo.edificios(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), col = new THREE.Color();
   for (const [k, L] of cel) {
@@ -318,14 +328,14 @@ Mundo.prepararArboles = function (img) {
 Mundo.detalle = function (g, cerca) { if (g.cerca === cerca) return; g.cerca = cerca; g.children.forEach((m, i) => { m.geometry = this.especies[i][cerca ? 0 : 1]; }); };
 Mundo.celdaArboles = function (ci, cj, cerca) {
   let g = this.libres.pop(); if (!g) { g = new THREE.Group(); for (const e of this.especies) g.add(new THREE.InstancedMesh(e[1], this.matArbol, 330)); proyecta(g); }
-  const n = [0, 0, 0]; let tot = 0, s = (ci * 7919 + cj * 104729) >>> 0;
+  const n = [0, 0, 0], tr = g.tr ??= new Float32Array(990); g.nt = 0; let tot = 0, s = (ci * 7919 + cj * 104729) >>> 0;
   const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), E = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), c = new THREE.Color(), dens = this.calidad === 'alta' ? .46 : .2;
   for (let j = 0; j < 26 && tot < 330; j++) for (let i = 0; i < 26 && tot < 330; i++) {
     const px = ci * 26 + i, pz = cj * 26 + j; if (!this.hayArbol(px, pz) || r() > dens) continue;
     const x = (px + r()) * 10 - MITAD, z = (pz + r()) * 10 - MITAD, y = altura(x, z), v = .6 + r() * .7;
     // rodales: eucalipto en ladera, pino a manchas y frondosas en el fondo del valle
     const f = Math.sin(x * .0031 + 1) + Math.sin(z * .0043) + Math.sin((x + z) * .0017 + 2), k = r() < .12 ? 0 : f > .9 ? 2 : y > 70 && f > -1.1 ? 1 : 0, e = (k === 1 ? 4.2 : 3) + r() * 2.6, C = [[.10, .16, .045], [.10, .155, .075], [.05, .10, .045]][k];
-    M.compose(P.set(x, y - .3, z), Q.setFromAxisAngle(Y, r() * 6.28), E.set(e, e * (.85 + r() * .45), e)); const m = g.children[k]; m.setMatrixAt(n[k], M); m.setColorAt(n[k]++, c.setRGB(C[0] * v + r() * .02, C[1] * v, C[2] * v)); tot++;
+    M.compose(P.set(x, y - .3, z), Q.setFromAxisAngle(Y, r() * 6.28), E.set(e, e * (.85 + r() * .45), e)); const m = g.children[k]; m.setMatrixAt(n[k], M); tr[g.nt++] = x; tr[g.nt++] = z; tr[g.nt++] = e * .055 + .08; m.setColorAt(n[k]++, c.setRGB(C[0] * v + r() * .02, C[1] * v, C[2] * v)); tot++;
   }
   g.children.forEach((m, i) => { m.count = n[i]; m.visible = n[i] > 0; if (n[i]) { m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; m.computeBoundingSphere(); } });
   g.cerca = undefined; this.detalle(g, cerca); this.escena.add(g); Sombras.sucio = true; return g;
@@ -347,7 +357,7 @@ Mundo.nubes = function (escena, calidad) {
   m.frustumCulled = false; m.renderOrder = 5; escena.add(capaFX(m));
 };
 Mundo.actualizar = function (dt, cam) {
-  this.tiempo.value += dt; this.detalleSuelo(cam.position); Mar.actualizar(cam); Vias.actualizar(cam); Trafico.actualizar(dt, cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
+  this.tiempo.value += dt; Luz.actualizar(dt); Clima.actualizar(dt, cam); this.detalleSuelo(cam.position); Mar.actualizar(cam); Vias.actualizar(cam); Trafico.actualizar(dt, cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
   const lim = this.calidad === 'alta' ? 9000 : 5000;
   for (const c of this.celdas) c.visible = c.boundingSphere.center.distanceTo(cam.position) - c.boundingSphere.radius < Math.min(lim, c.userData.lim || lim);
   const R = this.calidad === 'alta' ? 7 : 4, ci = Math.floor((cam.position.x + MITAD) / 260), cj = Math.floor((cam.position.z + MITAD) / 260), alto = cam.position.y - altura(cam.position.x, cam.position.z) > 1500, DET = this.calidad === 'alta' ? 2.3 : 1;
