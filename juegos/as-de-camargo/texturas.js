@@ -38,7 +38,7 @@ const PBR = { AVION: 0, REVOCO: 1, TEJA: 2, CHAPA: 3, HORMIGON: 4, HIERBA: 5, RO
         else{vec3 z0=vT;float hf=(ruido(z0.xy*2.3+z0.z)+ruido(z0.zy*2.3+z0.x))*.5,hg=(ruido(z0.xy*6.+z0.z)+ruido(z0.zy*6.+z0.x))*.5;float v=abs(dot(normalize(vNormal),normalize(vViewPosition)));if(mix(hf,hg,.6)<.55-v*.8)discard;diffuseColor.rgb*=.45+1.2*hf*hg*2.;}`)
         .replace('#include <normal_fragment_maps>', 'normal=normalize(vNormal);')
         .replace('#include <opaque_fragment>', 'gl_FragColor=vec4(outgoingLight,diffuseColor.a);')
-        .replace('#include <emissivemap_fragment>', '{vec3 rA=normalize(vFogW);totalEmissiveRadiance+=fol*diffuseColor.rgb*LUZ_SOL*.9*pow(max(dot(rA,SOL),0.),4.);}'); };
+        .replace('#include <emissivemap_fragment>', '{vec3 rA=normalize(vFogW);totalEmissiveRadiance+=fol*diffuseColor.rgb*LUZ_SOL*.9*pow(max(dot(rA,ASTRO),0.),4.);}'); };
     m.customProgramCacheKey = () => 'arbol'; return m;
   },
   // obra civil: asfalto en el tablero y hormigón en pretiles y pilas, proyectados en coordenadas de mundo
@@ -78,7 +78,7 @@ const PBR = { AVION: 0, REVOCO: 1, TEJA: 2, CHAPA: 3, HORMIGON: 4, HIERBA: 5, RO
         .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(capa>2.5&&capa<3.5?.45:0.,.92,vid);')
         .replace('#include <normal_fragment_maps>', `{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(uq),s1=dFdy(uq);vec3 a=cross(q1,normal),b=cross(normal,q0);
           vec3 tt=a*s0.x+b*s1.x,bb=a*s0.y+b*s1.y;float dt=max(dot(tt,tt),dot(bb,bb));if(dt>0.){vec2 pn=(pb.rg*2.-1.)*(1.-vid)*(1.-smoothstep(300.,1200.,d0));normal=normalize(normal-(tt*pn.x+bb*pn.y)*inversesqrt(dt));}}`)
-        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(2.7,1.15,.32)*(vid*step(.87,h21(cv+floor(vS)))*(.35+.65*h21(cv*3.1+floor(vS))))+vec3(.40,.27,.15)*tienda;'); };
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=VEN.x*(vec3(2.7,1.15,.32)*(vid*step(1.-VEN.y,h21(cv+floor(vS)))*(.35+.65*h21(cv*3.1+floor(vS))))+vec3(.40,.27,.15)*tienda);'); };
     m.customProgramCacheKey = () => 'edificio' + iglesia; return m;
   }
 };

@@ -44,9 +44,9 @@ vec3 colorAgua(vec2 p,vec3 w,vec3 mar,vec3 nb,float esp,float t){
   vec3 na=normalize(nb+vec3((o-rizo(p+vec2(e,0.),t)),0.,(o-rizo(p+vec2(0.,e),t)))*.42*am);
   vec3 v=-w/dist;float nv=max(dot(na,v),0.),fr=.02+.98*pow(1.-nv,5.);
   vec3 r=reflect(-v,na);r.y=abs(r.y)+.02;r=normalize(r);
-  vec3 sss=mar*vec3(1.2,2.1,1.7)*LUZ_SOL*pow(max(dot(-v,normalize(vec3(SOL.x,0.,SOL.z)))*.5+.5,0.),3.)*clamp((1.-nb.y)*22.,0.,1.);
+  vec3 sss=mar*vec3(1.2,2.1,1.7)*LUZ_SOL*pow(max(dot(-v,normalize(vec3(ASTRO.x,0.,ASTRO.z)))*.5+.5,0.),3.)*clamp((1.-nb.y)*22.,0.,1.);
   vec3 c=mar*LUZ_CIELO*1.1+sss+min(cielo(r),vec3(2.2))*fr*.9;
-  float g=max(dot(normalize(vec3(r.x,r.y*.55,r.z)),normalize(vec3(SOL.x,SOL.y*.55,SOL.z))),0.);
+  float g=max(dot(normalize(vec3(r.x,r.y*.55,r.z)),normalize(vec3(ASTRO.x,ASTRO.y*.55,ASTRO.z))),0.);
   float ch=.35+1.3*ruido(p*mix(.35,.06,smoothstep(300.,5000.,dist))+t*1.3);
   c+=LUZ_SOL*3.*(pow(g,260.)*1.8+pow(g,34.)*.2)*ch;
   float f=esp*smoothstep(.32,.7,ruido(p*.16+t*.2)*.6+ruido(p*.55-t*.3)*.4+esp*.12)*(1.-smoothstep(2500.,6000.,dist));

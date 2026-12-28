@@ -57,7 +57,7 @@ const GL_NIEBLA = 'gl_FragColor.rgb=bruma(gl_FragColor.rgb,vFogW);';
 THREE.ShaderChunk.fog_pars_vertex = 'varying vec3 vFogW;';
 THREE.ShaderChunk.fog_vertex = 'vFogW=(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;';
 THREE.ShaderChunk.fog_pars_fragment = 'varying vec3 vFogW;' + GL_CIELO + GL_SOMBRA;
-THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', '$&\n#ifdef USE_FOG\ndirectLight.color *= sombra( vFogW + cameraPosition, normalize( ( vec4( geometryNormal, 0. ) * viewMatrix ).xyz ) );\n#endif');
+THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', '$&\n#ifdef USE_FOG\ndirectLight.color *= sombra( vFogW + cameraPosition, normalize( ( vec4( geometryNormal, 0. ) * viewMatrix ).xyz ) );\n#endif') + '\n#if defined(USE_FOG) && defined(RE_Direct)\nreflectedLight.indirectDiffuse+=luzLocal(vFogW+cameraPosition,normalize((vec4(geometryNormal,0.)*viewMatrix).xyz))*BRDF_Lambert(material.diffuseColor)*3.14159;\n#endif\n';
 THREE.ShaderChunk.fog_fragment = '';
 THREE.ShaderChunk.tonemapping_fragment = `#ifdef USE_FOG
 ${GL_NIEBLA}
@@ -82,20 +82,23 @@ Mundo.crear = function (escena, tex, calidad, render) {
     fragmentShader: GL_CIELO + GL_RUIDO + `varying vec3 d;void main(){vec3 n=normalize(d);vec3 c=cielo(n);
       float s=dot(n,SOL);
       if(n.y>.01){vec2 q=n.xz/(n.y+.12);float f=ruido(q*1.4+3.)*.5+ruido(q*vec2(3.,7.))*.3+ruido(q*vec2(8.,19.))*.2;
-        float m=smoothstep(.5,.8,f)*smoothstep(.01,.2,n.y);c=mix(c,mix(LUZ_CIELO*.42,LUZ_SOL*1.7,pow(max(s*.5+.5,0.),3.)),m*.55);}
-      c+=LUZ_SOL*(9.*smoothstep(.99955,.99972,s)+.55*pow(max(s,0.),900.));
+        float m=smoothstep(.5,.8,f)*smoothstep(.01,.2,n.y);c=mix(c,mix(LUZ_CIELO*.42,LUZ_SOL*1.7,pow(max(s*.5+.5,0.),3.)),m*.55*(1.-CLI.y));
+        if(CLI.z>.02){vec3 g=n*190.,i=floor(g),h=fract(g)-.5;float e=h21(i.xy+i.z*17.),k=smoothstep(.985,1.,e)*smoothstep(.42,.05,length(h))*(.7+.3*sin(CLI.z*9.+e*900.));c+=vec3(.8,.88,1.)*k*CLI.z*CLI.z*.55*(1.-m*.7)*(1.-CLI.y)*smoothstep(.02,.25,n.y);
+          float l=dot(n,ASTRO),u=length(cross(n,ASTRO));if(l>0.){float D=smoothstep(.0125,.0115,u);c=mix(c,vec3(.85,.88,.92)*(.62+.5*ruido(n.xz*170.+n.y*90.)),D*CLI.z*(1.-CLI.y));c+=vec3(.16,.2,.28)*exp(-u*26.)*CLI.z*CLI.z*.22*(1.-CLI.y*.8);}}}
+      c+=LUZ_SOL*(1.-CLI.z)*(1.-CLI.y)*(9.*smoothstep(.99955,.99972,s)+.55*pow(max(s,0.),900.));
       gl_FragColor=vec4(c,1.);${FIN}}` }));
   domo.frustumCulled = false; domo.renderOrder = -10; escena.add(domo);
 
   // Reflejos de los aviones a partir del propio cielo
-  const pm = new THREE.PMREMGenerator(render), sc = new THREE.Scene();
+  const pm = this.pm = new THREE.PMREMGenerator(render), sc = this.scEnt = new THREE.Scene();
   sc.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { lutCielo: lutU },
     vertexShader: 'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: GL_CIELO + 'varying vec3 d;void main(){vec3 n=normalize(d);gl_FragColor=vec4(n.y>0.?cielo(n):mix(vec3(.12,.12,.09),cielo(vec3(n.x,0.,n.z)),exp(n.y*9.)),1.);}' })));
-  this.entorno = pm.fromScene(sc).texture;
+    fragmentShader: GL_CIELO + 'varying vec3 d;void main(){vec3 n=normalize(d);gl_FragColor=vec4(n.y>0.?cielo(n):mix(vec3(.12,.12,.09)*dot(LUZ_CIELO,vec3(.33)),cielo(vec3(n.x,0.,n.z)),exp(n.y*9.)),1.);}' })));
+  { const a = pm.fromScene(sc), b = a.clone(); b.texture.mapping = a.texture.mapping; b.texture.name = a.texture.name; this.entRT = b; this.entorno = b.texture; const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { x: { value: a.texture } }, vertexShader: 'void main(){gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'uniform sampler2D x;void main(){gl_FragColor=texelFetch(x,ivec2(gl_FragCoord.xy),0);}' })); q.frustumCulled = false; const es = new THREE.Scene(); es.add(q);
+    this.copiaEnt = (rt) => { q.material.uniforms.x.value = rt.texture; const t = render.getRenderTarget(), ac = render.autoClear; render.autoClear = true; render.setRenderTarget(b); render.render(es, new THREE.Camera()); render.setRenderTarget(t); render.autoClear = ac; rt.dispose(); }; this.copiaEnt(a); }
 
-  escena.add(new THREE.HemisphereLight(new THREE.Color(...Atmos.luzCielo.map(v => v * .72)), 0x5b5a3c, 1.0));
-  const sol = new THREE.DirectionalLight(new THREE.Color(...Atmos.luzSol), 3.8);
+  this.hemi = new THREE.HemisphereLight(new THREE.Color(...Atmos.luzCielo.map(v => v * .72)), 0x5b5a3c, 1.0); this.hemi.g0 = this.hemi.groundColor.clone(); escena.add(this.hemi); Luces.crear(render);
+  const sol = this.sol = new THREE.DirectionalLight(new THREE.Color(...Atmos.luzSol), 3.8);
   sol.position.copy(SOL_LUZ); escena.add(sol);
 
   Vias.crear(escena, render, calidad);
@@ -128,7 +131,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
         #else
         for(int i=0;i<4;i++){vec2 q=vP.xz-boP[i].xz;float a=dot(q,boD[i].xy),l=abs(q.x*boD[i].y-q.y*boD[i].x);if(a>-6.&&a<90.&&l<boP[i].w&&vP.y<boP[i].y+a*boD[i].z+8.&&vP.y>boP[i].y+a*boD[i].z+.12)discard;} // boca de túnel
         #endif
-        float dist=length(vFogW),rug=.9;vec3 n=normalize(vN);vec3 col;float agua=0.,espuma=0.;
+        float via=0.,c0=1.;float dist=length(vFogW),rug=.9;vec3 n=normalize(vN);vec3 col;float agua=0.,espuma=0.;
         #ifdef EXT
           col=texture2D(sat,(vP.xz-vec2(${EX.x}.,${EX.z}.))/${EX.L}.).rgb;col=col*1.12/(1.+1.5*dot(col,vec3(.33)));float r=ruido(vP.xz*.0021)*.6+ruido(vP.xz*.012)*.4;
           col=mix(col,dot(col,vec3(.3,.55,.15))*vec3(.84,1.08,.46),smoothstep(.0,.035,col.g-max(col.r,col.b)*1.02)*.6)*(.7+.6*r);
@@ -173,7 +176,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
             vec3 ti=vec3(.21,.165,.115)*ft(vQ/3.,7.);
             float s=vi.r+vi.b+vi.a+1e-4;vec3 cv=(as*vi.r+ac*vi.b+ti*vi.a)/s;
             float bord=clamp(vi.r*vi.b*4.,0.,1.);cv=mix(cv,vec3(.40,.385,.36),bord*.55);
-            cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);
+            cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);via=clamp(vi.r+vi.b*.7,0.,1.);
             float op=smoothstep(.12,.88,tot)*mix(.55,1.,cerca);col=mix(col,cv,op);rug=mix(rug,mix(.93,mix(pa.b*.8,.55,vi.g),c2),op);n=normalize(mix(n,normalize(vN)+vec3(pa.r*2.-1.,0.,pa.g*2.-1.)*.42*c2,op));}}
           // pista
           vec2 q=vP.xz-PA;float s=dot(q,PD),x=q.x*PD.y-q.y*PD.x,ax=abs(x);
@@ -190,15 +193,21 @@ Mundo.crear = function (escena, tex, calidad, render) {
             col=mix(col,as,bor);
           }
         #endif
-        vec3 L=vec3(${SOL_LUZ.toArray().map(v => v.toFixed(5)).join(',')});
+        float moj=0.;
+        #ifndef EXT
+        moj=CLI.x*via*c0;if(moj>.01){float ch=smoothstep(.42,.72,ruido(vP.xz*.22)*.65+ruido(vP.xz*.9)*.35)*smoothstep(.1,.8,CLI.x);col*=mix(1.,.52,moj);rug=mix(rug,mix(.34,.10,ch),moj);n=normalize(mix(n,normalize(vN),moj*mix(.55,.96,ch)));
+          if(CLI.y>.05){vec2 g=vP.xz*2.6,i=floor(g),h=fract(g)-.5;float e=h21(i),f=fract(t*1.4+e),l=length(h-(vec2(e,h21(i+7.))-.5)*.5);n.xz+=normalize(h+1e-4)*sin((l-f*.42)*60.)*smoothstep(.06,0.,abs(l-f*.42))*(1.-f)*.22*CLI.y*moj*(1.-smoothstep(12.,45.,dist));}moj*=mix(.45,1.,ch);}
+        #endif
+        vec3 L=LUZD;
         float nl=max(dot(n,L),0.)*(agua<1.?sombra(vP,normalize(vN)):1.),cont=pow(clamp(n.y,0.,1.),2.);
-        vec3 tierra=col*(LUZ_CIELO*.46*(.55+.6*cont)+LUZ_SOL*3.5*nl);
+        vec3 tierra=col*(LUZ_CIELO*.46*(.55+.6*cont)+LUZ_SOL*3.5*nl+luzLocal(vP,n)*3.14159);
         { // especular GGX del sol
-          vec3 vv=normalize(-vFogW),hv=normalize(vv+normalize(vec3(SOL.x,.2,SOL.z)));float al=rug*rug,nh=max(dot(n,hv),0.),nv=max(dot(n,vv),.02),dd=nh*nh*(al*al-1.)+1.;
+          vec3 vv=normalize(-vFogW),hv=normalize(vv+normalize(vec3(ASTRO.x,max(ASTRO.y,.2),ASTRO.z)));float al=rug*rug,nh=max(dot(n,hv),0.),nv=max(dot(n,vv),.02),dd=nh*nh*(al*al-1.)+1.;
           float D=al*al/(3.1416*dd*dd),F=.04+.96*pow(1.-max(dot(vv,hv),0.),5.);tierra+=LUZ_SOL*3.*nl*D*F*.25/max(nv+nl-nv*nl,.08)*(1.-agua);
         }
+        float ref=0.;if(moj>.01){vec3 vv=normalize(vFogW),rr=reflect(vv,n);rr.y=abs(rr.y)+.03;float F=.03+.97*pow(1.-max(dot(-vv,n),0.),5.);ref=clamp(F*moj*1.15,0.,.85);tierra=mix(tierra,cielo(normalize(rr))*.85,ref);}
         if(agua>0.)tierra=mix(tierra,colorAgua(vP.xz,vFogW,mar,vec3(0.,1.,0.),espuma,t),agua);
-        gl_FragColor=vec4(tierra,1.);${GL_NIEBLA}${FIN}}` });
+        gl_FragColor=vec4(tierra,1.);${GL_NIEBLA}${FIN}gl_FragColor.a=1.-ref;}` });
   // malla por trozos: mismos vértices y cuatro índices (40, 80, 160 y 320 m); un faldón tapa las juntas entre niveles
   const E = 65, idx = [1, 2, 4, 8].map(p => { const I = [], n = 64 / p, at = (i, j) => j * p * E + i * p; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = at(i, j), b = at(i + 1, j), c = at(i, j + 1), d = at(i + 1, j + 1); I.push(a, c, b, b, c, d); }
     const f = (q, i) => E * E + q * E + i; for (let i = 0; i < 64; i += p) for (let q = 0; q < 4; q++) { const v = k => [k, 64 * E + k, k * E, k * E + 64][q], a = v(i), b = v(i + p), c = f(q, i), d = f(q, i + p); I.push(a, b, c, b, d, c, a, c, b, b, c, d); } return new THREE.BufferAttribute(new Uint16Array(I), 1); });
@@ -347,9 +356,9 @@ Mundo.nubes = function (escena, calidad) {
     for (let k = 0; k < 9; k++) { const u = azar(-1, 1); o.push(x + u * R * 1.9, y + azar(0, .5) * R * (1 - u * u), z + azar(-.7, .7) * R); s.push(R * azar(.4, .75) * (1.15 - Math.abs(u) * .5), azar(100)); } }
   q.setAttribute('o', new THREE.InstancedBufferAttribute(new Float32Array(o), 3)); q.setAttribute('s', new THREE.InstancedBufferAttribute(new Float32Array(s), 2));
   q.instanceCount = nc * 9; const m = new THREE.Mesh(q, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { lutCielo: lutU },
-    vertexShader: `attribute vec3 o;attribute vec2 s;varying vec2 u;varying vec3 vFogW;varying float se,ce,luz;
+    vertexShader: `uniform vec3 ASTRO;attribute vec3 o;attribute vec2 s;varying vec2 u;varying vec3 vFogW;varying float se,ce,luz;
       void main(){u=position.xy;se=s.y;vec4 v=viewMatrix*vec4(o,1.);v.xy+=position.xy*s.x;vFogW=o-cameraPosition;ce=smoothstep(120.,900.,-v.z);
-      vec3 l=mat3(viewMatrix)*${g3(SOL.toArray())};luz=dot(position.xy,normalize(l.xy+vec2(0.,.5)))*.5+.5;gl_Position=projectionMatrix*v;}`,
+      vec3 l=mat3(viewMatrix)*ASTRO;luz=dot(position.xy,normalize(l.xy+vec2(0.,.5)))*.5+.5;gl_Position=projectionMatrix*v;}`,
     fragmentShader: GL_CIELO + GL_RUIDO + `varying vec2 u;varying vec3 vFogW;varying float se,ce,luz;
       void main(){float r=length(u),n=ruido(u*2.2+se)*.55+ruido(u*5.+se)*.3+ruido(u*11.+se)*.15;float a=smoothstep(1.,.25,r+(.5-n)*.95);
       if(a<.01)discard;vec3 c=mix(LUZ_CIELO*.36,LUZ_SOL*1.35+LUZ_CIELO*.2,clamp(luz*.9+n*.5-.25,0.,1.));
@@ -357,7 +366,7 @@ Mundo.nubes = function (escena, calidad) {
   m.frustumCulled = false; m.renderOrder = 5; escena.add(capaFX(m));
 };
 Mundo.actualizar = function (dt, cam) {
-  this.tiempo.value += dt; Luz.actualizar(dt); Clima.actualizar(dt, cam); this.detalleSuelo(cam.position); Mar.actualizar(cam); Vias.actualizar(cam); Trafico.actualizar(dt, cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
+  this.tiempo.value += dt; Luz.actualizar(dt); Clima.actualizar(dt, cam); this.detalleSuelo(cam.position); Luces.actualizar(dt, cam); Mar.actualizar(cam); Vias.actualizar(cam); Trafico.actualizar(dt, cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
   const lim = this.calidad === 'alta' ? 9000 : 5000;
   for (const c of this.celdas) c.visible = c.boundingSphere.center.distanceTo(cam.position) - c.boundingSphere.radius < Math.min(lim, c.userData.lim || lim);
   const R = this.calidad === 'alta' ? 7 : 4, ci = Math.floor((cam.position.x + MITAD) / 260), cj = Math.floor((cam.position.z + MITAD) / 260), alto = cam.position.y - altura(cam.position.x, cam.position.z) > 1500, DET = this.calidad === 'alta' ? 2.3 : 1;
