@@ -1,0 +1,21 @@
+{
+  "name": "Prohibido Reir",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Compartido": { "$path": "src/compartido" } },
+    "ServerScriptService": { "Servidor": { "$path": "src/servidor" } },
+    "StarterPlayer": {
+      "$properties": { "CameraMaxZoomDistance": 45 },
+      "StarterPlayerScripts": { "Cliente": { "$path": "src/cliente" } }
+    },
+    "Players": { "$properties": { "CharacterAutoLoads": false, "RespawnTime": 4 } },
+    "Workspace": { "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -80 } },
+    "Lighting": {
+      "$properties": {
+        "Ambient": [0.42, 0.43, 0.48], "OutdoorAmbient": [0.5, 0.52, 0.58], "Brightness": 2.4,
+        "ClockTime": 15.2, "GeographicLatitude": 38, "GlobalShadows": true,
+        "EnvironmentDiffuseScale": 0.7, "EnvironmentSpecularScale": 0.6
+      }
+    }
+  }
+}
