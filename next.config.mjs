@@ -22,6 +22,10 @@ const nextConfig = {
   ...(isStatic
     ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
     : {
+        // Web de muestra del Bar Romate (archivos estáticos en public/romate)
+        async redirects() {
+          return [{ source: "/romate", destination: "/romate/index.html", permanent: false }];
+        },
         async headers() {
           return [
             {
