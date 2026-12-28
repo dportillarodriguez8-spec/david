@@ -1,6 +1,6 @@
 # Prohibido Reír
 
-Juego de Roblox: una ciudad gris donde la diversión está prohibida. Contrabandistas contra policía, con coches, armas de pintura, frontera y taller de tuneo.
+Juego de Roblox: una ciudad donde la diversión está prohibida. Contrabandistas contra policía, con coches, armas de pintura, frontera y taller de tuneo.
 
 - `ProhibidoReir.rbxl`: el juego entero. Es lo único que necesitas abrir.
 - `src/`: el código. `herramientas/construir.luau`: genera el mapa.
@@ -67,6 +67,20 @@ La etiqueta de rebaja se calcula sola con los precios reales: compara cada pack 
 3. En **Manage Audience** pasa de Playtest a **Public**. Roblox pide que la cuenta tenga al menos 2 días y la edad comprobada.
 
 Así lo ven los jugadores de 16 años o más en la mayoría de regiones. Para que entren también los menores de 16, Roblox pide además verificar la identidad, la verificación en dos pasos, el cuestionario completo (**Publish settings > Content ratings**), una tasa reembolsable de 1.000 Robux o Premium/Plus durante 2 meses seguidos, y una evaluación con jugadores reales.
+
+## Cómo se juega
+
+**Contrabandista.** Apareces en el pueblo, al otro lado de la frontera. Compra en el mercado, mete la carga en la ciudad, véndela y guarda el dinero en una guarida. Se entra de tres formas:
+
+- **Papeles falsos** en la barrera: cuantos más bultos, más fácil que te pillen.
+- **Bomba de confeti**: abre los seis carriles, con toda la policía detrás.
+- **Agujero del seto**: a pie, esquivando guardias y dos focos.
+
+En la carretera hay un control que se evita por el campo. En la ciudad, los vecinos se chivan, las patrullas te persiguen en coche desde 2 luces de alerta y los guardias disparan pintura desde 3. El almacén viejo paga un 60 % más y los pedidos urgentes, el doble. Desde las guaridas de la ciudad hay taxi de vuelta.
+
+**Policía.** Eliges puesto: la frontera o la ciudad. Apareces en el tuyo. De vez en cuando se salta la barrera un coche cargado: pararlo da el triple.
+
+La dificultad se ajusta en **Config**: `Guardias`, `Patrullas`, `ProbControl` y `ProbChivato`.
 
 ## Controles
 

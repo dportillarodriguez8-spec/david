@@ -22,7 +22,7 @@ local function plantilla()
 		clase = nil :: string?, clases = {} :: { [string]: boolean },
 		mochila = 0, zapas = 0, herr = {} :: { [string]: number }, patin = nil :: string?, patines = {} :: { [string]: boolean },
 		racha = 0, ultimoDia = 0, misiones = { dia = 0, lista = {} :: { any } },
-		coches = {} :: { [string]: boolean }, coche = nil :: string?, cochePoli = "patrulla", tuneo = {} :: { [string]: string }, piezas = {} :: { [string]: boolean }, armas = { pistola = 1 } :: { [string]: number }, arma = "pistola", bombas = 0, papeles = 1, dobleHasta = 0, recibos = {} :: { string }, packs = {} :: { [string]: boolean },
+		coches = {} :: { [string]: boolean }, coche = nil :: string?, cochePoli = "patrulla", tuneo = {} :: { [string]: string }, piezas = {} :: { [string]: boolean }, armas = { pistola = 1 } :: { [string]: number }, arma = "pistola", bombas = 0, papeles = 3, dobleHasta = 0, recibos = {} :: { string }, packs = {} :: { [string]: boolean },
 		ventas = 0, arrestos = 0, tutorial = false,
 	}
 end
@@ -30,6 +30,9 @@ local function completa(d: any)
 	for k, v in plantilla() :: any do
 		if d[k] == nil then d[k] = v end
 	end
+	-- El utilitario es de todos: sin coche, la carretera se hace eterna
+	d.coches.utilitario = true
+	d.coche = d.coche or "utilitario"
 	return d
 end
 local function clave(j: Player) return "J_" .. j.UserId end

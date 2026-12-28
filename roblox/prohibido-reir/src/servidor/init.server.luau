@@ -24,6 +24,7 @@ local Vehiculos = require(script.Vehiculos)
 local Frontera = require(script.Frontera)
 local Zona = require(script.Zona)
 local Armas = require(script.Armas)
+local Peligro = require(script.Peligro)
 
 task.spawn(require(script.Terreno))
 
@@ -71,7 +72,7 @@ local PIDE: { [string]: (any, any, any) -> () } = {
 		if not s.d.clase then Tienda.primeraClase(s) else Sesion.avisa(s, "elige") end
 		Tienda.hoy(s)
 	end,
-	bando = function(s, b) Partida.bando(s, b) end,
+	bando = function(s, b, puesto) Partida.bando(s, b, puesto) end,
 	habilidad = function(s, dir) Habilidades.usa(s, dir) end,
 	herramienta = function(s, tecla, dir) Herramientas.usa(s, tecla, dir) end,
 	comprar = function(s, id, n) Partida.compra(s, id, n) end,
@@ -120,6 +121,8 @@ Frontera.empieza()
 Zona.empieza()
 Armas.empieza()
 table.insert(Partida.pasos, Frontera.paso)
+table.insert(Partida.pasos, Peligro.paso)
+Peligro.empieza()
 Tienda.empieza()
 Datos.empieza()
 Players.PlayerAdded:Connect(entra)

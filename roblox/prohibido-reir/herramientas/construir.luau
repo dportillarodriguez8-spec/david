@@ -40,19 +40,22 @@ raiz.Parent = ws
 local destino: any = raiz
 local barrio = 0
 local piezas = 0
+local sitio = CF.new() -- giro y posición de lo que se construye con coordenadas propias (el pueblo)
 local corre = 0 -- desplaza hacia el este lo que se construye: la frontera está al final de una carretera larga
 
 -- Colores apagados, como al aire libre: sin este paso todo parece de juguete
 local function real(c: any): any
 	local g = c.R * 0.3 + c.G * 0.59 + c.B * 0.11
-	return c:Lerp(C3.new(g, g, g), 0.34):Lerp(C3.new(0, 0, 0), 0.1)
+	return c:Lerp(C3.new(g, g, g), 0.1):Lerp(C3.new(0, 0, 0), 0.04)
 end
 -- Pieza normal. Con "vivo" lleva también el color que recupera cuando su barrio despierta.
 local function pieza(cf: any, tam: any, color: any, mat: any?, vivo: any?, forma: any?, nombre: string?): any
+	-- La ciudad dormida ya tiene color, solo que más apagado que cuando despierta
+	if vivo and barrio > 0 and mat ~= M.Neon then color = color:Lerp(vivo, 0.6) end
 	local p = Instance.new(if forma == "Cuna" then "WedgePart" else "Part")
 	p.Name = nombre or "Pieza"
 	p.Anchored = true
-	p.Size, p.CFrame, p.Color, p.Material = tam, CF.new(corre, 0, 0) * cf, if mat == M.Neon then color else real(color), mat or M.Plaster
+	p.Size, p.CFrame, p.Color, p.Material = tam, CF.new(corre, 0, 0) * sitio * cf, if mat == M.Neon then color else real(color), mat or M.Plaster
 	if mat == M.Glass or mat == M.SmoothPlastic then p.Reflectance = 0.16 end
 	if forma and forma ~= "Cuna" then p.Shape = forma end
 	p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
@@ -97,7 +100,7 @@ local function coche(id: string, color: any, donde: any, tuneo: any?, vivo: any?
 	local m = Instance.new("Model")
 	m.Name = "CocheQuieto"
 	m:SetAttribute("Coche", id)
-	m:SetAttribute("Origen", CF.new(corre, 0, 0) * donde)
+	m:SetAttribute("Origen", CF.new(corre, 0, 0) * sitio * donde)
 	m:AddTag("Coche")
 	m.Parent = fuera
 	destino = m
@@ -116,12 +119,12 @@ local function mira(a: any, b: any): any
 end
 
 -- SUELO ----------------------------------------------------------------------
-local ASFALTO, ACERA, BORDILLO = gris(74), gris(158), gris(182)
+local ASFALTO, ACERA, BORDILLO = gris(74), C3.fromRGB(196, 184, 164), C3.fromRGB(214, 206, 190)
 caja(0, -2, 0, 700, 4, 700, ASFALTO, M.Asphalt)
 -- El muro que encierra la ciudad, con hueco al sur (almacén) y al este (carretera de la frontera)
 for _, q in { { -349, 0, 0, 700 }, { 0, -349, 700, 0 }, { 349, -163, 0, 374 }, { 349, 227, 0, 246 }, { -256, 349, 188, 0 }, { 256, 349, 188, 0 }, { -163, 396, 0, 96 }, { 163, 396, 0, 96 }, { 0, 445, 330, 0 } } do
 	local lx, lz = math.max(q[3], 4), math.max(q[4], 4)
-	caja(q[1], 13, q[2], lx, 26, lz, gris(150), M.Concrete)
+	caja(q[1], 13, q[2], lx, 26, lz, C3.fromRGB(178, 166, 148), M.Concrete)
 	caja(q[1], 26.6, q[2], lx + 2.4, 1.6, lz + 2.4, gris(112), M.Concrete)
 	-- Por encima del muro no se salta
 	local tope = caja(q[1], 90, q[2], lx, 126, lz, gris(200))
@@ -147,7 +150,7 @@ for n = 1, 230 do
 	local x, z = math.cos(a) * r, math.sin(a) * r
 	if n > 140 then x, z = az(370, 1400), (if n % 2 == 0 then -1 else 1) * az(200, 420) end
 	-- Fuera del muro, de la carretera y del pueblo del otro lado
-	if math.max(math.abs(x), math.abs(z)) > 372 and not (x > 330 and math.abs(z - 64) < 128) and not (z > 330 and math.abs(x) < 185) then pino(x, z) end
+	if math.max(math.abs(x), math.abs(z)) > 372 and not (x > 330 and math.abs(z - 64) < (if x > 920 then 200 else 128)) and not (z > 330 and math.abs(x) < 185) then pino(x, z) end
 end
 -- Rayas de la calzada y pasos de cebra
 local BLANCO = gris(214)
@@ -452,31 +455,125 @@ destino.Name = "Almacen"
 destino.Parent = raiz
 local MADERA = C3.fromRGB(150, 122, 98)
 local CHAPA = C3.fromRGB(150, 158, 170)
-caja(0, 0.1, 390, 324, 1, 108, gris(140), M.Concrete)
--- Nave abierta hacia la ciudad: tres paredes de chapa y techo a dos aguas
-for _, s in { -1, 1 } do
-	caja(s * 49, 11, 397, 2, 21, 84, CHAPA, M.CorrodedMetal)
-	for z = 358, 436, 13 do caja(s * 47.6, 11, z, 1, 21, 1.2, gris(96), M.Metal) end
-	pieza(CF.new(s * 25, 26, 397) * CF.Angles(0, 0, -s * 0.19), V(52, 1.2, 88), hex("B5533C"), M.Metal)
-	caja(s * 25, 23.6, 355, 48, 4, 1.4, CHAPA, M.Metal)
-	caja(s * 34, 12, 355, 30, 20, 1.4, CHAPA, M.Metal)
-end
-caja(0, 13, 439, 100, 26, 2, CHAPA, M.Metal)
-for x = -36, 36, 24 do caja(x, 21.6, 397, 1, 1, 84, gris(84), M.Metal) end
-for x = -24, 24, 24 do for z = 372, 424, 26 do sinTocar(caja(x, 21, z, 9, 0.4, 1.6, C3.fromRGB(255, 236, 190), M.Neon)) end end
-local letrero = caja(0, 28.6, 351.6, 52, 6.4, 1.2, C3.fromRGB(44, 38, 66))
-rotulo(letrero, Enum.NormalId.Front, "ALMACÉN DE GRAPAS", C3.fromRGB(255, 226, 150))
 local CONT = { "FF6B6B", "4D96FF", "FFD166", "2EC4B6", "C77DFF" }
-for k, q in { { -38, 376, 0 }, { -38, 376, 1 }, { -38, 408, 0 }, { 38, 380, 0 }, { 38, 412, 0 }, { 38, 412, 1 } } do
+local function nave(nombre: string, chapa: any, tejado: any)
+	-- Nave abierta hacia la ciudad: tres paredes de chapa y techo a dos aguas
+	for _, s in { -1, 1 } do
+		caja(s * 49, 11, 397, 2, 21, 84, chapa, M.CorrodedMetal)
+		for z = 358, 436, 13 do caja(s * 47.6, 11, z, 1, 21, 1.2, gris(96), M.Metal) end
+		pieza(CF.new(s * 25, 26, 397) * CF.Angles(0, 0, -s * 0.19), V(52, 1.2, 88), tejado, M.Metal)
+		caja(s * 25, 23.6, 355, 48, 4, 1.4, chapa, M.Metal)
+		caja(s * 34, 12, 355, 30, 20, 1.4, chapa, M.Metal)
+	end
+	caja(0, 13, 439, 100, 26, 2, chapa, M.Metal)
+	for x = -36, 36, 24 do caja(x, 21.6, 397, 1, 1, 84, gris(84), M.Metal) end
+	for x = -24, 24, 24 do for z = 372, 424, 26 do sinTocar(caja(x, 21, z, 9, 0.4, 1.6, C3.fromRGB(255, 236, 190), M.Neon)) end end
+	local letrero = caja(0, 28.6, 351.6, 52, 6.4, 1.2, C3.fromRGB(44, 38, 66))
+	rotulo(letrero, Enum.NormalId.Front, nombre, C3.fromRGB(255, 226, 150))
+	for k, q in { { -38, 376, 0 }, { -38, 376, 1 }, { -38, 408, 0 }, { 38, 380, 0 }, { 38, 412, 0 }, { 38, 412, 1 } } do
+		local col = hex(CONT[k % #CONT + 1])
+		caja(q[1], 5.1 + q[3] * 9, q[2], 11, 9, 26, col, M.CorrodedMetal)
+		for z = -5, 5 do caja(q[1], 5.1 + q[3] * 9, q[2] + z * 2.4, 11.4, 8.4, 0.7, col:Lerp(C3.new(0, 0, 0), 0.12), M.Metal) end
+	end
+	for k = 1, 14 do
+		local a, b2 = az(-26, 26), az(414, 434)
+		local t = az(2.6, 4.4)
+		pieza(CF.new(a, 0.6 + t / 2, b2) * CF.Angles(0, az(0, 1.5), 0), V(t, t, t), if k % 3 == 0 then hex("D9A45B") else hex("B98249"), M.WoodPlanks)
+	end
+end
+-- El almacén viejo, al fondo de la ciudad: aquí está quien mejor paga
+caja(0, 0.1, 390, 324, 1, 108, C3.fromRGB(150, 142, 130), M.Concrete)
+nave("ALMACÉN DE GRAPAS", CHAPA, hex("B5533C"))
+for k, q in { { -78, 372, 0 }, { -78, 372, 1 }, { -100, 372, 0 }, { -132, 404, 0 }, { -110, 404, 0 }, { -110, 404, 1 }, { 80, 408, 0 }, { 80, 408, 1 }, { 104, 408, 0 }, { 140, 380, 0 } } do
 	local col = hex(CONT[k % #CONT + 1])
 	caja(q[1], 5.1 + q[3] * 9, q[2], 11, 9, 26, col, M.CorrodedMetal)
 	for z = -5, 5 do caja(q[1], 5.1 + q[3] * 9, q[2] + z * 2.4, 11.4, 8.4, 0.7, col:Lerp(C3.new(0, 0, 0), 0.12), M.Metal) end
 end
-for k = 1, 14 do
-	local a, b2 = az(-26, 26), az(414, 434)
-	local t = az(2.6, 4.4)
-	pieza(CF.new(a, 0.6 + t / 2, b2) * CF.Angles(0, az(0, 1.5), 0), V(t, t, t), if k % 3 == 0 then hex("D9A45B") else hex("B98249"), M.WoodPlanks)
+for k = 0, 2 do coche(if k == 1 then "furgoneta" else "utilitario", hex(CONT[k + 1]), CF.new(70 + k * 14, 0.6, 364) * CF.Angles(0, 0.3, 0)) end
+
+-- EL PUEBLO DEL OTRO LADO -----------------------------------------------------------
+destino = Instance.new("Folder")
+destino.Name = "Pueblo"
+destino.Parent = raiz
+-- Suelo, calle de entrada y setos, en coordenadas del mundo
+caja(1213, 0.1, 64, 34, 1, 328, C3.fromRGB(196, 164, 122), M.Pavement)
+for z = -88, 216, 16 do sinTocar(caja(1213, 0.63, z, 0.6, 0.08, 7, C3.fromRGB(255, 244, 214))) end
+local function seto(x: number, z: number, lx: number, lz: number)
+	local largo = math.max(lx, lz)
+	local n = math.max(1, math.floor(largo / 12))
+	for k = 0, n - 1 do
+		local d = -largo / 2 + largo / n * (k + 0.5)
+		caja(x + (if lx > lz then d else 0), 4.8, z + (if lz >= lx then d else 0), if lx > lz then largo / n else lx, 9.6 + (k % 2) * 0.8, if lz >= lx then largo / n else lz, hex(if k % 2 == 0 then "4E9A4A" else "5DAE55"), M.LeafyGrass)
+	end
+	local tope = caja(x, 84, z, lx, 150, lz, gris(200))
+	tope.Transparency, tope.CanQuery, tope.CastShadow = 1, false, false
 end
+seto(1270, -101, 148, 4)
+seto(1270, 229, 148, 4)
+seto(1343, 64, 4, 334)
+seto(1197, 202, 4, 52)
+seto(1197, -92, 4, 18)
+seto(1197, -60, 4, 20)
+-- El agujero: arco de ramas y postes que no dejan pasar coches
+for k = 0, 2 do caja(1197, 2, -80.5 + k * 4.5, 0.8, 4, 0.8, hex("8A6242"), M.Wood) end
+caja(1197, 11.5, -76, 4.4, 6, 15, hex("4E9A4A"), M.LeafyGrass)
+-- Senda por fuera del muro, con sitios donde esconderse
+seto(1067, -103, 256, 4)
+seto(939, -76, 4, 56)
+sinTocar(caja(1072, 0.06, -76, 244, 0.12, 9, hex("A8834F"), M.Ground))
+for k = 0, 13 do
+	local x, z = 960 + k * 17, if k % 2 == 0 then -92 else -59
+	if k % 3 == 0 then
+		caja(x, 2.6, z, 6, 5, 5, hex("C98B52"), M.WoodPlanks)
+		caja(x + 3, 1.6, z + 4.6, 3.4, 3.2, 3.4, hex("B9783F"), M.WoodPlanks)
+	elseif k % 3 == 1 then
+		pieza(CF.new(x, 1.6, z) * CF.Angles(0.3, k, 0.2), V(8, 6, 6), gris(150), M.Slate)
+	else
+		for a = 0, 2 do sinTocar(pieza(CF.new(x + a * 2.6 - 2.6, 1.8, z + (a % 2) * 2), V(5, 4.6, 5), hex(if a == 1 then "5DAE55" else "3F8241"), M.LeafyGrass, nil, Enum.PartType.Ball)) end
+	end
+end
+-- Torres de los focos
+for _, c in Ciudad.FOCOS do
+	for _, a in { -2.4, 2.4 } do for _, b in { -2.4, 2.4 } do caja(c.X + a, 14, -43 + b, 0.8, 28, 0.8, gris(84), M.Metal) end end
+	caja(c.X, 28.4, -43, 8, 1, 8, gris(110), M.Metal)
+	pieza(CF.new(c.X, 30.4, -44) * CF.Angles(0.7, 0, 0), V(3, 3, 4), hex("33519E"), M.Metal)
+end
+-- Casas de colores alrededor: aquí nunca se prohibió nada
+local function casa(cf: any, k: number)
+	local col = hex(CONT[k % #CONT + 1])
+	local h = 11 + (k * 5 % 3) * 4
+	pieza(cf * CF.new(0, h / 2, 0), V(18, h, 14), col:Lerp(C3.new(1, 1, 1), 0.22), M.Plaster)
+	for _, s in { -1, 1 } do pieza(cf * CF.new(s * 5, h + 3, 0) * CF.Angles(0, -s * math.pi / 2, 0), V(16, 6, 10), hex(if k % 2 == 0 then "D1495B" else "C8693A"), M.ClayRoofTiles, nil, "Cuna") end
+	for p = 0, math.floor(h / 6) - 1 do
+		for _, s in { -5.4, 0, 5.4 } do
+			pieza(cf * CF.new(s, 4.6 + p * 5.4, -7.1), V(3, 3.2, 0.3), C3.fromRGB(255, 236, 170), M.Neon)
+			pieza(cf * CF.new(s, 2.6 + p * 5.4, -7.5), V(3.8, 0.8, 1), hex(CONT[(k + p + 2) % #CONT + 1]), M.WoodPlanks)
+		end
+	end
+end
+for k = 0, 12 do
+	local z = -88 + k * 25.4
+	casa(mira(V(1355, 0.2, z), V(0, 0.2, z)), k)
+end
+for k = 0, 5 do
+	local x = 1210 + k * 25
+	casa(mira(V(x, 0.2, -113), V(x, 0.2, 0)), k + 3)
+	casa(mira(V(x, 0.2, 241), V(x, 0.2, 0)), k + 1)
+end
+-- Guirnaldas de lado a lado de la calle
+for f = 0, 6 do
+	local z = -72 + f * 45
+	for k = 0, 10 do
+		local u = k / 10
+		sinTocar(pieza(CF.new(1200 + u * 28, 17 - math.sin(u * math.pi) * 3.4, z), V(1.1, 1.1, 1.1), hex(({ "FFCD28", "FF698C", "3CBEF0", "AA6EEB", "46C86E" })[(k + f) % 5 + 1]), M.Neon, nil, Enum.PartType.Ball))
+	end
+	for _, x in { 1199.6, 1228.4 } do caja(x, 9, z, 0.7, 17, 0.7, hex("8A6242"), M.Wood) end
+end
+sitio = Ciudad.SALIDA
+caja(0, 0.1, 390, 324, 1, 108, C3.fromRGB(206, 178, 138), M.Pavement)
+nave("COSAS SIN IMPORTANCIA", hex("E9A23B"), hex("2A9D8F"))
+local circulo = sinTocar(pieza(CF.new(0, 0.68, 366) * CF.Angles(0, 0, math.pi / 2), V(0.16, 30, 30), C3.fromRGB(70, 214, 150), M.Neon, nil, Enum.PartType.Cylinder, "Guarida"))
+circulo.Transparency = 0.55
 -- Puesto de la proveedora
 caja(0, 2.3, 399, 14, 3.4, 3, C3.fromRGB(196, 140, 84), M.WoodPlanks)
 for _, s in { -1, 1 } do caja(s * 7.4, 6.4, 400, 0.6, 12, 0.6, C3.fromRGB(120, 84, 56), M.Wood) end
@@ -484,7 +581,7 @@ for k = -3, 3 do pieza(CF.new(k * 2.3, 12.4, 398.4) * CF.Angles(0.22, 0, 0), V(2
 local GOZO = { "FFCD28", "FF698C", "3CBEF0", "AA6EEB", "46C86E", "C8D7EB" }
 for k = 1, 6 do pieza(CF.new(-7.6 + k * 2.2, 4.9, 399), V(1.6, 1.6, 1.6), hex(GOZO[k]), nil, nil, Enum.PartType.Ball) end
 local lona = caja(0, 15.4, 397, 15, 4.4, 0.5, MADERA:Lerp(C3.new(0, 0, 0), 0.6))
-rotulo(lona, Enum.NormalId.Front, "COSAS SIN IMPORTANCIA", C3.fromRGB(255, 226, 150))
+rotulo(lona, Enum.NormalId.Front, "PATOS, CONFETI Y BUEN HUMOR", C3.fromRGB(255, 226, 150))
 
 -- GARAJES -----------------------------------------------------------------------
 -- Cuatro plazas abiertas con el coche dentro; al sacarlo aparece delante, listo para salir
@@ -495,14 +592,14 @@ caja(-105, 15.6, 390, 92, 5, 2, hex("5C6B8A"), M.Brick)
 for k = 0, 4 do caja(-61 - k * 22, 9, 413, 2, 17, 45, hex("5C6B8A"), M.Brick) end
 for k, g in Ciudad.GARAJES do
 	local c = Config.busca(g.id)
-	caja(g.pos.X, 0.75, 412, 19, 0.3, 42, c.color:Lerp(C3.new(1, 1, 1), 0.55), M.Concrete)
-	for n = 0, 3 do caja(g.pos.X, 13.6 + n * 0.55, 392 + n * 0.5, 19.4, 0.5, 0.6, gris(196 - n * 10), M.Metal) end
-	coche(g.id, c.color, CF.new(g.pos.X, 0.9, 413))
-	sinTocar(caja(g.pos.X, 17.3, 408, 10, 0.4, 1.6, C3.fromRGB(255, 240, 205), M.Neon))
+	caja(g.x, 0.75, 412, 19, 0.3, 42, c.color:Lerp(C3.new(1, 1, 1), 0.55), M.Concrete)
+	for n = 0, 3 do caja(g.x, 13.6 + n * 0.55, 392 + n * 0.5, 19.4, 0.5, 0.6, gris(196 - n * 10), M.Metal) end
+	coche(g.id, c.color, CF.new(g.x, 0.9, 413))
+	sinTocar(caja(g.x, 17.3, 408, 10, 0.4, 1.6, C3.fromRGB(255, 240, 205), M.Neon))
 	-- Herramientas y ruedas en la pared
-	pieza(CF.new(g.pos.X - 6, 6, 433.4) * CF.Angles(0, math.pi / 2, 0), V(1, 4, 4), gris(40), nil, nil, Enum.PartType.Cylinder)
-	caja(g.pos.X + 4, 3, 432, 8, 4.4, 3, if k % 2 == 0 then hex("E63946") else hex("2A9D8F"), M.Metal)
-	for l = -1, 1, 2 do sinTocar(caja(g.pos.X + l * 8, 0.88, 372, 0.6, 0.1, 30, C3.fromRGB(255, 214, 90))) end
+	pieza(CF.new(g.x - 6, 6, 433.4) * CF.Angles(0, math.pi / 2, 0), V(1, 4, 4), gris(40), nil, nil, Enum.PartType.Cylinder)
+	caja(g.x + 4, 3, 432, 8, 4.4, 3, if k % 2 == 0 then hex("E63946") else hex("2A9D8F"), M.Metal)
+	for l = -1, 1, 2 do sinTocar(caja(g.x + l * 8, 0.88, 372, 0.6, 0.1, 30, C3.fromRGB(255, 214, 90))) end
 end
 local garaje = caja(-105, 23.4, 389, 60, 7, 1.4, C3.fromRGB(255, 196, 50))
 rotulo(garaje, Enum.NormalId.Front, "GARAJES", C3.fromRGB(30, 32, 48))
@@ -555,7 +652,7 @@ end
 for _, p in Ciudad.PUESTOS do
 	local m = Config.busca(p.que)
 	local color = m and m.color or hex("2EC4B6")
-	local b = CF.new(p.pos)
+	local b = CF.new(p.x, 0.6, p.z)
 	if p.que == "armas" then color = C3.fromRGB(90, 100, 130) end
 	pieza(b * CF.new(0, 1.9, 0), V(12, 3.6, 4), hex("A9743F"), M.WoodPlanks)
 	pieza(b * CF.new(0, 3.9, 0), V(13, 0.4, 5), hex("D9A066"), M.WoodPlanks)
@@ -577,6 +674,7 @@ rotulo(mercado, Enum.NormalId.Front, "MERCADO", BLANCA)
 for _, x in { 82, 138 } do caja(x, 10.4, 362, 1.4, 20, 1.4, gris(70), M.Metal) end
 
 -- CARRETERA Y FRONTERA --------------------------------------------------------------
+sitio = CF.new()
 destino = Instance.new("Folder")
 destino.Name = "Frontera"
 destino.Parent = raiz
@@ -625,12 +723,13 @@ for k = 1, Ciudad.CARRILES do
 	for n = 0, 6 do pieza(CF.new(F.X, 4.4, z - 6.4 + n * 2.1), V(0.9, 0.9, 2.1), if n % 2 == 0 then ROJO else BLANCA, nil, nil, nil, "Barrera") end
 	local muro = pieza(CF.new(F.X, 9.6, z), V(1, 18, 15), gris(240), nil, nil, nil, "Muro")
 	muro.Transparency, muro.CastShadow, muro.CanQuery = 1, false, false
-	sinTocar(pieza(CF.new(F.X - 17.4, 18.2, z), V(0.5, 3, 3), C3.fromRGB(255, 70, 70), M.Neon, nil, nil, "Luz"))
+	for _, l in { -1, 1 } do sinTocar(pieza(CF.new(F.X + l * 17.4, 18.2, z), V(0.5, 3, 3), C3.fromRGB(255, 70, 70), M.Neon, nil, nil, "Luz")) end
 	destino = frontera
 	caja(F.X, 2.6, z - 7.2, 1.8, 3.4, 1.4, AMARILLO, M.Metal)
 	sinTocar(caja(F.X - 9, 0.65, z, 1.4, 0.1, 14, BLANCO))
 	local num = caja(F.X - 17, 18.2, z - 4.4, 0.6, 3.4, 3.6, gris(40))
 	rotulo(num, Enum.NormalId.Left, tostring(k), gris(245))
+	rotulo(caja(F.X + 17, 18.2, z + 4.4, 0.6, 3.4, 3.6, gris(40)), Enum.NormalId.Right, tostring(k), gris(245))
 	for _, x in { -44, 44 } do for q = 0, 3 do sinTocar(caja(F.X + x, 0.66, z - 6 + q * 4, 1.6, 0.14, 2, AMARILLO)) end end
 end
 -- Marquesina que cubre los seis carriles
@@ -638,9 +737,9 @@ caja(F.X, 22, 64, 38, 2, 132, gris(238), M.Metal)
 caja(F.X, 20.7, 64, 36, 0.6, 130, hex("33519E"), M.Metal)
 for k = -5, 5 do for _, x in { -9, 9 } do sinTocar(caja(F.X + x, 20.3, 64 + k * 11.6, 1.6, 0.3, 7, C3.fromRGB(240, 248, 255), M.Neon)) end end
 local arco = caja(F.X - 19.4, 25.4, 64, 1.2, 8, 112, hex("22346E"), M.Metal)
-rotulo(arco, Enum.NormalId.Left, "FRONTERA: PROHIBIDO SACAR ALEGRÍA", C3.fromRGB(255, 214, 90))
+rotulo(arco, Enum.NormalId.Left, "FRONTERA", C3.fromRGB(255, 214, 90))
 local arco2 = caja(F.X + 19.4, 25.4, 64, 1.2, 8, 112, hex("22346E"), M.Metal)
-rotulo(arco2, Enum.NormalId.Right, "BIENVENIDO AL GRIS", gris(226))
+rotulo(arco2, Enum.NormalId.Right, "ALTO: PROHIBIDO METER ALEGRÍA", gris(226))
 -- Dos edificios cierran la línea: aduana al norte e inspección al sur
 for _, s in { -1, 1 } do
 	local z = 64 + s * 88
@@ -705,39 +804,6 @@ for k = -2, 2 do
 end
 for _, z in { 0, 128 } do for x = 376, 436, 30 do farola(x, z, 0, if z == 0 then 1 else -1) end end
 for _, z in { 0, 128 } do for x = 510, 560, 25 do farola(x, z, 0, if z == 0 then 1 else -1) end end
--- El Otro Lado: aquí nunca se prohibió nada
-pieza(CF.new(652, -2.4, 64) * CF.Angles(0, 0, math.pi / 2), V(6.2, 150, 150), hex("8ED06F"), M.Grass, nil, Enum.PartType.Cylinder)
-pieza(CF.new(652, -2.3, 64) * CF.Angles(0, 0, math.pi / 2), V(6.2, 62, 62), hex("F1D9A6"), M.Pavement, nil, Enum.PartType.Cylinder)
--- Seto redondo que cierra el pueblo
-for k = 0, 35 do
-	local a = k / 36 * math.pi * 2
-	local x, z = 652 + math.cos(a) * 73, 64 + math.sin(a) * 73
-	if not (x < 600 and math.abs(z - 64) < 20) then
-		pieza(mira(V(x, 5, z), V(652, 5, 64)), V(13.4, 9, 4), hex(if k % 2 == 0 then "57A85A" else "66B862"), M.Grass)
-		local tope = pieza(mira(V(x, 80, z), V(652, 80, 64)), V(14, 150, 2), gris(200))
-		tope.Transparency, tope.CanQuery, tope.CastShadow = 1, false, false
-	end
-end
-caja(600, 0.5, 64, 52, 0.4, 36, hex("E9C48B"), M.Pavement)
-for k = 1, 7 do
-	local a = k / 8 * math.pi * 2
-	local x, z = 654 + math.cos(a) * 44, 64 + math.sin(a) * 44
-	if x > 615 then
-		local col = hex(CONT[k % #CONT + 1])
-		local cf = mira(V(x, 0.8, z), V(654, 0.8, 64))
-		pieza(cf * CF.new(0, 6, 0), V(16, 12, 13), col:Lerp(C3.new(1, 1, 1), 0.25), M.Plaster)
-		for _, s in { -1, 1 } do
-			pieza(cf * CF.new(s * 4.5, 15, 0) * CF.Angles(0, -s * math.pi / 2, 0), V(15, 6, 9), hex("D1495B"), M.ClayRoofTiles, nil, "Cuna")
-		end
-		pieza(cf * CF.new(-3.4, 3.4, -6.6), V(4, 6.8, 0.4), hex("7A4B2A"), M.Wood)
-		pieza(cf * CF.new(3.4, 6, -6.6), V(4.4, 4, 0.4), C3.fromRGB(255, 236, 170), M.Neon)
-	end
-end
-for k = 0, 15 do
-	local a = k / 16 * math.pi * 2
-	sinTocar(pieza(CF.new(652 + math.cos(a) * 24, 11 + math.sin(k * 1.7), 64 + math.sin(a) * 24), V(2.2, 2.2, 2.2), hex(GOZO[k % 6 + 1]), M.Neon, nil, Enum.PartType.Ball))
-end
-
 corre = 0
 -- Puerta de la ciudad hacia la frontera
 for _, s in { -1, 1 } do caja(349, 14, 64 + s * 42, 9, 28, 6, gris(118), M.Concrete) end
@@ -767,11 +833,13 @@ for _, s in { -1, 1 } do
 		for d = -4, 4 do caja(x + d * 7.6, 1.5, 64 + s * 27.4, 0.5, 2.6, 0.5, gris(130), M.Metal) end
 	end
 	-- Límite del campo: valla de madera y pared invisible
-	for x = X0 + 6, X1 - 4, 12 do
+	for x = X0 + 6, X1 - (if s < 0 then 42 else 4), 12 do
 		caja(x, 2.4, 64 + s * 112, 0.8, 5, 0.8, hex("8A6242"), M.Wood)
 		for h = 0, 1 do caja(x + 6, 2.2 + h * 1.6, 64 + s * 112, 12, 0.5, 0.3, hex("A9794F"), M.Wood) end
 	end
-	local tope = caja(XM, 80, 64 + s * 113, XL, 160, 2, gris(200))
+	-- Al norte queda abierto el final, donde sale la senda
+	local corta = if s < 0 then 32 else 0
+	local tope = caja(XM - corta / 2, 80, 64 + s * 113, XL - corta, 160, 2, gris(200))
 	tope.Transparency, tope.CanQuery, tope.CastShadow = 1, false, false
 	for x = X0 + 40, X1 - 20, 62 do farola(x, 64 + s * 25, 0, -s) end
 end
@@ -879,7 +947,7 @@ if process.args[3] then
 	for _, q in Relieve.trozos() do
 		if q[1] ~= "hueco" and q[1] ~= "pozo" then
 			local bola = q[1] == "bola"
-			table.insert(l, { "Part", if bola then "Ball" else "Block", { q[2].X, q[2].Y - (if bola then 0 else 0.02), q[2].Z, 1, 0, 0, 0, 1, 0, 0, 0, 1 }, if bola then { q[3] * 2, q[3] * 2, q[3] * 2 } else { q[3].X, q[3].Y, q[3].Z }, ({ Grass = "6a7f46", LeafyGrass = "5a7040", Ground = "77684c", Rock = "7d7a74", Slate = "6c6e72" } :: any)[q[4]], q[4], 0, "", 0, 0, {} })
+			table.insert(l, { "Part", if bola then "Ball" else "Block", { q[2].X, q[2].Y - (if bola then 0 else 0.02), q[2].Z, 1, 0, 0, 0, 1, 0, 0, 0, 1 }, if bola then { q[3] * 2, q[3] * 2, q[3] * 2 } else { q[3].X, q[3].Y, q[3].Z }, ({ Grass = "78a04a", LeafyGrass = "648c42", Ground = "77684c", Rock = "7d7a74", Slate = "6c6e72" } :: any)[q[4]], q[4], 0, "", 0, 0, {} })
 		end
 	end
 	fs.writeFile(process.args[3], serde.encode("json", l))

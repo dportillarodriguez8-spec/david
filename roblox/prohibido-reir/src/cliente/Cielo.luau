@@ -15,7 +15,7 @@ function Cielo.hora(t: number): number
 	return if f < 0.7 then 6 + f / 0.7 * 14 else (20 + (f - 0.7) / 0.3 * 10) % 24
 end
 -- nubes, lluvia, niebla
-local TIEMPOS = { { 0.45, 0, 0 }, { 0.55, 0, 0.1 }, { 0.75, 0, 0.25 }, { 0.92, 1, 0.45 }, { 0.6, 0, 1 }, { 0.5, 0, 0 }, { 0.85, 0.6, 0.3 } }
+local TIEMPOS = { { 0.4, 0, 0 }, { 0.5, 0, 0 }, { 0.55, 0, 0.1 }, { 0.85, 1, 0.3 }, { 0.5, 0, 0.5 }, { 0.42, 0, 0 }, { 0.5, 0, 0 } }
 local function de(n: number) return TIEMPOS[(n * 5 + n * n * 3) % #TIEMPOS + 1] end
 function Cielo.tiempo(t: number): (number, number, number)
 	local n = math.floor(t / TRAMO)
@@ -63,19 +63,19 @@ function Cielo.paso(dt: number, aire: any)
 	local luz = math.clamp((math.min(hora - 5.4, 20.6 - hora)) / 1.6, 0, 1)
 	Lighting.ClockTime = hora
 	caja.CFrame = CFrame.new(cam.Position + cam.LookVector * Vector3.new(18, 0, 18) + Vector3.new(0, 32, 0))
-	aire.Density = 0.27 + niebla * 0.24
-	aire.Haze = 1 + niebla * 2.4 + llueve
+	aire.Density = 0.22 + niebla * 0.22
+	aire.Haze = 0.5 + niebla * 2.4 + llueve
 	aire.Glare = 0.2 * luz * (1 - nub)
 	lento += dt
 	if lento < 0.4 then return end
 	mojado += (llueve - mojado) * 0.08
 	lento = 0
-	local dia, noche = rgb(196, 206, 220), rgb(48, 58, 84)
+	local dia, noche = rgb(182, 212, 244), rgb(48, 58, 84)
 	aire.Color = noche:Lerp(dia, luz)
 	aire.Decay = rgb(30, 36, 56):Lerp(rgb(132, 140, 156), luz)
-	Lighting.Brightness = 0.6 + luz * (2.4 - nub * 1.1)
-	Lighting.Ambient = rgb(38, 42, 56):Lerp(rgb(92, 96, 106), luz)
-	Lighting.OutdoorAmbient = rgb(58, 66, 92):Lerp(rgb(124, 130, 142), luz)
+	Lighting.Brightness = 0.6 + luz * (2.7 - nub)
+	Lighting.Ambient = rgb(38, 42, 56):Lerp(rgb(108, 106, 104), luz)
+	Lighting.OutdoorAmbient = rgb(58, 66, 92):Lerp(rgb(142, 142, 146), luz)
 	Lighting.ExposureCompensation = 0.25 * (1 - luz)
 	nubes.Cover, nubes.Density = nub, 0.45 + nub * 0.4
 	nubes.Color = rgb(60, 66, 84):Lerp(rgb(250, 250, 252):Lerp(rgb(150, 156, 168), llueve), luz)

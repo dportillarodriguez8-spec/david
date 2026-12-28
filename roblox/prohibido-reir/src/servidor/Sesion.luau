@@ -10,6 +10,7 @@ export type S = {
 	marcado: number, captura: number, preso: number, vehiculo: Model?, montado: boolean, sprint: number, freno: number, inmune: number, invisible: number, caja: number,
 	recarga: { [string]: number }, rastro: { Vector3 }, pases: { [string]: boolean }, novato: number, sucio: boolean, maxAlerta: number, tele: number,
 	mano: string?, balas: { [string]: number }, recargando: number, tiro: number, quieto: number, averia: number, pinchado: number, tumba: any,
+	puesto: string?, lado: string?, este: boolean?,
 }
 local todas: { [Player]: S } = {}
 Sesion.todas = todas
@@ -149,7 +150,7 @@ function Sesion.envia(s: S)
 	Red.Aviso:FireClient(s.j, "estado", {
 		monedas = d.monedas, fichas = d.fichas, xp = d.xp, nivel = d.nivel, clase = d.clase, clases = d.clases, mochila = d.mochila, zapas = d.zapas, herr = d.herr,
 		patin = d.patin, patines = d.patines, coche = d.coche, coches = d.coches, bombas = d.bombas, papeles = d.papeles, fuera = s.vehiculo ~= nil, misiones = d.misiones.lista, doble = math.max(0, d.dobleHasta - os.time()), tutorial = d.tutorial,
-		bando = s.bando, carga = s.carga, hueco = Sesion.hueco(s), enMano = s.enMano, alerta = s.alerta, marcado = s.marcado > t,
+		bando = s.bando, puesto = s.puesto, carga = s.carga, hueco = Sesion.hueco(s), enMano = s.enMano, alerta = s.alerta, marcado = s.marcado > t,
 		captura = s.captura, preso = math.max(0, s.preso - t), montado = s.montado, pases = s.pases, recarga = rec, armas = d.armas, arma = d.arma, cochePoli = d.cochePoli, tuneo = d.tuneo, piezas = d.piezas, mano = s.mano, balas = s.balas[d.arma] or Config.busca(d.arma).cargador, recargando = math.max(0, s.recargando - t), quieto = math.max(0, s.quieto - t), visto = t - s.visto < 1.2,
 	})
 	local ls = s.j:FindFirstChild("leaderstats")

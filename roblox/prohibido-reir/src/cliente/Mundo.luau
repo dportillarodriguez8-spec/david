@@ -9,6 +9,9 @@ local Ciudad = require(Compartido.Ciudad)
 local Red = require(Compartido.Red)
 local Ui = require(script.Parent.Ui)
 local Cielo = require(script.Parent.Cielo)
+local Coches = require(script.Parent.Coches)
+local Modelos = require(Compartido.Modelos)
+local gira = Ciudad.gira
 local crea = Ui.crea
 local v3, rgb = Vector3.new, Color3.fromRGB
 local yo = Players.LocalPlayer
@@ -17,10 +20,10 @@ local Mundo = {}
 local capa = crea("Folder", { Name = "Dibujos" }, workspace)
 
 -- MUÑECOS ----------------------------------------------------------------------
-type Muneco = { raiz: Folder, partes: { { p: Part, cf: CFrame, que: string } }, pos: Vector3, dir: number, meta: Vector3, giro: number, est: number, tipo: number, fase: number, visto: number, cono: { Part }?, clon: Model? }
+type Muneco = { raiz: Folder, partes: { { p: Part, cf: CFrame, que: string } }, pos: Vector3, dir: number, meta: Vector3, giro: number, est: number, tipo: number, fase: number, visto: number, cono: { Part }?, clon: Model?, chasis: BasePart?, giros: { Part }? }
 local function muneco(cuerpo: Color3, piernas: Color3, piel: Color3): Muneco
 	local raiz = crea("Folder", {}, capa)
-	local m: Muneco = { raiz = raiz, partes = {}, pos = Vector3.zero, dir = 0, meta = Vector3.zero, giro = 0, est = 0, tipo = 0, fase = math.random() * 6, visto = 0, cono = nil, clon = nil }
+	local m: Muneco = { raiz = raiz, partes = {}, pos = Vector3.zero, dir = 0, meta = Vector3.zero, giro = 0, est = 0, tipo = 0, fase = math.random() * 6, visto = 0, cono = nil, clon = nil, chasis = nil, giros = nil }
 	local function pon(cf: CFrame, t: Vector3, c: Color3, que: string, forma: Enum.PartType?, mat: Enum.Material?)
 		local p = crea("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Size = t, Color = c, Shape = forma or Enum.PartType.Block, Material = mat or Enum.Material.SmoothPlastic }, raiz)
 		table.insert(m.partes, { p = p, cf = cf, que = que })
@@ -64,6 +67,43 @@ local function vecino(id: number): Muneco
 	return saco(m, Mundo.pon)
 end
 
+local function paseante(id: number): Muneco
+	local ropa = { rgb(230, 96, 84), rgb(72, 150, 190), rgb(236, 178, 64), rgb(128, 104, 190), rgb(92, 160, 110), rgb(214, 120, 160) }
+	local pelo = { rgb(58, 40, 30), rgb(120, 78, 42), rgb(214, 172, 96), rgb(40, 38, 44), rgb(150, 150, 156) }
+	local piel = { rgb(240, 206, 170), rgb(206, 158, 118), rgb(146, 100, 72), rgb(250, 220, 192) }
+	local m = muneco(ropa[id % #ropa + 1], if id % 2 == 0 then rgb(66, 78, 110) else rgb(96, 80, 66), piel[id % #piel + 1])
+	Mundo.pon(CFrame.new(0, 5.25, 0.12), v3(1.45, 0.75, 1.4), pelo[id % #pelo + 1], "c", Enum.PartType.Ball)
+	return m
+end
+-- Coche que lleva el servidor: patrulla con sirena o coche fugado. Aquí solo se dibuja.
+local function rodado(tipo: number, id: number): Muneco
+	local raiz = crea("Folder", {}, capa)
+	local m: Muneco = { raiz = raiz, partes = {}, pos = Vector3.zero, dir = 0, meta = Vector3.zero, giro = 0, est = 0, tipo = tipo, fase = 0, visto = 0, cono = nil, clon = nil, chasis = nil, giros = nil }
+	local que = if tipo == 4 then "patrulla" else ({ "utilitario", "furgoneta", "deportivo" })[id % 3 + 1]
+	local coche = crea("Model", { Name = "CocheNpc" }, nil)
+	local chasis = crea("Part", { Name = "Chasis", Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, Transparency = 1, Size = v3(6, 3, 12), CFrame = CFrame.new(0, 2.6, 0) }, coche)
+	coche.PrimaryPart = chasis
+	Modelos.coche(que, Config.busca(que).color, function(cf, tam, color, material, forma, nombre)
+		local p = crea("Part", { Name = nombre or "Pieza", Shape = forma or Enum.PartType.Block, Size = tam, Color = color, Material = material, Reflectance = Modelos.brillo(material), CFrame = cf, CanCollide = false, CanQuery = false, CanTouch = false, Massless = true }, coche)
+		crea("WeldConstraint", { Part0 = chasis, Part1 = p }, p)
+		return p
+	end)
+	if tipo == 4 then
+		m.giros = {}
+		for k, c in { rgb(255, 50, 60), rgb(50, 110, 255) } do
+			local p = crea("Part", { Shape = Enum.PartType.Ball, Size = v3(1.5, 1.5, 1.5), Color = c, Material = Enum.Material.Neon, CFrame = CFrame.new(if k == 1 then -1.2 else 1.2, 6.2, 0), CanCollide = false, CanQuery = false, CanTouch = false, Massless = true }, coche)
+			crea("WeldConstraint", { Part0 = chasis, Part1 = p }, p)
+			crea("PointLight", { Color = c, Range = 26, Brightness = 3 }, p)
+			table.insert(m.giros :: any, p)
+		end
+	end
+	coche:SetAttribute("Coche", que)
+	coche.Parent = raiz
+	m.chasis = chasis
+	task.spawn(Coches.viste, coche, que, CFrame.identity, chasis)
+	return m
+end
+
 local BRAZO, PIERNA = v3(0, 1, 0), v3(0, 1.05, 0)
 local function coloca(m: Muneco, dt: number)
 	local mov = m.meta - m.pos
@@ -73,6 +113,19 @@ local function coloca(m: Muneco, dt: number)
 	local vel = math.min(mov.Magnitude * 9, 22)
 	m.fase += dt * vel * 0.62
 	local base = CFrame.new(m.pos) * CFrame.Angles(0, m.dir + math.pi, 0)
+	if m.chasis then
+		m.chasis.CFrame = base * CFrame.new(0, 2.6, 0)
+		Coches.rueda(m.chasis.Parent :: Instance, mov.Magnitude * 9)
+		if m.giros then
+			local uno = os.clock() % 0.5 < 0.25
+			for k, p in m.giros do
+				local si = (k == 1) == uno and m.est ~= 2
+				p.Transparency = if si then 0 else 0.7;
+				(p:FindFirstChildOfClass("PointLight") :: PointLight).Enabled = si
+			end
+		end
+		return
+	end
 	local paso = math.sin(m.fase) * math.min(vel / 14, 1) * 0.85
 	local t = os.clock()
 	if m.est == 3 then base *= CFrame.new(0, 1.2, 0) * CFrame.Angles(t * 9, 0, 0) * CFrame.new(0, -2.6, 0) elseif m.est == 2 then base *= CFrame.Angles(0, math.sin(t * 5) * 0.7, math.sin(t * 7) * 0.12) else base *= CFrame.new(0, math.abs(math.cos(m.fase)) * 0.12 * math.min(vel / 8, 1), 0) end
@@ -122,7 +175,7 @@ function Mundo.npcs(b: buffer)
 	local t = os.clock()
 	for o = 0, buffer.len(b) - 8, 8 do
 		local id, tipo = buffer.readu8(b, o), buffer.readu8(b, o + 1)
-		local p = v3(buffer.readi16(b, o + 2) / 24, 0, buffer.readi16(b, o + 4) / 24)
+		local p = v3(buffer.readi16(b, o + 2) / 20, 0, buffer.readi16(b, o + 4) / 20)
 		p += v3(0, Ciudad.suelo(p), 0)
 		local m = lista[id]
 		if m and m.tipo ~= tipo then
@@ -130,7 +183,7 @@ function Mundo.npcs(b: buffer)
 			m = nil :: any
 		end
 		if not m then
-			m = if tipo == 1 then guardia() else vecino(id)
+			m = if tipo == 1 then guardia() elseif tipo == 4 or tipo == 5 then rodado(tipo, id) elseif tipo == 6 then paseante(id) else vecino(id)
 			m.tipo, m.pos = tipo, p
 			lista[id] = m
 			if tipo == 3 then
@@ -165,12 +218,12 @@ local function parado(pos: Vector3, mira: number, color: Color3)
 	table.insert(quietos, m)
 end
 function Mundo.empieza()
-	parado(Ciudad.ALMACEN + v3(0, 0, 11), math.pi, Ui.C.coral)
+	parado(Ciudad.ALMACEN + gira(v3(0, 0, 11)), -math.pi / 2, Ui.C.coral)
 	for _, p in Ciudad.PUESTOS do
 		local m = Config.busca(p.que)
 		if m and not m.venta then m = nil end -- "papeles" también es una herramienta
-		parado(p.pos + v3(0, 0, 4.4), math.pi, if m then m.color else rgb(90, 200, 170))
-		local f = cartel(p.pos + v3(0, 13.4, -2), 190)
+		parado(p.pos + gira(v3(0, 0, 4.4)), -math.pi / 2, if m then m.color else rgb(90, 200, 170))
+		local f = cartel(p.pos + gira(v3(0, 13.4, -2)), 190)
 		local t = Ui.texto(f, "", 18, Ui.C.tinta, UDim2.fromOffset(10, 4), UDim2.new(1, -20, 1, -8), { FontFace = Ui.FUERTE, TextXAlignment = Enum.TextXAlignment.Center })
 		if m then
 			Ui.alCambiar(function(e) t.Text = if e.nivel < m.nivel then `{m.nombre}: nivel {m.nivel}` else `{m.nombre}: {m.coste}` end)
@@ -184,16 +237,16 @@ function Mundo.empieza()
 	end
 	for _, g in Ciudad.GARAJES do
 		local c = Config.busca(g.id)
-		local f = cartel(g.pos + v3(0, 12, -20), 230)
+		local f = cartel(g.pos + gira(v3(0, 12, -20)), 230)
 		local t = Ui.texto(f, "", 18, Ui.C.tinta, UDim2.fromOffset(10, 4), UDim2.new(1, -20, 1, -8), { FontFace = Ui.FUERTE, TextXAlignment = Enum.TextXAlignment.Center })
 		Ui.alCambiar(function(e)
 			local mio = e.coches[g.id] or (c.pase and e.pases[c.pase])
 			t.Text = c.nombre .. (if mio then ": tuyo" elseif c.pase then ": pack de Robux" else ": " .. Config.num(c.coste))
 		end)
 	end
-	for b = 1, Ciudad.OTRO_LADO do
+	for b = 1, Ciudad.GRANDE do
 		local pos = Ciudad.comprador(b)
-		parado(pos, if b == 7 then -math.pi / 2 else 0, if b == 7 then rgb(110, 200, 150) else rgb(108, 96, 150))
+		parado(pos, if b == 7 then math.pi else 0, if b == 7 then rgb(110, 200, 150) else rgb(108, 96, 150))
 		local f = cartel(pos + v3(0, 9, 0), 250)
 		Ui.marco(f, UDim2.fromOffset(10, 13), UDim2.fromOffset(32, 32), Ui.C.oro, 16).Name = "Bola"
 		Ui.texto(f, "", 17, Ui.C.tinta, UDim2.fromOffset(52, 4), UDim2.new(1, -60, 1, -8), { FontFace = Ui.FUERTE, Name = "T" })
@@ -202,10 +255,14 @@ function Mundo.empieza()
 			local m = Config.busca(workspace:GetAttribute("Pide" .. b))
 			if not m then return end
 			f.Bola.BackgroundColor3 = m.color
-			f.T.Text = (if b == 7 then `Paga {Config.num(Config.Frontera.paga)} veces más. ` else "") .. m.nombre .. ": +50 %"
+			f.T.Text = if workspace:GetAttribute("Urge") == b then "¡Urgente! Paga el doble" else (if b == 7 then `Paga un {math.floor((Config.Frontera.paga - 1) * 100 + 0.5)} % más. ` else "") .. m.nombre .. ": +50 %"
 		end
 		workspace:GetAttributeChangedSignal("Pide" .. b):Connect(pinta)
+		workspace:GetAttributeChangedSignal("Urge"):Connect(pinta)
 		pinta()
+	end
+	for _, q in { { Ciudad.AGUJERO, "Agujero del seto: a pie y sin papeles" }, { Ciudad.CONTROL + v3(26, 0, 0), "Control: mejor por el campo" } } :: { any } do
+		Ui.texto(cartel(q[1] + v3(0, 13, 0), 270), q[2], 17, Ui.C.tinta, UDim2.fromOffset(10, 4), UDim2.new(1, -20, 1, -8), { FontFace = Ui.FUERTE, TextXAlignment = Enum.TextXAlignment.Center })
 	end
 	for _, g in Ciudad.GUARIDAS do
 		local f = cartel(g + v3(0, 9, 0), 210)
@@ -243,10 +300,10 @@ local function colorea()
 end
 
 -- AMBIENTE -----------------------------------------------------------------------
-local aire = crea("Atmosphere", { Density = 0.3, Offset = 0.1, Color = rgb(196, 202, 214), Decay = rgb(150, 156, 176), Glare = 0, Haze = 1.6 }, Lighting)
-local tono = crea("ColorCorrectionEffect", { Saturation = -0.1, Contrast = 0.1 }, Lighting)
+local aire = crea("Atmosphere", { Density = 0.24, Offset = 0.1, Color = rgb(190, 214, 238), Decay = rgb(150, 156, 176), Glare = 0, Haze = 0.8 }, Lighting)
+local tono = crea("ColorCorrectionEffect", { Saturation = 0.14, Contrast = 0.12 }, Lighting)
 crea("BloomEffect", { Intensity = 0.4, Size = 24, Threshold = 1.7 }, Lighting)
-local sat = -0.1
+local sat = 0.14
 
 local function particulas(pos: Vector3, n: number, vel: number, vida: number)
 	local p = crea("Part", { Anchored = true, CanCollide = false, CanQuery = false, Transparency = 1, Size = v3(1, 1, 1), Position = pos }, capa)
@@ -313,7 +370,7 @@ Mundo.efectos = {
 	disparo = function(j: Player, ini: Vector3, fines: { Vector3 }, id: string)
 		local a = Config.busca(id)
 		local tinta = PINTURA[math.random(1, #PINTURA)]
-		local p = j.Character
+		local p = j and j.Character
 		local tool = p and p:FindFirstChild("EnMano")
 		local asa = tool and tool:FindFirstChild("Handle")
 		local boca = if asa then asa.Position + (fines[1] - asa.Position).Unit * 2.4 else ini
@@ -354,6 +411,17 @@ Mundo.efectos = {
 		Ui.suena("electronicpingshort.wav", 2.4, 0.5)
 		if dio then particulas(b, 40, 14, 0.8) end
 	end,
+	golpe = function(pos: Vector3)
+		particulas(pos, 24, 18, 0.7)
+		if (workspace.CurrentCamera.CFrame.Position - pos).Magnitude < 140 then Ui.suena("impact_water.mp3", 0.6, 0.6) end
+	end,
+	chivato = function(id: number)
+		local m = lista[id]
+		if not m or not m.partes[2] then return end
+		local g = crea("BillboardGui", { Size = UDim2.fromOffset(170, 40), StudsOffset = v3(0, 3, 0), MaxDistance = 120 }, m.partes[2].p)
+		Ui.texto(Ui.marco(g, UDim2.new(), UDim2.fromScale(1, 1), Ui.C.papel, 12), "¡Agente, aquí!", 19, Ui.C.tinta, UDim2.new(), UDim2.fromScale(1, 1), { FontFace = Ui.TITULO, TextXAlignment = Enum.TextXAlignment.Center })
+		Debris:AddItem(g, 2.4)
+	end,
 	averia = function(pos: Vector3) particulas(pos, 160, 26, 2) end,
 	pinchazo = function(pos: Vector3)
 		particulas(pos, 60, 20, 1)
@@ -391,7 +459,7 @@ Mundo.efectos = {
 	end,
 	alto = function(id: number)
 		local m = lista[id]
-		if not m then return end
+		if not m or not m.partes[2] then return end
 		local g = crea("BillboardGui", { Size = UDim2.fromOffset(60, 70), StudsOffset = v3(0, 3.4, 0), AlwaysOnTop = true, MaxDistance = 140 }, m.partes[2].p)
 		local x = Ui.texto(g, "!", 60, Ui.C.coral, UDim2.new(), UDim2.fromScale(1, 1), { FontFace = Ui.TITULO, TextXAlignment = Enum.TextXAlignment.Center })
 		crea("UIStroke", { Thickness = 4, Color = Ui.C.blanco }, x)
@@ -422,7 +490,7 @@ local function jugadores()
 					if d:IsA("BasePart") and d.Name ~= "HumanoidRootPart" then d.LocalTransparencyModifier = x end
 				end
 			end
-			local busca = j:GetAttribute("Sospechoso") == true and j ~= yo and not inv
+			local busca = j:GetAttribute("Sospechoso") == true and j ~= yo and not inv and not p:GetAttribute("EnCaja")
 			local g = cabeza:FindFirstChild("SeBusca")
 			if busca and not g then
 				g = crea("BillboardGui", { Name = "SeBusca", Size = UDim2.fromOffset(110, 34), StudsOffset = v3(0, 3.6, 0), MaxDistance = 120 }, cabeza)
@@ -433,6 +501,62 @@ local function jugadores()
 			end
 		end
 	end
+end
+
+-- CAJA DE CARTÓN: quien va dentro no se ve. Se repasa en cada fotograma porque la cámara y las piezas nuevas lo cambian.
+local tapados: { [Model]: boolean } = {}
+local function enCaja(p: Model, tapa: boolean)
+	local f = p:FindFirstChild("Carton")
+	for _, d in p:GetDescendants() do
+		if (d:IsA("BasePart") or d:IsA("Decal")) and not (f and d:IsDescendantOf(f)) then (d :: any).LocalTransparencyModifier = if tapa then 1 else 0 end
+	end
+end
+local function cajas()
+	for _, j in Players:GetPlayers() do
+		local p = j.Character
+		if p then
+			local dentro = p:GetAttribute("EnCaja") == true
+			if dentro then
+				tapados[p] = true
+				enCaja(p, true)
+			elseif tapados[p] then
+				tapados[p] = nil
+				enCaja(p, false)
+				p:SetAttribute("EraInvisible", true) -- por si además es invisible, que se repase
+			end
+		end
+	end
+	for p in tapados do if not p.Parent then tapados[p] = nil end end
+end
+
+-- FOCOS DE LA SENDA ------------------------------------------------------------------
+local focos = {}
+for k, c in Ciudad.FOCOS do
+	focos[k] = {
+		suelo = crea("Part", { Shape = Enum.PartType.Cylinder, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Material = Enum.Material.Neon, Color = rgb(255, 244, 190), Transparency = 0.55, Size = v3(0.15, Ciudad.RADIO_FOCO * 2, Ciudad.RADIO_FOCO * 2) }, capa),
+		haz = crea("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Material = Enum.Material.Neon, Color = rgb(255, 246, 206), Transparency = 0.8, Size = v3(1.4, 1.4, 10) }, capa),
+		torre = v3(c.X, 30, -44),
+	}
+end
+local function mueveFocos()
+	local cerca = workspace.CurrentCamera.CFrame.Position.X > 850
+	for k, f in focos do
+		if cerca then
+			local p = Ciudad.foco(k, workspace:GetServerTimeNow())
+			f.suelo.CFrame = CFrame.new(p + v3(0, 0.35, 0)) * CFrame.Angles(0, 0, math.pi / 2)
+			f.haz.Size = v3(1.4, 1.4, (p - f.torre).Magnitude)
+			f.haz.CFrame = CFrame.lookAt((p + f.torre) / 2, p)
+		end
+	end
+end
+-- Sirena de la patrulla más cercana
+local pito = 0
+local function sirena(t: number)
+	if t < pito then return end
+	pito = t + 0.42
+	local cam, d = workspace.CurrentCamera.CFrame.Position, 190
+	for _, m in lista do if m.tipo == 4 then d = math.min(d, (m.pos - cam).Magnitude) end end
+	if d < 190 then Ui.suena("electronicpingshort.wav", if t % 0.84 < 0.42 then 0.95 else 0.7, 0.32 * (1 - d / 190)) end
 end
 
 local lento = 0
@@ -450,9 +574,12 @@ function Mundo.paso(dt: number)
 	end
 	for _, m in quietos do coloca(m, dt) end
 	colorea()
+	cajas()
+	mueveFocos()
+	sirena(t)
 	local cam = workspace.CurrentCamera
 	local fiesta = (workspace:GetAttribute("Fiesta") or 0) > workspace:GetServerTimeNow()
-	local meta = if fiesta or cam.CFrame.Position.X > Ciudad.FRONTERA.X then 0.28 else -0.12 + 0.34 * (workspace:GetAttribute("Barrio" .. math.max(1, Ciudad.barrioEn(cam.CFrame.Position))) or 0)
+	local meta = if fiesta or cam.CFrame.Position.X > Ciudad.FRONTERA.X then 0.34 else 0.14 + 0.2 * (workspace:GetAttribute("Barrio" .. math.max(1, Ciudad.barrioEn(cam.CFrame.Position))) or 0)
 	sat += (meta - sat) * math.min(1, dt * 1.5)
 	tono.Saturation = sat
 	Cielo.paso(dt, aire)

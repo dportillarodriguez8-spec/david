@@ -19,7 +19,7 @@ end
 
 function Partida.salida(s: any): Vector3
 	if Sesion.enCarcel(s) then return Ciudad.CELDAS[s.j.UserId % #Ciudad.CELDAS + 1] + Vector3.new(0, 3, 0) end
-	return rebota(if s.bando == "policia" then Ciudad.SALIDA_COMISARIA else Ciudad.INICIO_CONTRABANDO)
+	return rebota(if s.bando ~= "policia" then Ciudad.INICIO_CONTRABANDO elseif s.puesto == "frontera" then Ciudad.PUESTO_FRONTERA else Ciudad.SALIDA_COMISARIA)
 end
 
 -- Aparición del personaje, con todo lo que lleva puesto.
@@ -29,7 +29,8 @@ function Partida.aparece(s: any)
 	local p = s.j.Character
 	local h = p and p:WaitForChild("Humanoid", 10)
 	if not p or not h or s.j.Character ~= p then return end
-	p:PivotTo(CFrame.new(Partida.salida(s)) * CFrame.Angles(0, math.pi, 0))
+	-- Cada cual mira hacia lo suyo: el pueblo, las barreras o la calle
+	p:PivotTo(CFrame.new(Partida.salida(s)) * CFrame.Angles(0, if s.bando == "policia" and s.puesto ~= "frontera" then math.pi else -math.pi / 2, 0))
 	table.clear(s.rastro)
 	s.montado, s.caja, s.captura = false, 0, 0
 	s.quieto, s.tumba, s.balas, s.recargando = 0, nil, {}, 0
@@ -57,19 +58,20 @@ function Partida.aparece(s: any)
 	end)
 end
 
-function Partida.bando(s: any, b: any)
-	if (b ~= "policia" and b ~= "contrabando") or b == s.bando or Sesion.enCarcel(s) then return end
+function Partida.bando(s: any, b: any, puesto: any)
+	puesto = if b ~= "policia" then nil elseif puesto == "frontera" then "frontera" else "ciudad"
+	if (b ~= "policia" and b ~= "contrabando") or (b == s.bando and puesto == s.puesto) or Sesion.enCarcel(s) then return end
 	local t = os.clock()
 	if s.bando then
 		if s.alerta >= 1 or Sesion.cuenta(s) > 0 or s.enMano > 0 then return Sesion.nota(s, "Primero vende, guarda el dinero y despista a la policía", "mal") end
 		if t < (s.recarga.bando or 0) then return Sesion.nota(s, "Espera un poco para volver a cambiar", "mal") end
 	else
-		s.novato = t + 45
+		s.novato = t + 30
 	end
 	s.recarga.bando = t + 20
 	Vehiculos.quita(s)
 	s.mano = nil
-	s.bando = b
+	s.bando, s.puesto, s.lado = b, puesto, nil
 	s.j:SetAttribute("Bando", b)
 	s.j.Team = game:GetService("Teams"):FindFirstChild(if b == "policia" then "Policía" else "Contrabandistas")
 	Partida.aparece(s)
@@ -113,18 +115,20 @@ function Partida.vende(s: any, b: number)
 	local r = Sesion.raiz(s)
 	if not r or s.bando ~= "contrabando" or Sesion.enCarcel(s) or (r.Position - Ciudad.comprador(b)).Magnitude > 22 then return end
 	local n = Sesion.cuenta(s)
-	if n == 0 then return Sesion.nota(s, "No llevas nada que vender. La mercancía está en el almacén", "mal") end
-	local fuera = b == Ciudad.OTRO_LADO
+	if n == 0 then return Sesion.nota(s, "No llevas nada que vender. Se compra al otro lado de la frontera", "mal") end
+	local grande = b == Ciudad.GRANDE
+	local urge = workspace:GetAttribute("Urge") == b
 	local pide, total, pedidos = workspace:GetAttribute("Pide" .. b), 0, 0
 	for id, c in s.carga do
 		total += Config.busca(id).venta * c * (if id == pide then 1.5 else 1)
 		if id == pide then pedidos += c end
 	end
-	total = math.floor(total * Sesion.multiplica(s) * (if fuera then Config.Frontera.paga else 1))
+	total = math.floor(total * Sesion.multiplica(s) * (if grande then Config.Frontera.paga else 1) * (if urge then Config.PagaUrgente else 1))
+	if urge then workspace:SetAttribute("Urge", 0) end
 	s.carga = {}
 	s.enMano += total
 	s.d.ventas += n
-	s.alerta = math.min(5, s.alerta + 0.6 + n * 0.12)
+	s.alerta = math.min(5, s.alerta + 0.9 + n * 0.15)
 	s.maxAlerta = math.max(s.maxAlerta, s.alerta)
 	s.visto = os.clock()
 	Aspecto.saco(s)
@@ -132,7 +136,7 @@ function Partida.vende(s: any, b: number)
 	Sesion.mision(s, "vender", n)
 	if pedidos > 0 then Sesion.mision(s, "demanda", pedidos) end
 	Red.Aviso:FireAllClients("venta", b, s.j, total)
-	if not fuera and (workspace:GetAttribute("Fiesta") or 0) <= workspace:GetServerTimeNow() then
+	if not grande and (workspace:GetAttribute("Fiesta") or 0) <= workspace:GetServerTimeNow() then
 		local k = "Barrio" .. b
 		local antes = workspace:GetAttribute(k) or 0
 		local ahora = math.min(1, antes + n / Config.VentasPorBarrio)
@@ -178,12 +182,12 @@ end
 
 local function detieneMula(n: any, por: any)
 	Npcs.quita(n)
-	local premio = math.floor((45 + por.d.nivel * 7) * Sesion.multiplica(por))
+	local premio = math.floor((45 + por.d.nivel * 7) * (n.premio or 1) * Sesion.multiplica(por))
 	por.d.monedas += premio
 	por.d.arrestos += 1
 	Sesion.xp(por, 14 + premio ^ 0.62)
 	Sesion.mision(por, "arrestos", 1)
-	Sesion.avisa(por, "arresto", "un contrabandista", premio)
+	Sesion.avisa(por, "arresto", if n.tipo == 5 then "un coche fugado" else "un contrabandista", premio)
 end
 
 Armas.detiene, Armas.detieneMula = Partida.detiene, detieneMula
@@ -208,7 +212,10 @@ local function capturas(dt: number, t: number)
 				end
 				for _, n in Npcs.lista do
 					if n.tipo == 1 and n.presa == s and n.rueda < t and n.lelo < t and (n.pos + Vector3.new(0, 3, 0) - r.Position).Magnitude < 7 then
-						if 0.8 > mejor then mejor, quien, guardia = 0.8, nil, true end
+						if 1 > mejor then mejor, quien, guardia = 1, nil, true end
+					elseif n.tipo == 4 and n.presa == s and n.rueda < t and n.lelo < t and (n.pos + Vector3.new(0, 3, 0) - r.Position).Magnitude < 12 then
+						-- A quien va en coche solo lo cogen si lo tienen parado
+						if (not Sesion.enCoche(s) or r.AssemblyLinearVelocity.Magnitude < 14) and 0.75 > mejor then mejor, quien, guardia = 0.75, nil, true end
 					end
 				end
 			end
@@ -221,11 +228,11 @@ local function capturas(dt: number, t: number)
 		end
 	end
 	for _, n in table.clone(Npcs.lista) do
-		if n.tipo == 2 then
+		if n.tipo == 2 or n.tipo == 5 then
 			local mejor, quien = 0, nil :: any
 			for _, p in Sesion.todas do
 				local rp = p.bando == "policia" and Sesion.raiz(p)
-				if rp and p.freno < t and (rp.Position - n.pos).Magnitude < Config.RadioCaptura * (1 + Sesion.mod(p, "alcance")) + 1 then
+				if rp and p.freno < t and (rp.Position - n.pos).Magnitude < Config.RadioCaptura * (1 + Sesion.mod(p, "alcance")) + (if n.tipo == 5 then 9 else 1) then
 					local k = ritmo(p)
 					if k > mejor then mejor, quien = k, p end
 				end
@@ -288,7 +295,7 @@ local function demanda()
 	for _, m in Config.Mercancia do
 		if m.nivel <= tope + 2 then table.insert(ops, m.id) end
 	end
-	for b = 1, Ciudad.OTRO_LADO do workspace:SetAttribute("Pide" .. b, ops[azar:NextInteger(1, #ops)]) end
+	for b = 1, Ciudad.GRANDE do workspace:SetAttribute("Pide" .. b, ops[azar:NextInteger(1, #ops)]) end
 end
 
 local function fiesta()
@@ -347,7 +354,7 @@ function Partida.empieza()
 			if s.sucio then Sesion.envia(s) end
 		end
 	end)
-	for b = 1, Ciudad.OTRO_LADO do
+	for b = 1, Ciudad.GRANDE do
 		local p = Instance.new("Part")
 		p.Name, p.Size, p.Anchored, p.Transparency, p.CanCollide = "Comprador" .. b, Vector3.new(2, 2, 2), true, 1, false
 		p.Position = Ciudad.comprador(b) + Vector3.new(0, 2.5, 0)

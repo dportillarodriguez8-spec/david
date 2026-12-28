@@ -18,7 +18,7 @@ function Relieve.trozos(): { any }
 	-- Ondulaciones suaves con hierba más oscura
 	for _ = 1, 90 do
 		local x, z, r = az(-900, 1500), az(-760, 760), az(60, 130)
-		if math.max(math.abs(x), math.abs(z) - 100) > 370 + r * 0.6 and not (x > 250 and math.abs(z - 64) < 130 + r * 0.6) then
+		if math.max(math.abs(x), math.abs(z) - 100) > 370 + r * 0.6 and not (x > 250 and math.abs(z - 64) < (if x > 800 then 190 else 130) + r * 0.6) then
 			bola(x, -r + az(3, 11), z, r, if az(0, 1) > 0.5 then "LeafyGrass" else "Grass")
 		end
 	end
@@ -42,17 +42,16 @@ function Relieve.trozos(): { any }
 	for k = 0, 9 do
 		for _, s in { -1, 1 } do monte(330 + k * 125, 64 + s * az(520, 640), az(120, 210)) end
 	end
-	for k = -3, 3 do monte(1570 + az(0, 60), 64 + k * 150, az(130, 220)) end
+	for k = -3, 3 do monte(1690 + az(0, 60), 64 + k * 150, az(130, 220)) end
 	-- Rocas sueltas a los lados de la carretera
-	for k = 1, 26 do
+	for k = 1, 16 do
 		local r = az(6, 15)
 		bola(360 + k * 34, r * 0.1, 64 + (if k % 2 == 0 then -1 else 1) * az(140, 210), r, "Rock")
 	end
 	-- Huecos para la ciudad, la salida, la carretera, la frontera y el pueblo: ahí el suelo es de piezas
-	for _, q in { { 0, 0, 688, 688 }, { 0, 392, 312, 96 }, { 664, 64, 632, 40 }, { 1082, 64, 216, 216 } } do
+	for _, q in { { 0, 0, 688, 688 }, { 0, 392, 312, 96 }, { 664, 64, 632, 40 }, { 1082, 64, 216, 216 }, { 1272, 64, 168, 336 } } do
 		table.insert(l, { "hueco", V(q[1], -2, q[2]), V(q[3], 4, q[4]), "Air" })
 	end
-	table.insert(l, { "pozo", V(1272, -2, 64), 68, "Air" })
 	return l
 end
 return Relieve

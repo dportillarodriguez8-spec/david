@@ -44,12 +44,12 @@ Config.Clases = {
 
 -- La mercancía es siempre diversión prohibida: nada que se coma, se beba o se fume.
 Config.Mercancia = {
-	{ id = "pato", nombre = "Pato de goma", coste = 20, venta = 45, nivel = 1, color = Color3.fromRGB(255, 205, 40) },
-	{ id = "cojin", nombre = "Cojín pedorro", coste = 45, venta = 100, nivel = 3, color = Color3.fromRGB(255, 105, 140) },
-	{ id = "confeti", nombre = "Cañón de confeti", coste = 90, venta = 205, nivel = 6, color = Color3.fromRGB(60, 190, 240) },
-	{ id = "caja", nombre = "Caja de música", coste = 170, venta = 390, nivel = 10, color = Color3.fromRGB(170, 110, 235) },
-	{ id = "pintura", nombre = "Pintura arcoíris", coste = 320, venta = 730, nivel = 15, color = Color3.fromRGB(70, 200, 110) },
-	{ id = "bola", nombre = "Bola de discoteca", coste = 600, venta = 1400, nivel = 22, color = Color3.fromRGB(200, 215, 235) },
+	{ id = "pato", nombre = "Pato de goma", coste = 20, venta = 75, nivel = 1, color = Color3.fromRGB(255, 205, 40) },
+	{ id = "cojin", nombre = "Cojín pedorro", coste = 45, venta = 165, nivel = 3, color = Color3.fromRGB(255, 105, 140) },
+	{ id = "confeti", nombre = "Cañón de confeti", coste = 90, venta = 340, nivel = 6, color = Color3.fromRGB(60, 190, 240) },
+	{ id = "caja", nombre = "Caja de música", coste = 170, venta = 640, nivel = 10, color = Color3.fromRGB(170, 110, 235) },
+	{ id = "pintura", nombre = "Pintura arcoíris", coste = 320, venta = 1200, nivel = 15, color = Color3.fromRGB(70, 200, 110) },
+	{ id = "bola", nombre = "Bola de discoteca", coste = 600, venta = 2300, nivel = 22, color = Color3.fromRGB(200, 215, 235) },
 }
 
 Config.Patines = {
@@ -137,15 +137,15 @@ Config.Vehiculos = {
 	{ id = "patrulla", nombre = "Coche patrulla", bando = "policia", coste = 0, velocidad = 62, maletero = 0, color = Color3.fromRGB(30, 42, 78) },
 	{ id = "berlina", nombre = "Patrulla rápida", bando = "policia", coste = 18000, velocidad = 78, maletero = 0, color = Color3.fromRGB(26, 30, 40) },
 	{ id = "interceptor", nombre = "Interceptor", bando = "policia", coste = 0, velocidad = 78, maletero = 0, color = Color3.fromRGB(22, 52, 128), pase = "interceptor" },
-	{ id = "utilitario", nombre = "Utilitario", coste = 3000, velocidad = 48, maletero = 0, color = Color3.fromRGB(150, 34, 38) },
+	{ id = "utilitario", nombre = "Utilitario", coste = 0, velocidad = 48, maletero = 0, color = Color3.fromRGB(150, 34, 38) },
 	{ id = "furgoneta", nombre = "Furgoneta de mudanzas", coste = 9000, velocidad = 44, maletero = 6, color = Color3.fromRGB(206, 208, 204) },
 	{ id = "deportivo", nombre = "Deportivo", coste = 32000, velocidad = 78, maletero = 0, color = Color3.fromRGB(28, 62, 140) },
 	{ id = "disco", nombre = "Descapotable Disco", coste = 0, velocidad = 78, maletero = 0, color = Color3.fromRGB(104, 52, 168), pase = "disco" },
 	{ id = "monstruo", nombre = "Camión Monstruo", coste = 0, velocidad = 66, maletero = 5, color = Color3.fromRGB(48, 110, 62), pase = "monstruo" },
 }
 
--- Frontera con El Otro Lado, donde pagan mucho más.
-Config.Frontera = { paga = 2.2, bomba = 250, papeles = 120, abierta = 45, paso = 9 }
+-- "paga" es lo que sube el precio en el almacén viejo, al fondo de la ciudad y vigilado.
+Config.Frontera = { paga = 1.6, bomba = 200, papeles = 40, abierta = 45, paso = 9 }
 
 -- Exclusivas de Robux: se compran sabiendo qué son y cada una tiene su tecla.
 Config.Exclusivas = {
@@ -213,7 +213,7 @@ Config.Misiones = {
 	{ id = "fugas", texto = "Despista a la policía %d veces", meta = 3 },
 	{ id = "arrestos", texto = "Haz %d detenciones como policía", meta = 4 },
 	{ id = "habilidad", texto = "Usa tu habilidad %d veces", meta = 10 },
-	{ id = "frontera", texto = "Cruza la frontera %d veces con mercancía", meta = 2 },
+	{ id = "frontera", texto = "Mete mercancía en la ciudad %d veces", meta = 2 },
 	{ id = "demanda", texto = "Vende %d objetos de los que más piden", meta = 6 },
 }
 Config.PremioMision = { monedas = 400, fichas = 1 }
@@ -233,7 +233,13 @@ Config.RadioCaptura = 9
 Config.Condena = 16
 Config.DuracionFiesta = 90
 Config.VentasPorBarrio = 40
-Config.Guardias = 9
+Config.Guardias = 13
+Config.Vecinos = 12
+-- Persecuciones: coches de la Brigada que salen a por ti con 2 luces de alerta o más
+Config.Patrullas = 8
+Config.ProbControl = 0.55 -- de que te registren en el control de la carretera si pasas por el asfalto
+Config.ProbChivato = 0.3 -- de que un vecino avise si te ve pasar con el saco
+Config.PagaUrgente = 2
 Config.Mulas = 5
 
 local porId: { [string]: any } = {}

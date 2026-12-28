@@ -76,15 +76,20 @@ local function plantilla(id: string): { [string]: Pieza }?
 end
 
 type Rueda = { w: Weld, eje: CFrame, resto: CFrame, radio: number, delante: boolean }
-type Rodando = { base: BasePart, l: { Rueda }, giro: number, volante: number }
+type Rodando = { base: BasePart, l: { Rueda }, giro: number, volante: number, v: number? }
 local rodando: { [Instance]: Rodando } = {}
+-- Los coches que solo se dibujan dicen aquí a qué velocidad van
+function Coches.rueda(m: Instance, v: number)
+	local r = rodando[m]
+	if r then r.v = v end
+end
 function Coches.paso(dt: number)
 	local cam = workspace.CurrentCamera.CFrame.Position
 	for m, r in rodando do
 		if not m.Parent or not r.base.Parent then
 			rodando[m] = nil
 		elseif (r.base.Position - cam).Magnitude < 260 then
-			local v = r.base.AssemblyLinearVelocity:Dot(r.base.CFrame.LookVector)
+			local v = r.v or r.base.AssemblyLinearVelocity:Dot(r.base.CFrame.LookVector)
 			local meta = if math.abs(v) > 2 then math.clamp(r.base.AssemblyAngularVelocity.Y * 7 / v, -0.55, 0.55) else 0
 			r.volante += (meta - r.volante) * math.min(1, dt * 9)
 			if math.abs(v) > 0.2 or math.abs(r.volante) > 0.01 then

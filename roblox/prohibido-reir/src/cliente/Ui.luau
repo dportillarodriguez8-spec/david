@@ -98,7 +98,8 @@ function Ui.retrato(padre: Instance?, id: string, pos: UDim2, tam: UDim2, oculta
 	v:SetAttribute("Clase", id)
 	local cam = crea("Camera", { FieldOfView = 34, CFrame = CFrame.lookAt(Vector3.new(-1.7, 1.2, -6.4), Vector3.new(0, 0.42, 0)) }, v)
 	v.CurrentCamera = cam
-	local c = Config.busca(id)
+	local poli = id:sub(1, 7) == "policia"
+	local c = if poli then { color = if id == "policia2" then rgb(30, 110, 104) else rgb(52, 74, 140) } else Config.busca(id)
 	local function pon(cf: CFrame, t: Vector3, color: Color3, forma: Enum.PartType?, material: Enum.Material?)
 		return crea("Part", { Anchored = true, CFrame = cf, Size = t, Color = if oculta then rgb(58, 60, 78) else color, Shape = forma or Enum.PartType.Block, Material = material or Enum.Material.SmoothPlastic }, v)
 	end
@@ -107,7 +108,17 @@ function Ui.retrato(padre: Instance?, id: string, pos: UDim2, tam: UDim2, oculta
 	if id ~= "sombra" and id ~= "acrobata" then
 		for _, x in { -0.2, 0.2 } do pon(CFrame.new(x, 0.06, -0.57), Vector3.new(0.13, 0.2, 0.08), rgb(30, 30, 44)) end
 	end
-	Sombreros.pon(id, c.color, pon)
+	if poli then
+		-- Gorra de plato, placa y bigote
+		pon(CFrame.new(0, 0.52, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(0.3, 1.24, 1.24), c.color, Enum.PartType.Cylinder)
+		pon(CFrame.new(0, 0.74, 0) * CFrame.Angles(0, 0, math.pi / 2), Vector3.new(0.22, 1.6, 1.6), c.color, Enum.PartType.Cylinder)
+		pon(CFrame.new(0, 0.4, -0.66), Vector3.new(1, 0.09, 0.45), rgb(28, 30, 44))
+		pon(CFrame.new(0, 0.6, -0.64), Vector3.new(0.26, 0.26, 0.08), rgb(255, 205, 80))
+		pon(CFrame.new(0, -0.22, -0.58), Vector3.new(0.6, 0.14, 0.12), rgb(74, 56, 48))
+		pon(CFrame.new(-0.5, -1, -0.54), Vector3.new(0.3, 0.34, 0.08), rgb(255, 205, 80))
+	else
+		Sombreros.pon(id, c.color, pon)
+	end
 	return v
 end
 

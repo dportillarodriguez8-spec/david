@@ -43,16 +43,14 @@ function Frontera.papeles(s: any)
 	if (abre[k] or 0) > t then return Sesion.nota(s, "Tu carril está abierto: pasa", "bien") end
 	s.recarga.papeles = t + 2
 	local bultos = Sesion.cuenta(s)
-	-- Volver es gratis, y quien no lleva nada raro pasa sin más
-	if r.Position.X > F.X or s.bando == "policia" or (bultos == 0 and s.alerta < 1) then return paso(k) end
+	-- Salir de la ciudad es gratis, y quien no lleva nada raro pasa sin más
+	if r.Position.X < F.X or s.bando == "policia" or (bultos == 0 and s.alerta < 1) then return paso(k) end
 	if s.d.papeles < 1 then return Sesion.nota(s, "Sin papeles no pasas con eso. Se compran en el mercado", "mal") end
 	s.d.papeles -= 1
 	s.sucio = true
 	if azar:NextNumber(0, 100) < Config.cuela(Sesion.herr(s, "papeles"), bultos, s.alerta) then
 		paso(k)
 		Sesion.avisa(s, "frontera", true)
-		if bultos > 0 then Sesion.mision(s, "frontera", 1) end
-		Sesion.xp(s, 20 + bultos * 3)
 	else
 		s.alerta, s.maxAlerta, s.visto = math.max(3, s.alerta), math.max(3, s.maxAlerta), t
 		for _, n in Npcs.lista do
@@ -85,7 +83,6 @@ local function revienta(s: any, k: number)
 	if Sesion.de(s.j) == s then
 		s.alerta, s.maxAlerta, s.visto, s.sucio = 5, 5, os.clock(), true
 		Sesion.xp(s, 25)
-		if Sesion.cuenta(s) > 0 then Sesion.mision(s, "frontera", 1) end
 	end
 end
 
@@ -98,7 +95,7 @@ function Frontera.bomba(s: any)
 	if s.d.bombas < 1 then return Sesion.nota(s, "No llevas bombas de confeti. Se compran en el mercado", "mal") end
 	s.d.bombas -= 1
 	s.sucio, puesta = true, true
-	Red.Aviso:FireAllClients("bomba", Vector3.new(F.X - 2, 1.6, Ciudad.carrilZ(k)), 4)
+	Red.Aviso:FireAllClients("bomba", Vector3.new(F.X + 2, 1.6, Ciudad.carrilZ(k)), 4)
 	task.delay(4, revienta, s, k)
 end
 
@@ -107,6 +104,8 @@ function Frontera.paso(t: number)
 end
 
 function Frontera.empieza()
+	-- Los contrabandistas de la ciudad también pasan por los carriles
+	Npcs.alPasar = paso
 	for k = 1, Ciudad.CARRILES do
 		brazos[k] = {}
 		-- El brazo gira por el lado de su cabina
@@ -131,9 +130,9 @@ function Frontera.empieza()
 				if s then f(s) end
 			end)
 		end
-		punto(-10, -5, "Enseñar papeles", "Carril " .. k, 0, Enum.KeyCode.E, function(s) Sesion.avisa(s, "abre", "frontera") end)
-		punto(-3, 5, "Poner bomba de confeti", "Barrera", 1.2, Enum.KeyCode.C, Frontera.bomba)
-		punto(10, 5, "Volver a la ciudad", "Carril " .. k, 0, Enum.KeyCode.E, Frontera.papeles)
+		punto(10, 5, "Enseñar papeles", "Carril " .. k, 0, Enum.KeyCode.E, function(s) Sesion.avisa(s, "abre", "frontera") end)
+		punto(3, -5, "Poner bomba de confeti", "Barrera", 1.2, Enum.KeyCode.C, Frontera.bomba)
+		punto(-10, -5, "Salir de la ciudad", "Carril " .. k, 0, Enum.KeyCode.E, Frontera.papeles)
 	end
 end
 return Frontera

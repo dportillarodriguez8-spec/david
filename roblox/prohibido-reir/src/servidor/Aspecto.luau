@@ -92,11 +92,25 @@ function Aspecto.caja(s: any, puesta: boolean)
 	local r = p and p:FindFirstChild("HumanoidRootPart")
 	if not r then return end
 	local f = grupo(p, "Carton")
+	-- Dentro no se ve a nadie: el cliente esconde el cuerpo mientras haya caja, y aquí se quitan el nombre y la estela
+	p:SetAttribute("EnCaja", puesta or nil)
+	local h = p:FindFirstChildOfClass("Humanoid")
+	if h then h.DisplayDistanceType = if puesta then Enum.HumanoidDisplayDistanceType.None else Enum.HumanoidDisplayDistanceType.Viewer end
+	local g = p:FindFirstChild("Estela")
+	local tr = g and g:FindFirstChildOfClass("Trail")
+	if tr then tr.Enabled = not puesta end
 	if not puesta then return end
 	local tono = Config.material(Sesion.herr(s, "carton")).color
-	pieza(f, r, CFrame.new(0, -0.6, 0), v3(4, 4.4, 4), rgb(196, 152, 102), nil, Enum.Material.Cardboard)
-	pieza(f, r, CFrame.new(0, 0.2, 0), v3(4.06, 0.5, 4.06), tono)
-	pieza(f, r, CFrame.new(0, 0.9, -2), v3(1.6, 0.35, 0.1), rgb(30, 28, 36))
+	local C1, C2, CA = rgb(196, 152, 102), rgb(170, 128, 82), Enum.Material.Cardboard
+	pieza(f, r, CFrame.new(0, -0.55, 0), v3(4.2, 4.6, 4.2), C1, nil, CA)
+	-- Solapas de arriba mal cerradas, precinto y rendija para mirar
+	for _, l in { -1, 1 } do
+		pieza(f, r, CFrame.new(l * 1.15, 1.95, 0) * CFrame.Angles(0, 0, l * 0.22), v3(2.1, 0.14, 4.2), C2, nil, CA)
+		pieza(f, r, CFrame.new(l * 2.12, -0.9, 0), v3(0.06, 0.5, 1.5), rgb(60, 44, 34))
+	end
+	pieza(f, r, CFrame.new(0, -0.6, -2.12), v3(0.7, 4.5, 0.06), tono)
+	pieza(f, r, CFrame.new(0, 0.75, -2.13), v3(1.9, 0.34, 0.08), rgb(24, 22, 28))
+	pieza(f, r, CFrame.new(1.35, -1.9, -2.13), v3(0.9, 0.9, 0.06), rgb(214, 70, 66))
 end
 
 -- El saco engorda con la carga: así se ve de lejos quién lleva algo.

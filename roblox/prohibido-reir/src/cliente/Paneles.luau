@@ -339,7 +339,7 @@ end
 -- FRONTERA ---------------------------------------------------------------------
 local function frontera()
 	titulo.Text = "Control de frontera"
-	texto(cuerpo, `Al otro lado pagan {Config.num(Config.Frontera.paga)} veces más. ¿Cómo pasas?`, 23, C.tinta, UDim2.new(), UDim2.new(1, 0, 0, 36))
+	texto(cuerpo, "La carga se vende en la ciudad. ¿Cómo la metes? A pie también hay un agujero en el seto, al norte.", 18, C.tinta, UDim2.new(), UDim2.new(1, 0, 0, 36))
 	local a = marco(cuerpo, UDim2.fromOffset(0, 56), UDim2.fromOffset(400, 330), C.blanco, 18)
 	texto(a, "Con papeles", 28, C.tinta, UDim2.fromOffset(24, 18), UDim2.new(1, -48, 0, 38), { FontFace = Ui.TITULO })
 	local pc = texto(a, "", 62, C.verde, UDim2.fromOffset(24, 62), UDim2.new(1, -48, 0, 74), { FontFace = Ui.TITULO })
@@ -426,18 +426,20 @@ end
 local function bando()
 	titulo.Text = "¿De qué lado estás?"
 	for i, x in {
-		{ "contrabando", "Contrabandista", C.coral, "Compra diversión prohibida, esquiva a los guardias y véndela por los barrios.\n\nEl dinero solo es tuyo cuando lo guardas en una guarida.", "corredor" },
-		{ "policia", "Policía", C.azul, "Busca a quien lleve un saco a la espalda y aguanta a su lado para detenerlo.\n\nTe quedas una parte de lo que llevaba encima.", "magnate" },
-	} do
-		local f = marco(cuerpo, UDim2.fromOffset((i - 1) * 424, 0), UDim2.fromOffset(400, 430), x[3] :: Color3, 20)
-		local dentro = marco(f, UDim2.fromOffset(8, 178), UDim2.new(1, -16, 1, -186), C.papel, 14)
-		Ui.retrato(f, x[5] :: string, UDim2.fromOffset(110, 0), UDim2.fromOffset(180, 178))
-		texto(dentro, x[2] :: string, 30, C.tinta, UDim2.fromOffset(20, 10), UDim2.new(1, -40, 0, 38), { FontFace = Ui.TITULO })
-		texto(dentro, x[4] :: string, 17, C.tinta, UDim2.fromOffset(20, 50), UDim2.new(1, -40, 0, 118), { TextYAlignment = ARRIBA })
-		Ui.boton(dentro, if Ui.estado and Ui.estado.bando == x[1] then "Ya estás aquí" else "Jugar", x[3] :: Color3, UDim2.new(0, 20, 1, -64), UDim2.new(1, -40, 0, 52), function()
-			pide("bando", x[1])
+		{ "contrabando", "Contrabandista", C.coral, "Compra diversión prohibida en el pueblo, cuélala por la frontera y véndela en la ciudad.\n\nEl dinero es tuyo cuando lo guardas en una guarida.", "corredor", nil },
+		{ "policia", "Policía de frontera", Color3.fromRGB(30, 150, 140), "Vigila las barreras, la senda y la carretera. Para a quien intente meter carga.\n\nTe quedas parte de lo que llevaba.", "policia2", "frontera" },
+		{ "policia", "Policía de ciudad", C.azul, "Patrulla los barrios y caza a quien venda por las esquinas.\n\nTe quedas parte de lo que llevaba.", "policia", "ciudad" },
+	} :: { any } do
+		local f = marco(cuerpo, UDim2.fromOffset((i - 1) * 279, 0), UDim2.fromOffset(266, 430), x[3] :: Color3, 20)
+		local dentro = marco(f, UDim2.fromOffset(8, 158), UDim2.new(1, -16, 1, -166), C.papel, 14)
+		Ui.retrato(f, x[5] :: string, UDim2.fromOffset(53, 0), UDim2.fromOffset(160, 158))
+		texto(dentro, x[2] :: string, 23, C.tinta, UDim2.fromOffset(16, 10), UDim2.new(1, -32, 0, 34), { FontFace = Ui.TITULO })
+		texto(dentro, x[4] :: string, 16, C.tinta, UDim2.fromOffset(16, 46), UDim2.new(1, -32, 0, 146), { TextYAlignment = ARRIBA })
+		local e = Ui.estado
+		Ui.boton(dentro, if e and e.bando == x[1] and e.puesto == x[6] then "Ya estás aquí" else "Jugar", x[3] :: Color3, UDim2.new(0, 16, 1, -62), UDim2.new(1, -32, 0, 50), function()
+			pide("bando", x[1], x[6])
 			Paneles.cierra()
-		end, 22)
+		end, 21)
 	end
 end
 

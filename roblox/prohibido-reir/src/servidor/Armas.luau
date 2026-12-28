@@ -17,7 +17,7 @@ rayo.FilterType = Enum.RaycastFilterType.Include
 
 -- En las bases no se dispara ni se recibe: nadie puede esperarte al aparecer.
 local function enBase(p: Vector3): boolean
-	return Ciudad.enSalida(p) or (p - Ciudad.COMISARIA).Magnitude < 62
+	return Ciudad.enSalida(p) or (p - Ciudad.COMISARIA).Magnitude < 62 or (p - Ciudad.PUESTO_FRONTERA).Magnitude < 26
 end
 local function direccion(dir: any): Vector3?
 	if typeof(dir) ~= "Vector3" or dir ~= dir or dir.Magnitude < 0.5 or dir.Magnitude > 2 then return nil end
@@ -58,7 +58,11 @@ local function traza(s: any, o: Vector3, dir: Vector3, alcance: number, holgura:
 		end
 	end
 	for _, n in Npcs.lista do
-		if n.tipo == (if s.bando == "policia" then 2 else 1) then mira("npc", n, n.pos + Vector3.new(0, 3, 0), 1.8 * holgura, 3.4) end
+		if s.bando == "policia" then
+			if n.tipo == 2 or n.tipo == 5 then mira("npc", n, n.pos + Vector3.new(0, 3, 0), if n.tipo == 5 then 5 else 1.8 * holgura, 3.4) end
+		elseif n.tipo == 1 or n.tipo == 4 then
+			mira("npc", n, n.pos + Vector3.new(0, 3, 0), if n.tipo == 4 then 5 else 1.8 * holgura, 3.4)
+		end
 	end
 	return mejor, o + dir * lim
 end
@@ -69,6 +73,21 @@ local function vale(s: any, x: any): boolean
 	local t = os.clock()
 	if not r or x.inmune > t or x.novato > t or enBase(r.Position) then return false end
 	return s.bando ~= "policia" or Sesion.sospechoso(x)
+end
+
+-- Daño al coche de un jugador, venga de un disparo o de un golpe.
+function Armas.abolla(x: any, dano: number)
+	local v = x.vehiculo
+	if not v or not v.PrimaryPart then return end
+	local vida = (v:GetAttribute("Vida") or Config.VidaCoche) - dano
+	if vida <= 0 then
+		-- Coche averiado: va a paso de tortuga unos segundos
+		vida = Config.VidaCoche
+		x.averia = os.clock() + 7
+		Red.Aviso:FireAllClients("averia", v.PrimaryPart.Position)
+		Sesion.nota(x, "Tu coche no puede más: apenas anda", "mal")
+	end
+	v:SetAttribute("Vida", vida)
 end
 
 local function toca(s: any, b: Blanco, dano: number)
@@ -83,19 +102,10 @@ local function toca(s: any, b: Blanco, dano: number)
 	elseif b.que == "coche" then
 		local x = b.quien
 		if not vale(s, x) then return end
-		local v = x.vehiculo
-		local vida = (v:GetAttribute("Vida") or Config.VidaCoche) - dano
-		if vida <= 0 then
-			-- Coche averiado: va a paso de tortuga unos segundos
-			vida = Config.VidaCoche
-			x.averia = t + 7
-			Red.Aviso:FireAllClients("averia", v.PrimaryPart.Position)
-			Sesion.nota(x, "Te han dejado el coche perdido de pintura: apenas anda", "mal")
-		end
-		v:SetAttribute("Vida", vida)
+		Armas.abolla(x, dano)
 	else
 		local n = b.quien
-		n.vida = (n.vida or Config.VidaNpc) - dano
+		n.vida = (n.vida or (if n.tipo >= 4 then 160 else Config.VidaNpc)) - dano
 		if n.vida <= 0 then
 			n.vida = nil
 			n.lelo, n.presa = t + 7, nil

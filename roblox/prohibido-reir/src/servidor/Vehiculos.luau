@@ -20,13 +20,20 @@ end
 -- El punto de calzada más cercano y hacia dónde va la calle.
 function Vehiculos.sitio(p: Vector3): CFrame
 	if p.X > 336 then
+		-- Desde la senda, al campo
+		if p.Z < -48 and p.X < 1196 then p = Vector3.new(math.min(p.X, 940), p.Y, 64) end
 		-- En la frontera, en mitad del carril más cercano y mirando a la barrera
 		local F = Ciudad.FRONTERA.X
 		local z = Ciudad.carrilZ(math.clamp(math.round((p.Z - 64) / 20 + 3.5), 1, 6))
 		if p.X < 966 then return CFrame.lookAt(Vector3.new(math.max(p.X, 366), 1, math.clamp(p.Z, 52, 76)), Vector3.new(F, 1, math.clamp(p.Z, 52, 76))) end
 		if p.X < F then return CFrame.lookAt(Vector3.new(math.clamp(p.X, 366, F - 24), 1, z), Vector3.new(F, 1, z)) end
-		if p.X > F + 102 then z = 64 end
-		local x = math.clamp(p.X, F + 24, F + 136)
+		if p.X > F + 106 then
+			-- En la calle del pueblo, mirando hacia la entrada
+			local q = math.clamp(p.Z, -84, 212)
+			if math.abs(q - 64) > 20 then return CFrame.lookAt(Vector3.new(1213, 1, q), Vector3.new(1213, 1, 64)) end
+			return CFrame.lookAt(Vector3.new(1213, 1, q), Vector3.new(1212, 1, q))
+		end
+		local x = math.clamp(p.X, F + 24, F + 96)
 		return CFrame.lookAt(Vector3.new(x, 1, z), Vector3.new(x - 1, 1, z))
 	end
 	if p.Z > 336 then return CFrame.lookAt(Vector3.new(math.clamp(p.X, -140, 140), 1, 326), Vector3.new(math.clamp(p.X, -140, 140) - 1, 1, 326)) end

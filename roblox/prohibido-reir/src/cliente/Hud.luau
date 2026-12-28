@@ -225,7 +225,11 @@ local function objetivo(e: any): (string, Vector3?)
 	local r = p and p:FindFirstChild("HumanoidRootPart")
 	local pos = r and r.Position or Vector3.zero
 	if e.preso > 0 then return `En el calabozo. Sales en {math.ceil(e.preso)} s`, nil end
-	if e.bando == "policia" then return "Acércate a quien lleve saco y aguanta a su lado", nil end
+	if e.bando == "policia" then
+		local fuga = workspace:GetAttribute("Fuga")
+		if fuga then return "¡Coche fugado! Alcánzalo y pégate a él", fuga end
+		return if e.puesto == "frontera" then "Vigila las barreras y la senda: detén a quien lleve saco" else "Acércate a quien lleve saco y aguanta a su lado", nil
+	end
 	local n = 0
 	for _, c in e.carga do n += c end
 	local function cerca(l: { Vector3 }): Vector3
@@ -237,16 +241,23 @@ local function objetivo(e: any): (string, Vector3?)
 	end
 	if e.enMano > 0 and (n == 0 or e.alerta >= 2) then
 		return "Guarda el dinero en una guarida", cerca(Ciudad.GUARIDAS)
+	elseif n > 0 and pos.X > 1200 then
+		-- Con papeles, por la barrera; sin ellos, a pie por el agujero del seto
+		if e.papeles > 0 then return "Pasa la frontera con papeles", Vector3.new(Ciudad.FRONTERA.X + 12, 0.6, Ciudad.carrilZ(3)) end
+		return "Cuélate a pie por el agujero del seto", Ciudad.AGUJERO
+	elseif n > 0 and pos.X > 966 and pos.Z < -48 then
+		return "Cruza la senda sin que te vean", Ciudad.FIN_SENDA
 	elseif n > 0 then
 		-- El comprador que mejor paga lo que llevas; a igualdad, el más cercano
 		local mejor, nota = 1, -math.huge
 		for b = 1, #Ciudad.BARRIOS do
-			local v = if e.carga[workspace:GetAttribute("Pide" .. b)] then 220 else 0
+			local v = (if e.carga[workspace:GetAttribute("Pide" .. b)] then 220 else 0) + (if workspace:GetAttribute("Urge") == b then 600 else 0)
 			v -= (Ciudad.comprador(b) - pos).Magnitude
 			if v > nota then mejor, nota = b, v end
 		end
 		return "Vende en " .. Ciudad.BARRIOS[mejor].nombre, Ciudad.comprador(mejor)
 	end
+	if pos.X < 900 then return "Vuelve al pueblo: hay taxi en las guaridas", cerca({ Ciudad.GUARIDAS[1], Ciudad.GUARIDAS[2] }) end
 	return "Compra mercancía en el almacén", Ciudad.ALMACEN
 end
 
