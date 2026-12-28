@@ -3,6 +3,7 @@ local UserInputService = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local Compartido = game:GetService("ReplicatedStorage").Compartido
 local Config = require(Compartido.Config)
+local Modelos = require(Compartido.Modelos)
 local Ciudad = require(Compartido.Ciudad)
 local Ui = require(script.Parent.Ui)
 local C = Ui.C
@@ -13,6 +14,7 @@ local Hud = {}
 Hud.acciones = {} :: { [string]: () -> () }
 Hud.abre = function(_: string) end
 Hud.meta = nil :: Vector3?
+Hud.taser = 0
 
 local gui = Ui.pantalla("Hud", 1)
 Hud.gui = gui
@@ -45,6 +47,14 @@ local nivel = pastilla(94, 34, C.papel)
 local barraNivel = marco(nivel, UDim2.new(), UDim2.fromScale(0.3, 1), Color3.fromRGB(120, 206, 232), 17)
 local tNivel = texto(nivel, "Nivel 1", 17, C.tinta, UDim2.fromOffset(16, 0), UDim2.new(1, -24, 1, 0), { FontFace = Ui.FUERTE })
 
+-- Oferta de bienvenida: solo si el pack existe de verdad y aún no lo tienes
+local packInicio: any = nil
+for _, p in Config.Packs :: any do
+	if p.clave == "inicio" then packInicio = p end
+end
+local oferta = Ui.boton(iz, `Bienvenida: -{Config.rebaja(packInicio)} %`, C.oro, UDim2.fromOffset(0, 136), UDim2.fromOffset(220, 40), function() Hud.abre("robux") end, 18)
+oferta.Visible = false
+
 -- Menú a la izquierda
 local menu = grupo(Vector2.new(0, 0.5), UDim2.new(0, 14, 0.5, if tactil then -6 else 46), UDim2.fromOffset(150, 204))
 Ui.lista(menu, Enum.FillDirection.Vertical, 8)
@@ -72,8 +82,8 @@ local tCaptura = texto(captura, "Te están deteniendo: corre", 17, C.blanco, UDi
 captura.Visible = false
 
 -- Avisos
-local av = grupo(Vector2.new(1, 0), UDim2.new(1, -14, 0, if tactil then 60 else 12), UDim2.fromOffset(300, 300))
-Ui.lista(av, Enum.FillDirection.Vertical, 8, Enum.HorizontalAlignment.Right)
+local av = grupo(Vector2.new(1, if tactil then 0 else 1), if tactil then UDim2.new(1, -14, 0, 60) else UDim2.new(1, -14, 1, -196), UDim2.fromOffset(300, 300))
+Ui.lista(av, Enum.FillDirection.Vertical, 8, Enum.HorizontalAlignment.Right, if tactil then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Bottom)
 local orden = 0
 function Hud.nota(t: string, tono: string?)
 	orden += 1
@@ -143,8 +153,66 @@ teclas.V.nombre.Text = "Patín"
 teclas.B.boton.BackgroundColor3 = Color3.fromRGB(66, 70, 92)
 teclas.V.boton.BackgroundColor3 = Color3.fromRGB(66, 70, 92)
 function Hud.recarga(id: string, t: number)
+	if id == "taser" then Hud.taser = os.clock() + t end
 	local x = teclas[id]
 	if x then x.hasta, x.total = os.clock() + t, math.max(t, 0.1) end
+end
+
+-- Armas: una fila de casillas y la munición. En móvil, encima del botón de saltar.
+local ar = grupo(Vector2.new(1, 1), UDim2.new(1, -14, 1, if tactil then -106 else -14), UDim2.fromOffset(300, 170))
+local municion = texto(ar, "", 34, C.blanco, UDim2.fromOffset(0, 32), UDim2.fromOffset(300, 40), { FontFace = Ui.TITULO, TextXAlignment = Enum.TextXAlignment.Right })
+crea("UIStroke", { Color = C.tinta, Thickness = 3 }, municion)
+local casillas = marco(ar, UDim2.fromOffset(0, 78), UDim2.fromOffset(300, 92))
+Ui.lista(casillas, Enum.FillDirection.Horizontal, 8, Enum.HorizontalAlignment.Right, Enum.VerticalAlignment.Bottom)
+Hud.mano = function(_: string) end
+type Casilla = { b: any, borde: any, visor: any, que: string, cual: string?, tapa: any }
+local casilla: { [string]: Casilla } = {}
+for i, que in { "arma", "taser", "esposas" } do
+	local b = crea("TextButton", { Text = "", Size = UDim2.fromOffset(92, 74), BackgroundColor3 = C.papel, LayoutOrder = i, ClipsDescendants = true }, casillas)
+	Ui.redondo(b, 14)
+	local visor = marco(b, UDim2.new(), UDim2.fromScale(1, 1))
+	if not tactil then texto(b, tostring(i), 17, C.gris, UDim2.fromOffset(8, 3), UDim2.fromOffset(20, 22), { FontFace = Ui.FUERTE }) end
+	local tapa = marco(b, UDim2.fromScale(0, 1), UDim2.fromScale(1, 0), C.noche)
+	tapa.AnchorPoint, tapa.BackgroundTransparency = Vector2.new(0, 1), 0.35
+	b.Activated:Connect(function() Hud.mano(que) end)
+	casilla[que] = { b = b, borde = Ui.borde(b, C.tinta, 3), visor = visor, que = que, cual = nil, tapa = tapa }
+end
+-- Mira en el centro (o en el ratón) mientras hay algo en la mano
+local mira = marco(gui, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(30, 30))
+mira.AnchorPoint = Vector2.new(0.5, 0.5)
+mira.Visible = false
+for _, q in { { 0.5, 0, 3, 9 }, { 0.5, 1, 3, 9 }, { 0, 0.5, 9, 3 }, { 1, 0.5, 9, 3 } } do
+	local l = marco(mira, UDim2.fromScale(q[1], q[2]), UDim2.fromOffset(q[3], q[4]), C.blanco)
+	l.AnchorPoint = Vector2.new(q[1], q[2])
+	Ui.borde(l, C.tinta, 1)
+end
+Hud.mira = mira
+local diana = marco(mira, UDim2.fromScale(0.5, 0.5), UDim2.fromOffset(8, 8), C.coral, 4)
+diana.AnchorPoint, diana.BackgroundTransparency = Vector2.new(0.5, 0.5), 1
+function Hud.acierto(dano: number)
+	diana.BackgroundTransparency = 0
+	Ui.anima(diana, 0.35, { BackgroundTransparency = 1 })
+	Ui.suena("clickfast.wav", 1.9, 0.5)
+	local n = texto(mira, tostring(math.floor(dano + 0.5)), 22, C.oro, UDim2.fromOffset(34, -8), UDim2.fromOffset(70, 26), { FontFace = Ui.TITULO })
+	crea("UIStroke", { Color = C.tinta, Thickness = 2 }, n)
+	Ui.anima(n, 0.7, { Position = UDim2.fromOffset(40, -48), TextTransparency = 1 })
+	task.delay(0.75, function() n:Destroy() end)
+end
+-- Vida: aparece solo cuando falta, y los bordes se tiñen al recibir
+local vida = marco(ab, UDim2.fromOffset(170, -26), UDim2.fromOffset(300, 18), C.tinta, 9)
+local barraVida = marco(vida, UDim2.fromOffset(3, 3), UDim2.new(1, -6, 1, -6), Color3.fromRGB(90, 214, 130), 6)
+vida.Visible = false
+local golpes = {}
+for _, q in { { 0, 0, 1, 0.06 }, { 0, 0.94, 1, 0.06 }, { 0, 0, 0.035, 1 }, { 0.965, 0, 0.035, 1 } } do
+	local g = marco(gui, UDim2.fromScale(q[1], q[2]), UDim2.fromScale(q[3], q[4]), C.coral)
+	g.BackgroundTransparency, g.ZIndex = 1, 0
+	table.insert(golpes, g)
+end
+function Hud.herido()
+	for _, g in golpes do
+		g.BackgroundTransparency = 0.45
+		Ui.anima(g, 0.5, { BackgroundTransparency = 1 })
+	end
 end
 
 -- Fiesta
@@ -189,6 +257,7 @@ Ui.alCambiar(function(e)
 	tMano.Text = "En mano: " .. Config.num(e.enMano)
 	barraNivel.Size = UDim2.fromScale(math.clamp(e.xp / Config.xpNivel(e.nivel), 0.08, 1), 1)
 	tNivel.Text = `Nivel {e.nivel}   ·   {e.fichas} {if e.fichas == 1 then "ficha" else "fichas"}`
+	oferta.Visible = packInicio.id ~= 0 and not e.pases.inicio and e.nivel < 12
 	local contra = e.bando == "contrabando"
 	alerta.Visible, mochila.Visible = contra, contra
 	obj.Position = UDim2.fromOffset(25, if contra then 54 else 0)
@@ -219,6 +288,20 @@ Ui.alCambiar(function(e)
 		teclas[x.tecla].boton.Visible = e.pases[x.pase] == true
 		teclas[x.tecla].nombre.Text = x.nombre
 	end
+	for que, x in casilla do
+		x.b.Visible = que == "arma" or e.bando == "policia"
+		x.b.BackgroundColor3 = if e.mano == que then C.oro else C.papel
+		local cual = if que == "arma" then e.arma else que
+		if x.cual ~= cual then
+			x.cual = cual
+			x.visor:ClearAllChildren()
+			local a = Config.busca(cual)
+			local cerca = que ~= "arma"
+			Ui.modelo(x.visor, UDim2.new(), UDim2.fromScale(1, 1), if que == "esposas" then Vector3.new(-1.5, 2, -6) elseif cerca then Vector3.new(-5.4, 1.4, -1.6) else Vector3.new(-10.5, 2.4, -3), if que == "esposas" then Vector3.new(0, 0.1, -0.6) else Vector3.new(0, 0.3, if cerca then -0.4 else -0.9), function(pon) Modelos.arma(cual, a.color or C.oro, pon) end)
+		end
+	end
+	municion.Visible = e.mano == "arma"
+	municion.Text = if e.recargando > 0 then "Recargando" else `{e.balas} / {Config.busca(e.arma).cargador}`
 	teclas.B.boton.Visible = e.bando == "policia" or e.coche ~= nil
 	teclas.V.boton.Visible = e.patin ~= nil
 	avisoMision.Visible = false
@@ -236,6 +319,19 @@ function Hud.paso()
 		x.tapa.Size = UDim2.fromScale(1, math.clamp(q / x.total, 0, 1))
 		x.cuenta.Text = if q > 0 then tostring(math.ceil(q)) else ""
 		x.nombre.Visible = q <= 0
+	end
+	local listo = casilla.taser
+	do
+		local q = (Hud.taser or 0) - t
+		listo.tapa.Size = UDim2.fromScale(1, math.clamp(q / Config.valor("taser", "recarga", e.herr.taser or 1), 0, 1))
+	end
+	local pj = Players.LocalPlayer.Character
+	local hum = pj and pj:FindFirstChildOfClass("Humanoid")
+	vida.Visible = hum ~= nil and hum.Health < hum.MaxHealth - 0.5
+	if hum then
+		local k = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
+		barraVida.Size = UDim2.new(k, -6, 1, -6)
+		barraVida.BackgroundColor3 = if k < 0.35 then C.coral else Color3.fromRGB(90, 214, 130)
 	end
 	if e.preso > 0 then e.preso = math.max(0, e.preso - 1 / 60) end
 	local que, donde = objetivo(e)

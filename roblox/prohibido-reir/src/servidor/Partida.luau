@@ -7,6 +7,7 @@ local Sesion = require(script.Parent.Sesion)
 local Npcs = require(script.Parent.Npcs)
 local Aspecto = require(script.Parent.Aspecto)
 local Herramientas = require(script.Parent.Herramientas)
+local Armas = require(script.Parent.Armas)
 
 local Vehiculos = require(script.Parent.Vehiculos)
 
@@ -31,11 +32,25 @@ function Partida.aparece(s: any)
 	p:PivotTo(CFrame.new(Partida.salida(s)) * CFrame.Angles(0, math.pi, 0))
 	table.clear(s.rastro)
 	s.montado, s.caja, s.captura = false, 0, 0
+	s.quieto, s.tumba, s.balas, s.recargando = 0, nil, {}, 0
 	Aspecto.viste(s)
 	Sesion.velocidad(s)
 	h.Died:Once(function()
 		-- Caerse o reiniciarse no sirve para librarse de la policía
-		if s.alerta >= 1 or s.captura > 0 then Partida.detiene(s, nil) else s.carga = {} end
+		local por = s.tumba
+		if por and Sesion.de(por.j) ~= por then por = nil end
+		if s.bando == "policia" then
+			if por then
+				Sesion.nota(por, `Has dejado a {s.j.DisplayName} de colores`, "bien")
+				Sesion.xp(por, 25)
+				por.alerta, por.maxAlerta = math.min(5, por.alerta + 1), 5
+			end
+		elseif s.alerta >= 1 or s.captura > 0 then
+			Partida.detiene(s, por)
+		else
+			s.carga = {}
+			Aspecto.saco(s)
+		end
 		s.sucio = true
 		task.wait(3)
 		if Sesion.de(s.j) == s and s.j.Character == p then Partida.aparece(s) end
@@ -53,6 +68,7 @@ function Partida.bando(s: any, b: any)
 	end
 	s.recarga.bando = t + 20
 	Vehiculos.quita(s)
+	s.mano = nil
 	s.bando = b
 	s.j:SetAttribute("Bando", b)
 	s.j.Team = game:GetService("Teams"):FindFirstChild(if b == "policia" then "Policía" else "Contrabandistas")
@@ -129,7 +145,7 @@ function Partida.detiene(s: any, por: any?)
 	local botin = s.enMano
 	for id, c in s.carga do botin += Config.busca(id).venta * c end
 	s.carga, s.enMano = {}, 0
-	s.alerta, s.marcado, s.captura, s.maxAlerta, s.caja = 0, 0, 0, 0, 0
+	s.alerta, s.marcado, s.captura, s.maxAlerta, s.caja, s.quieto, s.mano = 0, 0, 0, 0, 0, 0, nil
 	s.montado = false
 	s.preso = os.clock() + Config.Condena * (1 - Sesion.mod(s, "condena")) * (1 - Config.valor("lima", "quita", Sesion.herr(s, "lima")) / 100)
 	if Sesion.raiz(s) then
@@ -169,6 +185,8 @@ local function detieneMula(n: any, por: any)
 	Sesion.mision(por, "arrestos", 1)
 	Sesion.avisa(por, "arresto", "un contrabandista", premio)
 end
+
+Armas.detiene, Armas.detieneMula = Partida.detiene, detieneMula
 
 local function ritmo(p: any): number
 	return 1 / (Config.TiempoCaptura * (1 - Config.valor("esposas", "quita", Sesion.herr(p, "esposas")) / 100))
@@ -229,7 +247,7 @@ local function jugador(s: any, dt: number, t: number)
 		s.invisible = 0
 		s.j:SetAttribute("Invisible", nil)
 	end
-	for _, k in { "sprint", "freno" } do
+	for _, k in { "sprint", "freno", "quieto" } do
 		if s[k] > 0 and s[k] < t then
 			s[k] = 0
 			Sesion.velocidad(s)

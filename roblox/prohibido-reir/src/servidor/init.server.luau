@@ -23,6 +23,9 @@ local Tienda = require(script.Tienda)
 local Vehiculos = require(script.Vehiculos)
 local Frontera = require(script.Frontera)
 local Zona = require(script.Zona)
+local Armas = require(script.Armas)
+
+task.spawn(require(script.Terreno))
 
 local entrando: { [Player]: boolean } = {}
 local function entra(j: Player)
@@ -81,6 +84,12 @@ local PIDE: { [string]: (any, any, any) -> () } = {
 	coche = function(s, id) Tienda.coche(s, id) end,
 	conducir = function(s) Vehiculos.llama(s) end,
 	pasar = function(s) Frontera.papeles(s) end,
+	tunea = function(s, id) Zona.tunea(s, id) end,
+	dispara = function(s, dir) Armas.usa(s, dir) end,
+	recargar = function(s) Armas.recarga(s) end,
+	mano = function(s, que) Armas.equipa(s, que) end,
+	arma = function(s, id) Armas.elige(s, id) end,
+	subeArma = function(s, id) Armas.sube(s, id) end,
 	montar = function(s) Tienda.monta(s) end,
 	cobrar = function(s, id) Tienda.cobra(s, id) end,
 }
@@ -109,6 +118,7 @@ Npcs.empieza()
 Partida.empieza()
 Frontera.empieza()
 Zona.empieza()
+Armas.empieza()
 table.insert(Partida.pasos, Frontera.paso)
 Tienda.empieza()
 Datos.empieza()

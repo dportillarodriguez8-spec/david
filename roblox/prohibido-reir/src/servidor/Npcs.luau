@@ -10,7 +10,7 @@ export type Npc = {
 	id: number, tipo: number, pos: Vector3, dir: Vector3, i: number, j: number, ruta: { Vector3 }, migas: { Vector3 }, presa: any, ultimo: Vector3?,
 	pierde: number, lelo: number, rueda: number, freno: number, captura: number, hasta: number, empuje: Vector3?, huye: boolean, miga: number, fijo: Vector3?,
 }
-local FIJOS = { Vector3.new(-26, 0, -40), Vector3.new(-26, 0, 0), Vector3.new(-26, 0, 40), Vector3.new(-60, 0, -58), Vector3.new(22, 0, 20) }
+local FIJOS = { Vector3.new(-26, 0, -40), Vector3.new(-26, 0, 0), Vector3.new(-26, 0, 40), Vector3.new(-60, 0, -58), Vector3.new(22, 0, 20), Vector3.new(-396, 0, -16), Vector3.new(-396, 0, 16) }
 local GUARDIA, MULA = 1, 2 -- 3 es el doble de la ilusionista
 local lista: { [number]: Npc } = {}
 Npcs.lista = lista
@@ -212,8 +212,8 @@ function Npcs.manda()
 	for id, x in lista do
 		buffer.writeu8(b, o, id)
 		buffer.writeu8(b, o + 1, x.tipo)
-		buffer.writei16(b, o + 2, math.round(math.clamp(x.pos.X, -800, 800) * 40))
-		buffer.writei16(b, o + 4, math.round(math.clamp(x.pos.Z, -800, 800) * 40))
+		buffer.writei16(b, o + 2, math.round(math.clamp(x.pos.X, -1300, 1300) * 24))
+		buffer.writei16(b, o + 4, math.round(math.clamp(x.pos.Z, -1300, 1300) * 24))
 		buffer.writeu8(b, o + 6, math.floor(math.atan2(x.dir.X, x.dir.Z) / math.pi * 127 + 128))
 		buffer.writeu8(b, o + 7, if x.rueda > t then 3 elseif x.lelo > t then 2 elseif x.presa or x.huye then 1 else 0)
 		o += 8

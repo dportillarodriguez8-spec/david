@@ -9,6 +9,7 @@ export type S = {
 	j: Player, d: any, bando: string?, carga: { [string]: number }, enMano: number, alerta: number, visto: number,
 	marcado: number, captura: number, preso: number, vehiculo: Model?, montado: boolean, sprint: number, freno: number, inmune: number, invisible: number, caja: number,
 	recarga: { [string]: number }, rastro: { Vector3 }, pases: { [string]: boolean }, novato: number, sucio: boolean, maxAlerta: number, tele: number,
+	mano: string?, balas: { [string]: number }, recargando: number, tiro: number, quieto: number, averia: number, pinchado: number, tumba: any,
 }
 local todas: { [Player]: S } = {}
 Sesion.todas = todas
@@ -17,6 +18,7 @@ function Sesion.nueva(j: Player, d: any): S
 	local s: S = {
 		j = j, d = d, bando = nil, carga = {}, enMano = 0, alerta = 0, visto = 0, marcado = 0, captura = 0, preso = 0, vehiculo = nil, montado = false,
 		sprint = 0, freno = 0, inmune = 0, invisible = 0, caja = 0, recarga = {}, rastro = {}, pases = {}, novato = 0, sucio = true, maxAlerta = 0, tele = 0,
+		mano = nil, balas = {}, recargando = 0, tiro = 0, quieto = 0, averia = 0, pinchado = 0, tumba = nil,
 	}
 	todas[j] = s
 	return s
@@ -56,7 +58,7 @@ function Sesion.enCoche(s: S): boolean
 	return h ~= nil and s.vehiculo ~= nil and h.SeatPart ~= nil and h.SeatPart:IsDescendantOf(s.vehiculo :: Model)
 end
 function Sesion.maletero(s: S): number
-	local c = s.vehiculo and Config.busca(s.d.coche)
+	local c = s.vehiculo and s.bando ~= "policia" and Config.busca(s.d.coche)
 	return c and c.maletero or 0
 end
 -- Mueve al jugador de golpe; si va sentado, primero lo baja para no arrastrar el coche.
@@ -102,7 +104,9 @@ function Sesion.velocidad(s: S)
 	if s.freno > t and s.inmune < t then v *= 0.4 end
 	if s.caja > t then v *= 0.35 end
 	if Sesion.enCarcel(s) then v = 8 end
+	if s.quieto > t then v = 0 end
 	h.WalkSpeed = v
+	h.JumpHeight = if s.quieto > t then 0 else 7.2
 end
 
 local function multiplica(s: S): number
@@ -146,7 +150,7 @@ function Sesion.envia(s: S)
 		monedas = d.monedas, fichas = d.fichas, xp = d.xp, nivel = d.nivel, clase = d.clase, clases = d.clases, mochila = d.mochila, zapas = d.zapas, herr = d.herr,
 		patin = d.patin, patines = d.patines, coche = d.coche, coches = d.coches, bombas = d.bombas, papeles = d.papeles, fuera = s.vehiculo ~= nil, misiones = d.misiones.lista, doble = math.max(0, d.dobleHasta - os.time()), tutorial = d.tutorial,
 		bando = s.bando, carga = s.carga, hueco = Sesion.hueco(s), enMano = s.enMano, alerta = s.alerta, marcado = s.marcado > t,
-		captura = s.captura, preso = math.max(0, s.preso - t), montado = s.montado, pases = s.pases, recarga = rec, visto = t - s.visto < 1.2,
+		captura = s.captura, preso = math.max(0, s.preso - t), montado = s.montado, pases = s.pases, recarga = rec, armas = d.armas, arma = d.arma, cochePoli = d.cochePoli, tuneo = d.tuneo, piezas = d.piezas, mano = s.mano, balas = s.balas[d.arma] or Config.busca(d.arma).cargador, recargando = math.max(0, s.recargando - t), quieto = math.max(0, s.quieto - t), visto = t - s.visto < 1.2,
 	})
 	local ls = s.j:FindFirstChild("leaderstats")
 	if ls then

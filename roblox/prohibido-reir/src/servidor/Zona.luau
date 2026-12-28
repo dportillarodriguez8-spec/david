@@ -32,9 +32,11 @@ function Zona.garaje(s: any, id: string, pos: Vector3)
 end
 
 function Zona.puesto(s: any, que: string)
-	if s.bando == "policia" and que ~= "taller" then return Sesion.nota(s, "Aquí no hay nada que ver, agente", "info") end
+	if s.bando == "policia" and que ~= "taller" and que ~= "armas" then return Sesion.nota(s, "Aquí no hay nada que ver, agente", "info") end
 	if que == "taller" then
 		Sesion.avisa(s, "abre", "tienda", "herramientas")
+	elseif que == "armas" then
+		Sesion.avisa(s, "abre", "tienda", "armas")
 	elseif que == "papeles" or que == "bomba" then
 		Partida.compraExtra(s, que)
 	else
@@ -42,15 +44,41 @@ function Zona.puesto(s: any, que: string)
 	end
 end
 
+-- Pieza de tuneo: comprarla y ponerla, o quitarla si ya estaba puesta. Solo dentro del taller.
+function Zona.tunea(s: any, id: any)
+	local x = Config.busca(id)
+	local r = Sesion.raiz(s)
+	if not x or not x.parte or not r or (r.Position - Ciudad.TUNEO).Magnitude > 45 then return end
+	if s.d.tuneo[x.parte] == id then
+		s.d.tuneo[x.parte] = nil
+	else
+		if x.pase then
+			if not s.pases[x.pase] then return Sesion.avisa(s, "abre", "tienda", "robux") end
+		elseif not s.d.piezas[id] then
+			if s.d.monedas < x.coste then return Sesion.nota(s, "No te llega el dinero", "mal") end
+			s.d.monedas -= x.coste
+			s.d.piezas[id] = true
+			Sesion.avisa(s, "mejorado", id)
+		end
+		s.d.tuneo[x.parte] = id
+	end
+	s.sucio = true
+	Vehiculos.repinta(s)
+end
+
 function Zona.empieza()
+	for _, x in { -22, 0, 22 } do
+		punto(Ciudad.TUNEO + Vector3.new(x, 3, 0), "Tunear coche", "Taller de tuneo", 13, function(s) Sesion.avisa(s, "abre", "tuneo") end)
+	end
 	for _, g in Ciudad.GARAJES do
 		punto(g.pos + Vector3.new(0, 3, -19), "Sacar coche", Config.busca(g.id).nombre, 11, function(s) Zona.garaje(s, g.id, g.pos) end)
 	end
-	local SERVICIOS = { papeles = { "Comprar", "Papeles falsos" }, bomba = { "Comprar", "Bomba de confeti" }, taller = { "Mejorar herramientas", "Taller" } } :: any
+	local SERVICIOS = { papeles = { "Comprar", "Papeles falsos" }, bomba = { "Comprar", "Bomba de confeti" }, taller = { "Mejorar herramientas", "Taller" }, armas = { "Ver armas", "Armería" } } :: any
 	for _, p in Ciudad.PUESTOS do
 		local x = SERVICIOS[p.que]
 		punto(p.pos + Vector3.new(0, 3, -4), if x then x[1] else "Comprar uno", if x then x[2] else Config.busca(p.que).nombre, 9, function(s) Zona.puesto(s, p.que) end)
 	end
+	punto(Ciudad.COMISARIA + Vector3.new(0, 3, -11), "Ver armas", "Armería de la Brigada", 11, function(s) Sesion.avisa(s, "abre", "tienda", "armas") end)
 	for _, p in Ciudad.PATRULLAS do
 		punto(p + Vector3.new(0, 3, 0), "Sacar patrulla", "Aparcamiento de la Brigada", 14, function(s)
 			if s.bando ~= "policia" then return Sesion.nota(s, "Esas patrullas son de la Brigada", "mal") end

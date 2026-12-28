@@ -1,12 +1,15 @@
 -- Herramientas de cada bando (teclas Q y R). Su fuerza depende del nivel comprado.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Compartido.Config)
+local Ciudad = require(ReplicatedStorage.Compartido.Ciudad)
 local Red = require(ReplicatedStorage.Compartido.Red)
 local Sesion = require(script.Parent.Sesion)
 local Npcs = require(script.Parent.Npcs)
 local Aspecto = require(script.Parent.Aspecto)
 
 local Herramientas = {}
+-- Tiras de pinchos puestas en el suelo
+local tiras: { { p: BasePart, de: any, bando: string, hasta: number } } = {}
 Herramientas.charcos = {} :: { { pos: Vector3, radio: number, dura: number, hasta: number, de: any } }
 
 local function frena(o: any, dura: number)
@@ -66,6 +69,31 @@ local USA: { [string]: (any, BasePart, Vector3, (string) -> number) -> () } = {
 		end
 		Red.Aviso:FireAllClients("red", r.Position, fin, mejor ~= nil or npc ~= nil, Config.material(Sesion.herr(s, "red")).color)
 	end,
+	pinchos = function(s, r, dir)
+		-- Dos por persona como mucho: al poner la tercera se recoge la más vieja
+		local mias = {}
+		for _, x in tiras do
+			if x.de == s then table.insert(mias, x) end
+		end
+		if #mias >= 2 then
+			mias[1].p:Destroy()
+			table.remove(tiras, table.find(tiras, mias[1]) :: number)
+		end
+		local suelo = r.Position + dir * 7
+		local p = Instance.new("Part")
+		p.Name, p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = "Pinchos", true, false, false, false
+		p.Size, p.Color, p.Material = Vector3.new(16, 0.25, 2.2), Color3.fromRGB(46, 48, 62), Enum.Material.Metal
+		p.CFrame = CFrame.lookAt(Vector3.new(suelo.X, Ciudad.suelo(suelo) + 0.2, suelo.Z), Vector3.new(suelo.X + dir.X, Ciudad.suelo(suelo) + 0.2, suelo.Z + dir.Z))
+		for k = -7, 7 do
+			local c = Instance.new("WedgePart")
+			c.Anchored, c.CanCollide, c.CanQuery, c.CanTouch = true, false, false, false
+			c.Size, c.Color, c.Material = Vector3.new(0.3, 0.9, 0.9), Color3.fromRGB(214, 220, 232), Enum.Material.Metal
+			c.CFrame = p.CFrame * CFrame.new(k * 1.05, 0.5, if k % 2 == 0 then 0.5 else -0.5) * CFrame.Angles(0, if k % 2 == 0 then 0 else math.pi, 0)
+			c.Parent = p
+		end
+		p.Parent = workspace:FindFirstChild("Efectos")
+		table.insert(tiras, { p = p, de = s, bando = s.bando, hasta = os.clock() + 45 })
+	end,
 	burbujas = function(s) Sesion.avisa(s, "burbujas", 3) end,
 	tartas = function(s, r, dir)
 		for _, o in Sesion.todas do
@@ -124,7 +152,7 @@ function Herramientas.usa(s: any, tecla: any, dir: any)
 	for _, x in Config.Exclusivas do
 		if x.tecla == tecla and s.pases[x.pase] then h = x end
 	end
-	if not h or not r or not s.bando or Sesion.enCarcel(s) or (s.recarga[tecla] or 0) > t then return end
+	if not h or not r or s.quieto > t or not s.bando or Sesion.enCarcel(s) or (s.recarga[tecla] or 0) > t then return end
 	local d = if typeof(dir) == "Vector3" and dir == dir and dir.Magnitude < 10 then dir * Vector3.new(1, 0, 1) else r.CFrame.LookVector
 	d = if d.Magnitude > 0.01 then d.Unit else Vector3.zAxis
 	local nivel = Sesion.herr(s, h.id)
@@ -150,6 +178,27 @@ function Herramientas.paso()
 			end
 			for _, n in Npcs.lista do
 				if n.tipo == 1 and n.rueda < t and ((n.pos - c.pos) * Vector3.new(1, 0, 1)).Magnitude < c.radio then n.rueda = t + c.dura end
+			end
+		end
+	end
+	for k = #tiras, 1, -1 do
+		local x = tiras[k]
+		if x.hasta < t or not x.p.Parent then
+			x.p:Destroy()
+			table.remove(tiras, k)
+		else
+			for _, o in Sesion.todas do
+				local ch = o.vehiculo and o.vehiculo.PrimaryPart
+				if ch and o.bando ~= x.bando and Sesion.enCoche(o) and o.inmune < t and o.pinchado < t then
+					local l = x.p.CFrame:PointToObjectSpace(ch.Position)
+					if math.abs(l.X) < 11 and math.abs(l.Z) < 8 and math.abs(l.Y) < 6 then
+						o.pinchado = t + 8
+						Sesion.nota(o, "Pinchazo: el coche derrapa y va lento", "mal")
+						Sesion.nota(x.de, `{o.j.DisplayName} ha pinchado con tus pinchos`, "bien")
+						Red.Aviso:FireAllClients("pinchazo", ch.Position)
+						x.hasta = 0
+					end
+				end
 			end
 		end
 	end

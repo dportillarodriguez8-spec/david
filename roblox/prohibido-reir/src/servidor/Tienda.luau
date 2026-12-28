@@ -117,15 +117,17 @@ end
 
 function Tienda.coche(s: any, id: any)
 	local c = Config.busca(id)
-	if not c or not c.maletero or c.bando then return end
-	if not (s.d.coches[id] or (c.pase and s.pases[c.pase])) then
+	if not c or not c.maletero then return end
+	local poli = c.bando == "policia"
+	if poli ~= (s.bando == "policia") then return end
+	if id ~= "patrulla" and not (s.d.coches[id] or (c.pase and s.pases[c.pase])) then
 		if c.pase then return end
 		if s.d.monedas < c.coste then return Sesion.nota(s, "No te llega el dinero", "mal") end
 		s.d.monedas -= c.coste
 		s.d.coches[id] = true
 		Sesion.avisa(s, "mejorado", id)
 	end
-	s.d.coche = id
+	if poli then s.d.cochePoli = id else s.d.coche = id end
 	s.sucio = true
 end
 
@@ -183,6 +185,13 @@ local function daPase(s: any, pack: any)
 	if pack.clave == "disco" and not s.d.packs.disco then
 		s.d.packs.disco = true
 		s.d.coche = "disco"
+	end
+	-- Lo que se conduce o se empuña queda elegido al comprarlo
+	for _, clave in { "monstruo", "interceptor", "dobles", "bazuca" } do
+		if pack.clave == clave and not s.d.packs[clave] then
+			s.d.packs[clave] = true
+			if clave == "monstruo" then s.d.coche = clave elseif clave == "interceptor" then s.d.cochePoli = clave else s.d.arma, s.d.armas[clave] = clave, 1 end
+		end
 	end
 	if s.j.Character then Aspecto.viste(s) end
 	s.sucio = true

@@ -1,6 +1,7 @@
 -- Lo que lleva puesto el personaje: sombrero de su clase, chaleco del bando, saco con la carga y patín.
 local Config = require(game:GetService("ReplicatedStorage").Compartido.Config)
 local Sombreros = require(game:GetService("ReplicatedStorage").Compartido.Sombreros)
+local Modelos = require(game:GetService("ReplicatedStorage").Compartido.Modelos)
 local Sesion = require(script.Parent.Sesion)
 local Aspecto = {}
 
@@ -59,20 +60,30 @@ function Aspecto.viste(s: any)
 	end
 	Aspecto.saco(s)
 	Aspecto.patin(s)
-	-- En la mano, la herramienta de su bando con el material de su nivel
-	local mano = p:FindFirstChild("RightHand") or p:FindFirstChild("Right Arm")
-	if mano and s.bando then
-		local f = grupo(p, "EnMano")
-		local id = if s.bando == "policia" then "red" else "canicas"
-		local col = Config.material(Sesion.herr(s, id)).color
-		if id == "red" then
-			pieza(f, mano, CFrame.new(0, -0.3, -0.7), v3(0.35, 0.4, 1.7), rgb(60, 66, 84))
-			pieza(f, mano, CFrame.new(0, -0.3, -1.6) * CFrame.Angles(0, math.pi / 2, 0), v3(0.5, 0.8, 0.8), col, CIL, METAL)
-		else
-			pieza(f, mano, CFrame.new(0, -0.55, 0), v3(0.8, 0.8, 0.8), col, BOLA)
-			pieza(f, mano, CFrame.new(0, -0.15, 0), v3(0.3, 0.3, 0.3), rgb(245, 240, 230))
-		end
-	end
+	Aspecto.mano(s)
+end
+
+-- Lo que empuña. Va en un Tool para que el personaje levante el brazo con la animación de siempre.
+function Aspecto.mano(s: any)
+	local p = s.j.Character
+	if not p then return end
+	local v = p:FindFirstChild("EnMano")
+	if v then v:Destroy() end
+	s.j:SetAttribute("Mano", s.mano)
+	if not s.mano or not p:FindFirstChildOfClass("Humanoid") then return end
+	local tool = Instance.new("Tool")
+	tool.Name, tool.CanBeDropped, tool.RequiresHandle = "EnMano", false, true
+	local asa = Instance.new("Part")
+	asa.Name, asa.Size, asa.Transparency = "Handle", v3(0.3, 0.8, 0.4), 1
+	asa.CanCollide, asa.CanQuery, asa.CanTouch, asa.Massless = false, false, false, true
+	asa.Parent = tool
+	local id = if s.mano == "arma" then s.d.arma else s.mano
+	local a = Config.busca(id)
+	Modelos.arma(id, a.color or rgb(255, 210, 40), function(cf, tam, color, material, forma) return pieza(tool, asa, cf, tam, color, forma, material) end)
+	-- El nivel se nota: una banda con el color de su material
+	local n = if s.mano == "arma" then s.d.armas[id] or 1 else Sesion.herr(s, id)
+	if n > 1 then pieza(tool, asa, CFrame.new(0, 0.3, -0.7), v3(0.54, 0.14, 0.9), Config.material(n).color) end
+	tool.Parent = p
 end
 
 -- Caja de cartón encima del personaje.

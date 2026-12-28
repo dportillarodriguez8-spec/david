@@ -4,9 +4,11 @@ local Players = game:GetService("Players")
 local Compartido = game:GetService("ReplicatedStorage").Compartido
 local Config = require(Compartido.Config)
 local Ciudad = require(Compartido.Ciudad)
+local Modelos = require(Compartido.Modelos)
 local Red = require(Compartido.Red)
 local Ui = require(script.Parent.Ui)
 local Ruleta = require(script.Parent.Ruleta)
+local Coches = require(script.Parent.Coches)
 local C, crea, marco, texto = Ui.C, Ui.crea, Ui.marco, Ui.texto
 local CENTRO, ARRIBA = Enum.TextXAlignment.Center, Enum.TextYAlignment.Top
 
@@ -19,7 +21,7 @@ caja.Visible = false
 Ui.escala(caja, 910, 590, 0.42, 1.35)
 local cuerpo = marco(caja, UDim2.fromOffset(28, 84), UDim2.new(1, -56, 1, -104))
 local titulo = texto(caja, "", 36, C.tinta, UDim2.fromOffset(28, 18), UDim2.fromOffset(500, 50), { FontFace = Ui.TITULO })
-local saldo = texto(caja, "", 20, C.gris, UDim2.new(1, -420, 0, 22), UDim2.fromOffset(330, 40), { TextXAlignment = Enum.TextXAlignment.Right })
+local saldo = texto(caja, "", 20, C.gris, UDim2.new(1, -444, 0, 22), UDim2.fromOffset(330, 40), { TextXAlignment = Enum.TextXAlignment.Right })
 
 local abierto: string? = nil
 local pestana = "herramientas"
@@ -94,19 +96,31 @@ function TIENDA.herramientas()
 	end
 	for id, m in Config.Mejoras :: any do pon({ id = id, nombre = m.nombre, texto = m.texto, max = m.max }) end
 end
+-- Tarjeta con el modelo en 3D arriba
+local function vitrina(r: any, i: number, nombre: string, t: string, ojo: Vector3, mira: Vector3, pinta: (any) -> (), coche: string?): any
+	local f = marco(r, UDim2.new(), UDim2.fromOffset(100, 100), C.blanco, 14)
+	f.LayoutOrder = i
+	local v = marco(f, UDim2.fromOffset(6, 6), UDim2.new(1, -12, 0, 112), C.papel2, 10)
+	local visor = Ui.modelo(v, UDim2.new(), UDim2.fromScale(1, 1), ojo, mira, pinta)
+	if coche then
+		visor:SetAttribute("Coche", coche)
+		task.spawn(Coches.viste, visor, coche, CFrame.identity)
+	end
+	texto(f, nombre, 20, C.tinta, UDim2.fromOffset(16, 122), UDim2.new(1, -32, 0, 28), { FontFace = Ui.TITULO, Name = "Nombre" })
+	texto(f, t, 16, C.gris, UDim2.fromOffset(16, 150), UDim2.new(1, -32, 0, 40), { TextYAlignment = ARRIBA, Name = "Texto" })
+	return f
+end
 function TIENDA.vehiculos()
-	local r = rejilla(62, 264, 150, 14)
-	local function pon(i: number, x: any, coche: boolean)
-		local t = if coche then `{x.velocidad} de velocidad` .. (if x.maletero > 0 then ` y {x.maletero} huecos más` else "") else `+{x.velocidad} de velocidad a pie`
-		local f = ficha(r, i, x.nombre, t, x.color)
+	local r = rejilla(62, 264, 252, 14)
+	local bando = Ui.estado and Ui.estado.bando
+	local function boton(f: any, x: any, accion: string, lista: string, puesto: string, regalo: boolean?)
 		local b = Ui.boton(f, "", C.oro, UDim2.new(0, 16, 1, -54), UDim2.new(1, -32, 0, 42), function()
-			if x.pase and not (Ui.estado.pases[x.pase]) then return Paneles.abre("tienda", "robux") end
-			pide(if coche then "coche" else "patin", x.id)
+			if x.pase and not Ui.estado.pases[x.pase] then return Paneles.abre("tienda", "robux") end
+			pide(accion, x.id)
 		end, 18)
 		table.insert(refresca, function(e)
-			local mio = (if coche then e.coches else e.patines)[x.id] or (x.pase and e.pases[x.pase])
-			local puesto = (if coche then e.coche else e.patin) == x.id
-			if puesto then
+			local mio = regalo or e[lista][x.id] or (x.pase and e.pases[x.pase])
+			if e[puesto] == x.id then
 				Ui.pinta(b, "En uso", C.papel2, true)
 			elseif mio then
 				Ui.pinta(b, "Usar", C.verde)
@@ -118,20 +132,75 @@ function TIENDA.vehiculos()
 		end)
 	end
 	for i, v in Config.Vehiculos :: any do
-		if not v.bando then pon(i, v, true) end
+		if (v.bando == "policia") == (bando == "policia") then
+			local f = vitrina(r, i, v.nombre, `{v.velocidad} de velocidad` .. (if v.maletero > 0 then ` y {v.maletero} huecos más` else ""), Vector3.new(-19, 11, -25), Vector3.new(0, 2.6, 0), function(pon) Modelos.coche(v.id, v.color, pon) end, v.id)
+			boton(f, v, "coche", "coches", if bando == "policia" then "cochePoli" else "coche", v.id == "patrulla")
+		end
 	end
-	for i, p in Config.Patines :: any do pon(20 + i, p, false) end
+	for i, p in Config.Patines :: any do
+		local f = vitrina(r, 20 + i, p.nombre, `+{p.velocidad} de velocidad a pie`, Vector3.new(-4.6, 2.6, -6), Vector3.new(0, 0.9, 0), function(pon) Modelos.patin(p.id, p.color, pon) end)
+		boton(f, p, "patin", "patines", "patin")
+	end
+end
+function TIENDA.armas()
+	local r = rejilla(62, 264, 278, 14)
+	for i, a in Config.Armas :: any do
+		local f = vitrina(r, i, a.nombre, a.texto, Vector3.new(-9.5, 2.6, -3.4), Vector3.new(-0.2, 0.45, -0.9), function(pon) Modelos.arma(a.id, a.color, pon) end)
+		local dato = texto(f, "", 16, C.tinta, UDim2.fromOffset(16, 188), UDim2.new(1, -32, 0, 30), { FontFace = Ui.FUERTE })
+		local usar = Ui.boton(f, "", C.verde, UDim2.new(0, 16, 1, -54), UDim2.new(0.42, -14, 0, 42), function() pide("arma", a.id) end, 17)
+		local sube = Ui.boton(f, "", C.oro, UDim2.new(0.42, 8, 1, -54), UDim2.new(0.58, -24, 0, 42), function()
+			if Ui.estado.armas[a.id] then pide("subeArma", a.id) elseif a.pase and not Ui.estado.pases[a.pase] then Paneles.abre("tienda", "robux") else pide("arma", a.id) end
+		end, 17)
+		table.insert(refresca, function(e)
+			local n = e.armas[a.id]
+			local uno = Config.num(math.floor(Config.danoArma(a.id, n or 1) * a.perdigones * 10 + 0.5) / 10)
+			dato.Text = if not n or n >= Config.NivelMaxHerramienta then `Daño {uno}, cargador de {a.cargador}` else `Daño {uno}, sube a {Config.num(math.floor(Config.danoArma(a.id, n + 1) * a.perdigones * 10 + 0.5) / 10)}`
+			f.Nombre.Text = if n then `{a.nombre} {n}` else a.nombre
+			usar.Visible = n ~= nil
+			sube.Position = if n then UDim2.new(0.42, 8, 1, -54) else UDim2.new(0, 16, 1, -54)
+			sube.Size = if n then UDim2.new(0.58, -24, 0, 42) else UDim2.new(1, -32, 0, 42)
+			Ui.pinta(usar, if e.arma == a.id then "En uso" else "Usar", C.verde, e.arma == a.id)
+			if not n then
+				if a.pase and not e.pases[a.pase] then Ui.pinta(sube, "Ver pack de Robux", C.azul) elseif e.nivel < a.nivel then Ui.pinta(sube, "Nivel " .. a.nivel, C.papel2, true) else Ui.pinta(sube, "Comprar: " .. Config.num(a.coste), C.oro, e.monedas < a.coste) end
+			elseif n >= Config.NivelMaxHerramienta then
+				Ui.pinta(sube, "Al máximo", C.papel2, true)
+			else
+				local coste = Config.costeArma(a.id, n)
+				Ui.pinta(sube, "Subir: " .. Config.num(coste), C.oro, e.monedas < coste)
+			end
+		end)
+	end
 end
 local precios: { [number]: number } = {}
 function TIENDA.robux()
-	local r = rejilla(62, 264, 158, 14)
+	local r = rejilla(62, 264, 176, 14)
+	local base = 0
+	for _, p in Config.Packs :: any do
+		if p.clave == "monedas1" then base = p.id end
+	end
 	for i, p in Config.Packs :: any do
-		local f = ficha(r, i, p.nombre, p.texto, p.color)
+		-- Los rebajados van delante, con fondo de color y su etiqueta
+		local oferta = Config.rebaja(p) > 0
+		local f = ficha(r, if oferta then i - 100 else i, p.nombre, p.texto, p.color)
+		if oferta then
+			f.BackgroundColor3 = Color3.fromRGB(255, 224, 130)
+			f.Nombre.Size, f.Nombre.TextSize = UDim2.new(1, -118, 0, 30), 16
+			f.Texto.TextColor3 = C.tinta
+		end
+		local chapa = marco(f, UDim2.new(1, -78, 0, 10), UDim2.fromOffset(68, 34), C.coral, 10)
+		chapa.Rotation, chapa.Visible = 4, oferta
+		local tChapa = texto(chapa, "", 21, C.tinta, UDim2.new(), UDim2.fromScale(1, 1), { FontFace = Ui.TITULO, TextXAlignment = CENTRO })
+		local suelto = texto(f, "", 16, C.tinta, UDim2.fromOffset(16, 88), UDim2.new(1, -32, 0, 24))
 		local b = Ui.boton(f, "", C.azul, UDim2.new(0, 16, 1, -54), UDim2.new(1, -32, 0, 42), function()
 			local j = Players.LocalPlayer
 			if p.tipo == "pase" then MarketplaceService:PromptGamePassPurchase(j, p.id) else MarketplaceService:PromptProductPurchase(j, p.id) end
 		end, 18)
 		table.insert(refresca, function(e)
+			-- El ahorro se calcula con los precios reales en cuanto Roblox los da
+			local n = Config.rebaja(p, precios[p.id], precios[base])
+			chapa.Visible = n > 0
+			tChapa.Text = `-{n} %`
+			suelto.Text = if n > 0 then "Frente a comprarlo suelto" else ""
 			if p.tipo == "pase" and e.pases[p.clave] then
 				Ui.pinta(b, "Ya es tuyo", C.papel2, true)
 			elseif p.id == 0 then
@@ -142,7 +211,7 @@ function TIENDA.robux()
 		end)
 		if p.id ~= 0 and not precios[p.id] then
 			task.spawn(function()
-				local ok, info = pcall(MarketplaceService.GetProductInfo, MarketplaceService, p.id, if p.tipo == "pase" then Enum.InfoType.GamePass else Enum.InfoType.Product)
+				local ok, info = pcall(function() return MarketplaceService:GetProductInfoAsync(p.id, if p.tipo == "pase" then Enum.InfoType.GamePass else Enum.InfoType.Product) end)
 				if ok and info and info.PriceInRobux then
 					precios[p.id] = info.PriceInRobux
 					Paneles.refresca()
@@ -155,7 +224,7 @@ local function tienda()
 	titulo.Text = "Tienda"
 	local tiras = marco(cuerpo, UDim2.new(), UDim2.new(1, 0, 0, 48))
 	Ui.lista(tiras, Enum.FillDirection.Horizontal, 10)
-	for i, t in { { "Herramientas", "herramientas" }, { "Coches y patines", "vehiculos" }, { "Robux", "robux" } } do
+	for i, t in { { "Herramientas", "herramientas" }, { "Armas", "armas" }, { "Coches y patines", "vehiculos" }, { "Robux", "robux" } } do
 		local on = pestana == t[2]
 		Ui.boton(tiras, t[1], if on then C.tinta else C.papel2, UDim2.new(), UDim2.fromOffset(190, 46), function() Paneles.abre("tienda", t[2]) end, 19).LayoutOrder = i
 	end
@@ -295,6 +364,64 @@ local function frontera()
 	end)
 end
 
+-- TALLER DE TUNEO -----------------------------------------------------------------
+local parteTuneo = "pintura"
+local function tuneo()
+	titulo.Text = "Taller de tuneo"
+	local caja3d = marco(cuerpo, UDim2.new(), UDim2.fromOffset(384, 384), C.tinta, 18)
+	local pie = texto(cuerpo, "Vale para todos tus coches. Solo cambia el aspecto.", 17, C.gris, UDim2.fromOffset(0, 394), UDim2.fromOffset(384, 50), { TextYAlignment = ARRIBA })
+	pie.TextXAlignment = CENTRO
+	local antes = ""
+	local tiras = marco(cuerpo, UDim2.fromOffset(404, 0), UDim2.fromOffset(420, 46))
+	Ui.lista(tiras, Enum.FillDirection.Horizontal, 8)
+	for i, t in Config.PartesTuneo do
+		Ui.boton(tiras, t[2], if parteTuneo == t[1] then C.tinta else C.papel2, UDim2.new(), UDim2.fromOffset(99, 44), function()
+			parteTuneo = t[1]
+			Paneles.abre("tuneo")
+		end, 17).LayoutOrder = i
+	end
+	local r = rejilla(58, 204, 118, 12)
+	r.Position, r.Size = UDim2.fromOffset(404, 58), UDim2.new(1, -392, 1, -58)
+	for i, x in Config.Tuneo :: any do
+		if x.parte == parteTuneo then
+			local f = marco(r, UDim2.new(), UDim2.fromOffset(204, 118), C.blanco, 14)
+			f.LayoutOrder = i
+			Ui.borde(marco(f, UDim2.fromOffset(12, 12), UDim2.fromOffset(36, 36), x.color, 18), C.tinta, 2)
+			texto(f, x.nombre, 18, C.tinta, UDim2.fromOffset(58, 10), UDim2.new(1, -66, 0, 40), { FontFace = Ui.FUERTE })
+			local b = Ui.boton(f, "", C.oro, UDim2.new(0, 12, 1, -54), UDim2.new(1, -24, 0, 42), function()
+				if x.pase and not Ui.estado.pases[x.pase] then return Paneles.abre("tienda", "robux") end
+				pide("tunea", x.id)
+			end, 17)
+			table.insert(refresca, function(e)
+				if e.tuneo[x.parte] == x.id then
+					Ui.pinta(b, "Quitar", C.coral)
+				elseif e.piezas[x.id] or (x.pase and e.pases[x.pase]) then
+					Ui.pinta(b, "Poner", C.verde)
+				elseif x.pase then
+					Ui.pinta(b, "Pack de Robux", C.azul)
+				else
+					Ui.pinta(b, "Comprar: " .. Config.num(x.coste), C.oro, e.monedas < x.coste)
+				end
+			end)
+		end
+	end
+	table.insert(refresca, function(e)
+		local id = if e.bando == "policia" then e.cochePoli else e.coche or "utilitario"
+		local puesto, firma = {}, id
+		for _, t in Config.PartesTuneo do
+			puesto[t[1]] = Config.busca(e.tuneo[t[1]])
+			firma ..= tostring(e.tuneo[t[1]])
+		end
+		if firma == antes then return end
+		antes = firma
+		caja3d:ClearAllChildren()
+		Ui.redondo(caja3d, 18)
+		local visor = Ui.modelo(caja3d, UDim2.new(), UDim2.fromScale(1, 1), Vector3.new(-20, 11, -24), Vector3.new(0, 2.4, 0), function(pon) Modelos.coche(id, Config.busca(id).color, pon, puesto) end)
+		visor:SetAttribute("Coche", id)
+		task.spawn(Coches.viste, visor, id, CFrame.identity)
+	end)
+end
+
 -- BANDO ------------------------------------------------------------------------
 local function bando()
 	titulo.Text = "¿De qué lado estás?"
@@ -331,7 +458,7 @@ local function diario(dia: any)
 	Ui.boton(cuerpo, "Gracias", C.verde, UDim2.new(0.5, -120, 0, 352), UDim2.fromOffset(240, 58), Paneles.cierra, 23)
 end
 
-local QUE: { [string]: (any) -> () } = { tienda = tienda, clases = clases, clase = clase, misiones = misiones, almacen = almacen, frontera = frontera, bando = bando, diario = diario }
+local QUE: { [string]: (any) -> () } = { tienda = tienda, clases = clases, clase = clase, misiones = misiones, almacen = almacen, frontera = frontera, tuneo = tuneo, bando = bando, diario = diario }
 function Paneles.refresca()
 	local e = Ui.estado
 	if not e or not abierto then return end

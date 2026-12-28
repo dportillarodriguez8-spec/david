@@ -54,6 +54,7 @@ local function conduce(dt: number)
 	local s = asiento :: VehicleSeat
 	vel = Conducir.acelera(vel, s.ThrottleFloat, max, m:GetAttribute("Frenado") == true, dt)
 	rumbo += Conducir.gira(vel, max, s.SteerFloat, dt)
+	if m:GetAttribute("Derrape") then rumbo += math.sin(os.clock() * 6) * 0.9 * dt * math.clamp(math.abs(vel) / 12, 0, 1) end
 	recto.CFrame = CFrame.Angles(0, rumbo, 0)
 	local dir = CFrame.Angles(0, rumbo, 0).LookVector
 	rayo.FilterDescendantsInstances = { m, yo.Character :: any }

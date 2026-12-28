@@ -8,6 +8,7 @@ local Config = require(Compartido.Config)
 local Ciudad = require(Compartido.Ciudad)
 local Red = require(Compartido.Red)
 local Ui = require(script.Parent.Ui)
+local Cielo = require(script.Parent.Cielo)
 local crea = Ui.crea
 local v3, rgb = Vector3.new, Color3.fromRGB
 local yo = Players.LocalPlayer
@@ -121,7 +122,7 @@ function Mundo.npcs(b: buffer)
 	local t = os.clock()
 	for o = 0, buffer.len(b) - 8, 8 do
 		local id, tipo = buffer.readu8(b, o), buffer.readu8(b, o + 1)
-		local p = v3(buffer.readi16(b, o + 2) / 40, 0, buffer.readi16(b, o + 4) / 40)
+		local p = v3(buffer.readi16(b, o + 2) / 24, 0, buffer.readi16(b, o + 4) / 24)
 		p += v3(0, Ciudad.suelo(p), 0)
 		local m = lista[id]
 		if m and m.tipo ~= tipo then
@@ -167,14 +168,19 @@ function Mundo.empieza()
 	parado(Ciudad.ALMACEN + v3(0, 0, 11), math.pi, Ui.C.coral)
 	for _, p in Ciudad.PUESTOS do
 		local m = Config.busca(p.que)
+		if m and not m.venta then m = nil end -- "papeles" también es una herramienta
 		parado(p.pos + v3(0, 0, 4.4), math.pi, if m then m.color else rgb(90, 200, 170))
 		local f = cartel(p.pos + v3(0, 13.4, -2), 190)
 		local t = Ui.texto(f, "", 18, Ui.C.tinta, UDim2.fromOffset(10, 4), UDim2.new(1, -20, 1, -8), { FontFace = Ui.FUERTE, TextXAlignment = Enum.TextXAlignment.Center })
 		if m then
 			Ui.alCambiar(function(e) t.Text = if e.nivel < m.nivel then `{m.nombre}: nivel {m.nivel}` else `{m.nombre}: {m.coste}` end)
 		else
-			t.Text = if p.que == "taller" then "Taller de herramientas" elseif p.que == "bomba" then "Bomba de confeti: " .. Config.Frontera.bomba else "Papeles falsos: " .. Config.Frontera.papeles
+			t.Text = if p.que == "taller" then "Taller de herramientas" elseif p.que == "armas" then "Armería" elseif p.que == "bomba" then "Bomba de confeti: " .. Config.Frontera.bomba else "Papeles falsos: " .. Config.Frontera.papeles
 		end
+	end
+	do
+		local f = cartel(Ciudad.TUNEO + v3(0, 13, -26), 230)
+		Ui.texto(f, "Taller de tuneo: entra con el coche", 17, Ui.C.tinta, UDim2.fromOffset(10, 4), UDim2.new(1, -20, 1, -8), { FontFace = Ui.FUERTE, TextXAlignment = Enum.TextXAlignment.Center })
 	end
 	for _, g in Ciudad.GARAJES do
 		local c = Config.busca(g.id)
@@ -238,8 +244,8 @@ end
 
 -- AMBIENTE -----------------------------------------------------------------------
 local aire = crea("Atmosphere", { Density = 0.3, Offset = 0.1, Color = rgb(196, 202, 214), Decay = rgb(150, 156, 176), Glare = 0, Haze = 1.6 }, Lighting)
-local tono = crea("ColorCorrectionEffect", { Saturation = -0.1, Contrast = 0.05 }, Lighting)
-crea("BloomEffect", { Intensity = 0.35, Size = 22, Threshold = 1.6 }, Lighting)
+local tono = crea("ColorCorrectionEffect", { Saturation = -0.1, Contrast = 0.1 }, Lighting)
+crea("BloomEffect", { Intensity = 0.4, Size = 24, Threshold = 1.7 }, Lighting)
 local sat = -0.1
 
 local function particulas(pos: Vector3, n: number, vel: number, vida: number)
@@ -270,6 +276,9 @@ local function lluvia()
 end
 
 -- EFECTOS DE HABILIDADES Y HERRAMIENTAS ---------------------------------------------
+local PINTURA = { rgb(255, 90, 95), rgb(255, 205, 60), rgb(70, 190, 240), rgb(110, 214, 120), rgb(190, 110, 240) }
+local rayo = RaycastParams.new()
+rayo.FilterType = Enum.RaycastFilterType.Include
 Mundo.efectos = {
 	venta = function(b: number, j: Player, total: number)
 		particulas(Ciudad.comprador(b) + v3(0, 5, 0), 60, 26, 2)
@@ -300,6 +309,55 @@ Mundo.efectos = {
 		Ui.anima(p, 0.35, { Transparency = 1, Size = v3(0.05, 0.05, (b - a).Magnitude) })
 		Debris:AddItem(p, 0.4)
 		if toca then anillo(b - v3(0, 2.5, 0), 6, color, 0.7) end
+	end,
+	disparo = function(j: Player, ini: Vector3, fines: { Vector3 }, id: string)
+		local a = Config.busca(id)
+		local tinta = PINTURA[math.random(1, #PINTURA)]
+		local p = j.Character
+		local tool = p and p:FindFirstChild("EnMano")
+		local asa = tool and tool:FindFirstChild("Handle")
+		local boca = if asa then asa.Position + (fines[1] - asa.Position).Unit * 2.4 else ini
+		local cam = workspace.CurrentCamera.CFrame.Position
+		if (cam - boca).Magnitude > 420 then return end
+		Ui.suena("clickfast.wav", if id == "bazuca" then 0.35 elseif id == "escopeta" then 0.5 elseif id == "francotirador" then 0.45 else 0.8 + math.random() * 0.2, 0.6 * math.clamp(1 - (cam - boca).Magnitude / 260, 0.05, 1))
+		local gorda = id == "bazuca"
+		for k, fin in fines do
+			local largo = (fin - boca).Magnitude
+			local bola = crea("Part", { Shape = Enum.PartType.Ball, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Material = Enum.Material.Neon, Color = if a.perdigones > 1 then PINTURA[k % #PINTURA + 1] else tinta, Size = Vector3.one * (if gorda then 1.8 else 0.5), Position = boca }, capa)
+			local t = math.clamp(largo / 420, 0.04, 0.6)
+			Ui.anima(bola, t, { Position = fin }, Enum.EasingStyle.Linear)
+			task.delay(t, function()
+				bola:Destroy()
+				-- Mancha pegada a lo que haya tocado
+				rayo.FilterDescendantsInstances = { workspace.Ciudad }
+				local dir = (fin - boca).Unit
+				local choca = workspace:Raycast(fin - dir * 1.5, dir * 3, rayo)
+				if choca then
+					local d = if gorda then 7 else 1.6 + math.random() * 1.6
+					local m = crea("Part", { Shape = Enum.PartType.Cylinder, Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Color = bola.Color, Material = Enum.Material.SmoothPlastic, Size = v3(0.08, d, d), CFrame = CFrame.lookAt(choca.Position, choca.Position + choca.Normal) * CFrame.Angles(0, math.pi / 2, 0) }, capa)
+					Debris:AddItem(m, 9)
+				end
+				if gorda then particulas(fin, 70, 24, 1.4) elseif k == 1 then particulas(fin, 12, 10, 0.6) end
+			end)
+		end
+	end,
+	taser = function(_: Player, a: Vector3, b: Vector3, dio: boolean)
+		-- Rayo quebrado
+		local ant = a
+		for k = 1, 7 do
+			local sig = a:Lerp(b, k / 7) + (if k < 7 then v3(math.random() - 0.5, math.random() - 0.5, math.random() - 0.5) * 1.6 else Vector3.zero)
+			local p = crea("Part", { Anchored = true, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Material = Enum.Material.Neon, Color = rgb(120, 225, 255), Size = v3(0.16, 0.16, (sig - ant).Magnitude), CFrame = CFrame.lookAt((ant + sig) / 2, sig) }, capa)
+			Ui.anima(p, 0.3, { Transparency = 1 })
+			Debris:AddItem(p, 0.35)
+			ant = sig
+		end
+		Ui.suena("electronicpingshort.wav", 2.4, 0.5)
+		if dio then particulas(b, 40, 14, 0.8) end
+	end,
+	averia = function(pos: Vector3) particulas(pos, 160, 26, 2) end,
+	pinchazo = function(pos: Vector3)
+		particulas(pos, 60, 20, 1)
+		Ui.suena("electronicpingshort.wav", 0.5, 0.8)
 	end,
 	escaner = function(pos: Vector3, radio: number) anillo(pos - v3(0, 2, 0), radio, Ui.C.azul, 1.1) end,
 	tartazo = function(pos: Vector3, dir: Vector3)
@@ -397,7 +455,7 @@ function Mundo.paso(dt: number)
 	local meta = if fiesta or cam.CFrame.Position.X > Ciudad.FRONTERA.X then 0.28 else -0.12 + 0.34 * (workspace:GetAttribute("Barrio" .. math.max(1, Ciudad.barrioEn(cam.CFrame.Position))) or 0)
 	sat += (meta - sat) * math.min(1, dt * 1.5)
 	tono.Saturation = sat
-	aire.Haze = 1.9 - (sat + 0.12) * 4
+	Cielo.paso(dt, aire)
 	if fiesta then lluvia() end
 	lento += dt
 	if lento > 0.25 then

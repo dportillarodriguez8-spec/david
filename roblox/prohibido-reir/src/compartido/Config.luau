@@ -80,9 +80,50 @@ Config.Herramientas = {
 		valores = { { "alcance", "Alcance", 40, 85, " m" }, { "dura", "Frenazo", 1.6, 3.4, " s" }, { "recarga", "Recarga", 10, 5, " s" } } },
 	{ id = "escaner", bando = "policia", tecla = "Q", nombre = "Escáner", texto = "Marca a quien lleve mercancía escondida", coste = 150, factor = 1.75,
 		valores = { { "radio", "Radio", 60, 150, " m" }, { "dura", "Marca", 5, 14, " s" }, { "recarga", "Recarga", 15, 9, " s" } } },
-	{ id = "esposas", bando = "policia", nombre = "Esposas", texto = "Detienes más deprisa", coste = 200, factor = 1.7,
+	{ id = "esposas", bando = "policia", nombre = "Esposas", texto = "Con la tecla 3, junto a un sospechoso. También detienes más deprisa", coste = 200, factor = 1.7,
 		valores = { { "quita", "Detención", 0, 50, " % más rápida" } } },
+	{ id = "taser", bando = "policia", nombre = "Táser", texto = "Con la tecla 2: deja quieto a un sospechoso cercano", coste = 250, factor = 1.7,
+		valores = { { "alcance", "Alcance", 26, 44, " m" }, { "dura", "Parálisis", 1.8, 3.2, " s" }, { "recarga", "Recarga", 10, 6, " s" } } },
 }
+
+-- Armas de los dos bandos: disparan pintura. "dispersion" abre el tiro y "auto" dispara mientras mantienes pulsado.
+-- Las de Robux ("pase") hacen el mismo daño por segundo que las que se consiguen jugando, o menos.
+Config.Armas = {
+	{ id = "pistola", nombre = "Pistola", texto = "Fiable y siempre a mano", coste = 0, nivel = 1, dano = 15, cadencia = 0.3, cargador = 12, recarga = 1.4, alcance = 150, dispersion = 0.008, perdigones = 1, color = Color3.fromRGB(78, 84, 104) },
+	{ id = "subfusil", nombre = "Subfusil", texto = "Muchos tiros y poca puntería", coste = 4500, nivel = 4, dano = 7, cadencia = 0.1, cargador = 30, recarga = 2, alcance = 120, dispersion = 0.035, perdigones = 1, auto = true, color = Color3.fromRGB(46, 160, 140) },
+	{ id = "escopeta", nombre = "Escopeta", texto = "Tremenda de cerca, floja de lejos", coste = 9000, nivel = 8, dano = 9, cadencia = 0.95, cargador = 6, recarga = 2.4, alcance = 55, dispersion = 0.075, perdigones = 8, color = Color3.fromRGB(190, 108, 60) },
+	{ id = "francotirador", nombre = "Rifle de precisión", texto = "Un tiro lento que llega muy lejos", coste = 22000, nivel = 14, dano = 58, cadencia = 1.3, cargador = 5, recarga = 2.6, alcance = 380, dispersion = 0, perdigones = 1, color = Color3.fromRGB(74, 104, 70) },
+	{ id = "dobles", nombre = "Pistolas gemelas", texto = "Dos pistolas doradas a la vez", coste = 0, nivel = 1, dano = 13, cadencia = 0.19, cargador = 24, recarga = 1.8, alcance = 150, dispersion = 0.018, perdigones = 1, auto = true, color = Color3.fromRGB(255, 196, 50), pase = "dobles" },
+	{ id = "bazuca", nombre = "Bazuca de confeti", texto = "Un pegote enorme cada vez", coste = 0, nivel = 1, dano = 50, cadencia = 1.3, cargador = 4, recarga = 2.8, alcance = 170, dispersion = 0.006, perdigones = 1, color = Color3.fromRGB(255, 90, 160), pase = "bazuca" },
+}
+-- Taller de tuneo: solo cambia el aspecto. "cromo" y "neon" son packs de Robux.
+Config.Tuneo = {
+	{ id = "p_coral", parte = "pintura", nombre = "Coral", coste = 600, color = Color3.fromRGB(255, 90, 95) },
+	{ id = "p_azul", parte = "pintura", nombre = "Azul eléctrico", coste = 600, color = Color3.fromRGB(40, 110, 255) },
+	{ id = "p_lima", parte = "pintura", nombre = "Lima", coste = 600, color = Color3.fromRGB(160, 225, 60) },
+	{ id = "p_menta", parte = "pintura", nombre = "Menta", coste = 600, color = Color3.fromRGB(90, 220, 180) },
+	{ id = "p_violeta", parte = "pintura", nombre = "Violeta", coste = 600, color = Color3.fromRGB(150, 80, 240) },
+	{ id = "p_negro", parte = "pintura", nombre = "Negro mate", coste = 1500, color = Color3.fromRGB(38, 40, 48) },
+	{ id = "p_blanco", parte = "pintura", nombre = "Blanco perla", coste = 1500, color = Color3.fromRGB(246, 244, 240) },
+	{ id = "p_cromo", parte = "pintura", nombre = "Cromo", coste = 0, color = Color3.fromRGB(214, 222, 236), brillo = true, pase = "cromo" },
+	{ id = "p_oro", parte = "pintura", nombre = "Oro macizo", coste = 0, color = Color3.fromRGB(255, 200, 60), brillo = true, pase = "cromo" },
+	{ id = "l_negras", parte = "llantas", nombre = "Negras", coste = 900, color = Color3.fromRGB(46, 48, 60) },
+	{ id = "l_rojas", parte = "llantas", nombre = "Rojas", coste = 1200, color = Color3.fromRGB(235, 60, 70) },
+	{ id = "l_doradas", parte = "llantas", nombre = "Doradas", coste = 2800, color = Color3.fromRGB(255, 200, 60) },
+	{ id = "l_luz", parte = "llantas", nombre = "De luz", coste = 0, color = Color3.fromRGB(90, 240, 255), luz = true, pase = "neon" },
+	{ id = "a_sencillo", parte = "aleron", nombre = "Sencillo", coste = 1800, color = Color3.fromRGB(60, 64, 82) },
+	{ id = "a_doble", parte = "aleron", nombre = "Doble", coste = 4500, color = Color3.fromRGB(60, 64, 82) },
+	{ id = "a_alas", parte = "aleron", nombre = "Alas de dragón", coste = 0, color = Color3.fromRGB(255, 200, 60), pase = "cromo" },
+	{ id = "n_rosa", parte = "neon", nombre = "Rosa", coste = 0, color = Color3.fromRGB(255, 60, 180), pase = "neon" },
+	{ id = "n_azul", parte = "neon", nombre = "Azul", coste = 0, color = Color3.fromRGB(40, 140, 255), pase = "neon" },
+	{ id = "n_verde", parte = "neon", nombre = "Verde", coste = 0, color = Color3.fromRGB(60, 255, 130), pase = "neon" },
+	{ id = "n_naranja", parte = "neon", nombre = "Naranja", coste = 0, color = Color3.fromRGB(255, 140, 30), pase = "neon" },
+}
+Config.PartesTuneo = { { "pintura", "Pintura" }, { "llantas", "Llantas" }, { "aleron", "Alerón" }, { "neon", "Neón" } }
+
+Config.VidaCoche = 180
+Config.VidaNpc = 60
+
 -- El material cambia con el nivel, y se nota en la mano.
 Config.Materiales = {
 	{ desde = 1, nombre = "de madera", color = Color3.fromRGB(176, 124, 78) },
@@ -93,11 +134,14 @@ Config.Materiales = {
 
 -- Vehículos. La mercancía va en el maletero: los guardias no la ven si no te buscan ya.
 Config.Vehiculos = {
-	{ id = "patrulla", nombre = "Coche patrulla", bando = "policia", coste = 0, velocidad = 62, maletero = 0, color = Color3.fromRGB(44, 62, 120) },
-	{ id = "utilitario", nombre = "Utilitario", coste = 3000, velocidad = 48, maletero = 0, color = Color3.fromRGB(255, 112, 97) },
-	{ id = "furgoneta", nombre = "Furgoneta de mudanzas", coste = 9000, velocidad = 44, maletero = 6, color = Color3.fromRGB(240, 235, 220) },
-	{ id = "deportivo", nombre = "Deportivo", coste = 32000, velocidad = 78, maletero = 0, color = Color3.fromRGB(255, 190, 30) },
-	{ id = "disco", nombre = "Descapotable Disco", coste = 0, velocidad = 78, maletero = 0, color = Color3.fromRGB(170, 80, 240), pase = "disco" },
+	{ id = "patrulla", nombre = "Coche patrulla", bando = "policia", coste = 0, velocidad = 62, maletero = 0, color = Color3.fromRGB(30, 42, 78) },
+	{ id = "berlina", nombre = "Patrulla rápida", bando = "policia", coste = 18000, velocidad = 78, maletero = 0, color = Color3.fromRGB(26, 30, 40) },
+	{ id = "interceptor", nombre = "Interceptor", bando = "policia", coste = 0, velocidad = 78, maletero = 0, color = Color3.fromRGB(22, 52, 128), pase = "interceptor" },
+	{ id = "utilitario", nombre = "Utilitario", coste = 3000, velocidad = 48, maletero = 0, color = Color3.fromRGB(150, 34, 38) },
+	{ id = "furgoneta", nombre = "Furgoneta de mudanzas", coste = 9000, velocidad = 44, maletero = 6, color = Color3.fromRGB(206, 208, 204) },
+	{ id = "deportivo", nombre = "Deportivo", coste = 32000, velocidad = 78, maletero = 0, color = Color3.fromRGB(28, 62, 140) },
+	{ id = "disco", nombre = "Descapotable Disco", coste = 0, velocidad = 78, maletero = 0, color = Color3.fromRGB(104, 52, 168), pase = "disco" },
+	{ id = "monstruo", nombre = "Camión Monstruo", coste = 0, velocidad = 66, maletero = 5, color = Color3.fromRGB(48, 110, 62), pase = "monstruo" },
 }
 
 -- Frontera con El Otro Lado, donde pagan mucho más.
@@ -108,25 +152,59 @@ Config.Exclusivas = {
 	{ id = "burbujas", pase = "burbujas", tecla = "T", nombre = "Mochila de burbujas", texto = "Vuelas 3 segundos entre burbujas", recarga = 25 },
 	{ id = "tartas", pase = "tartas", tecla = "G", nombre = "Cañón de tartas", texto = "Frena y pringa la pantalla de los rivales que tengas delante", recarga = 16 },
 	{ id = "paloma", pase = "paloma", tecla = "Y", nombre = "Paloma espía", texto = "Te enseña 8 segundos dónde están los rivales cercanos", recarga = 30 },
+	{ id = "pinchos", pase = "pinchos", tecla = "H", nombre = "Tira de pinchos", texto = "La pones en el suelo y pincha las ruedas del primer rival que pase", recarga = 18 },
 }
 
 -- PACKS DE ROBUX. Créalos en create.roblox.com (tu juego > Monetización) y pega aquí cada número en "id".
 -- Mientras "id" sea 0, el pack sale como "Próximamente" y no se puede comprar.
 -- "robux" es solo el precio que te sugiero al crearlo: en el juego se enseña el precio real de Roblox.
 -- Ninguno da fichas ni tiradas de clase: Roblox trata el azar de pago aparte, con normas propias.
+-- PEGA AQUÍ LOS NÚMEROS DE TUS PACKS. Con 0 sale "Próximamente" y nadie puede comprarlo.
+Config.Ids = {
+	-- Pases (Passes)
+	inicio = 0, -- Pack de bienvenida
+	vip = 0, -- VIP Colorín
+	mochilaxxl = 0, -- Mochila XXL
+	arcoiris = 0, -- Aerotabla Arcoíris
+	burbujas = 0, -- Mochila de burbujas
+	tartas = 0, -- Cañón de tartas
+	paloma = 0, -- Paloma espía
+	disco = 0, -- Descapotable Disco
+	pinchos = 0, -- Tira de pinchos
+	neon = 0, -- Pack Neón
+	cromo = 0, -- Pack Cromo
+	monstruo = 0, -- Camión Monstruo
+	interceptor = 0, -- Interceptor
+	dobles = 0, -- Pistolas gemelas
+	bazuca = 0, -- Bazuca de confeti
+	-- Productos (Developer Products)
+	monedas1 = 0, -- Puñado de monedas
+	monedas2 = 0, -- Maletín de monedas
+	monedas3 = 0, -- Camión de monedas
+	monedas4 = 0, -- Tren de monedas
+	doble = 0, -- Doble de monedas
+}
 Config.Packs = {
-	{ clave = "inicio", tipo = "pase", id = 0, robux = 79, nombre = "Pack de inicio", texto = "3.000 monedas y el Patinete", color = Color3.fromRGB(255, 90, 95) },
-	{ clave = "vip", tipo = "pase", id = 0, robux = 299, nombre = "VIP Colorín", texto = "+20 % de monedas siempre, estela y nombre dorado", color = Color3.fromRGB(255, 180, 40) },
-	{ clave = "mochilaxxl", tipo = "pase", id = 0, robux = 149, nombre = "Mochila XXL", texto = "+4 huecos para siempre", color = Color3.fromRGB(46, 180, 165) },
-	{ clave = "arcoiris", tipo = "pase", id = 0, robux = 399, nombre = "Aerotabla Arcoíris", texto = "Desde el nivel 1 y con estela de colores", color = Color3.fromRGB(235, 80, 160) },
-	{ clave = "burbujas", tipo = "pase", id = 0, robux = 249, nombre = "Mochila de burbujas", texto = "Habilidad exclusiva: vuelas 3 segundos", color = Color3.fromRGB(80, 190, 235) },
-	{ clave = "tartas", tipo = "pase", id = 0, robux = 199, nombre = "Cañón de tartas", texto = "Herramienta exclusiva: pringa y frena a tus rivales", color = Color3.fromRGB(255, 130, 160) },
-	{ clave = "paloma", tipo = "pase", id = 0, robux = 149, nombre = "Paloma espía", texto = "Habilidad exclusiva: ves a los rivales cercanos", color = Color3.fromRGB(120, 130, 150) },
-	{ clave = "disco", tipo = "pase", id = 0, robux = 449, nombre = "Descapotable Disco", texto = "Coche exclusivo con bola de discoteca", color = Color3.fromRGB(170, 80, 240) },
-	{ clave = "monedas1", tipo = "producto", id = 0, robux = 49, nombre = "Puñado de monedas", texto = "1.000 monedas", monedas = 1000, color = Color3.fromRGB(70, 140, 255) },
-	{ clave = "monedas2", tipo = "producto", id = 0, robux = 199, nombre = "Maletín de monedas", texto = "6.000 monedas", monedas = 6000, color = Color3.fromRGB(70, 140, 255) },
-	{ clave = "monedas3", tipo = "producto", id = 0, robux = 499, nombre = "Camión de monedas", texto = "20.000 monedas", monedas = 20000, color = Color3.fromRGB(70, 140, 255) },
-	{ clave = "doble", tipo = "producto", id = 0, robux = 99, nombre = "Doble de monedas", texto = "30 minutos de juego", minutos = 30, color = Color3.fromRGB(150, 95, 240) },
+	{ clave = "inicio", tipo = "pase", id = Config.Ids.inicio, robux = 79, nombre = "Pack de bienvenida", texto = "3.000 monedas y el Patinete", vale = 4500, color = Color3.fromRGB(255, 90, 95) },
+	{ clave = "vip", tipo = "pase", id = Config.Ids.vip, robux = 299, nombre = "VIP Colorín", texto = "+20 % de monedas siempre, estela y nombre dorado", color = Color3.fromRGB(255, 180, 40) },
+	{ clave = "mochilaxxl", tipo = "pase", id = Config.Ids.mochilaxxl, robux = 149, nombre = "Mochila XXL", texto = "+4 huecos para siempre", color = Color3.fromRGB(46, 180, 165) },
+	{ clave = "arcoiris", tipo = "pase", id = Config.Ids.arcoiris, robux = 399, nombre = "Aerotabla Arcoíris", texto = "Desde el nivel 1 y con estela de colores", color = Color3.fromRGB(235, 80, 160) },
+	{ clave = "burbujas", tipo = "pase", id = Config.Ids.burbujas, robux = 249, nombre = "Mochila de burbujas", texto = "Habilidad exclusiva: vuelas 3 segundos", color = Color3.fromRGB(80, 190, 235) },
+	{ clave = "tartas", tipo = "pase", id = Config.Ids.tartas, robux = 199, nombre = "Cañón de tartas", texto = "Herramienta exclusiva: pringa y frena a tus rivales", color = Color3.fromRGB(255, 130, 160) },
+	{ clave = "paloma", tipo = "pase", id = Config.Ids.paloma, robux = 149, nombre = "Paloma espía", texto = "Habilidad exclusiva: ves a los rivales cercanos", color = Color3.fromRGB(120, 130, 150) },
+	{ clave = "disco", tipo = "pase", id = Config.Ids.disco, robux = 449, nombre = "Descapotable Disco", texto = "Coche exclusivo con bola de discoteca", color = Color3.fromRGB(170, 80, 240) },
+	{ clave = "pinchos", tipo = "pase", id = Config.Ids.pinchos, robux = 149, nombre = "Tira de pinchos", texto = "Ponla en el suelo y pincha las ruedas de tus rivales", color = Color3.fromRGB(120, 130, 150) },
+	{ clave = "neon", tipo = "pase", id = Config.Ids.neon, robux = 129, nombre = "Pack Neón", texto = "Luces bajo el coche en 4 colores y llantas de luz", color = Color3.fromRGB(255, 60, 180) },
+	{ clave = "cromo", tipo = "pase", id = Config.Ids.cromo, robux = 149, nombre = "Pack Cromo", texto = "Pintura de cromo y de oro, y alas de dragón", color = Color3.fromRGB(214, 222, 236) },
+	{ clave = "monstruo", tipo = "pase", id = Config.Ids.monstruo, robux = 299, nombre = "Camión Monstruo", texto = "Ruedas gigantes y 5 huecos de maletero", color = Color3.fromRGB(80, 210, 90) },
+	{ clave = "interceptor", tipo = "pase", id = Config.Ids.interceptor, robux = 249, nombre = "Interceptor", texto = "El deportivo de la policía", color = Color3.fromRGB(30, 90, 220) },
+	{ clave = "dobles", tipo = "pase", id = Config.Ids.dobles, robux = 199, nombre = "Pistolas gemelas", texto = "Dos pistolas doradas a la vez", color = Color3.fromRGB(255, 196, 50) },
+	{ clave = "bazuca", tipo = "pase", id = Config.Ids.bazuca, robux = 249, nombre = "Bazuca de confeti", texto = "Un pegote enorme cada vez", color = Color3.fromRGB(255, 90, 160) },
+	{ clave = "monedas1", tipo = "producto", id = Config.Ids.monedas1, robux = 49, nombre = "Puñado de monedas", texto = "1.000 monedas", monedas = 1000, color = Color3.fromRGB(70, 140, 255) },
+	{ clave = "monedas2", tipo = "producto", id = Config.Ids.monedas2, robux = 199, nombre = "Maletín de monedas", texto = "6.000 monedas", monedas = 6000, color = Color3.fromRGB(70, 140, 255) },
+	{ clave = "monedas3", tipo = "producto", id = Config.Ids.monedas3, robux = 499, nombre = "Camión de monedas", texto = "20.000 monedas", monedas = 20000, color = Color3.fromRGB(70, 140, 255) },
+	{ clave = "monedas4", tipo = "producto", id = Config.Ids.monedas4, robux = 999, nombre = "Tren de monedas", texto = "50.000 monedas", monedas = 50000, color = Color3.fromRGB(70, 140, 255) },
+	{ clave = "doble", tipo = "producto", id = Config.Ids.doble, robux = 99, nombre = "Doble de monedas", texto = "30 minutos de juego", minutos = 30, color = Color3.fromRGB(150, 95, 240) },
 }
 
 Config.Misiones = {
@@ -159,7 +237,7 @@ Config.Guardias = 9
 Config.Mulas = 5
 
 local porId: { [string]: any } = {}
-for _, lista in { Config.Calidades :: any, Config.Clases, Config.Mercancia, Config.Patines, Config.Herramientas, Config.Vehiculos, Config.Exclusivas } do
+for _, lista in { Config.Calidades :: any, Config.Clases, Config.Mercancia, Config.Patines, Config.Herramientas, Config.Vehiculos, Config.Exclusivas, Config.Armas, Config.Tuneo } do
 	for _, x in lista do
 		assert(not porId[x.id], "id repetido: " .. x.id)
 		porId[x.id] = x
@@ -217,6 +295,25 @@ end
 function Config.costeHerramienta(id: string, nivel: number): number
 	local h = porId[id]
 	return math.floor(h.coste * h.factor ^ (nivel - 1) / 10) * 10
+end
+-- Rebaja de verdad: cuánto ahorras frente a comprar las mismas monedas con el pack más pequeño.
+-- "vale" es lo que cuesta en monedas todo lo que trae el pack. Devuelve el tanto por ciento, o 0.
+function Config.rebaja(pack: any, precio: number?, precioBase: number?): number
+	local base = nil
+	for _, p in Config.Packs :: any do
+		if p.clave == "monedas1" then base = p end
+	end
+	local monedas = pack.vale or pack.monedas
+	if not monedas or pack == base then return 0 end
+	local suelto = monedas / base.monedas * (precioBase or base.robux)
+	return math.max(0, math.floor((1 - (precio or pack.robux) / suelto) * 100))
+end
+-- Cada nivel de un arma suma un 6 % de daño.
+function Config.danoArma(id: string, nivel: number): number
+	return porId[id].dano * (1 + 0.06 * (math.clamp(nivel, 1, Config.NivelMaxHerramienta) - 1))
+end
+function Config.costeArma(id: string, nivel: number): number
+	return math.floor((300 + porId[id].coste * 0.12) * 1.55 ^ (nivel - 1) / 10 + 0.5) * 10
 end
 function Config.material(nivel: number): any
 	local r = Config.Materiales[1]

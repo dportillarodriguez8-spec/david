@@ -13,11 +13,15 @@ local Paneles = require(script.Paneles)
 local Ruleta = require(script.Ruleta)
 local Mundo = require(script.Mundo)
 local Conducir = require(script.Conducir)
+local Disparo = require(script.Disparo)
+local Coches = require(script.Coches)
 local yo = Players.LocalPlayer
 local cam = workspace.CurrentCamera
 local C = Ui.C
 
-Hud.abre = function(que) Paneles.alterna(que) end
+Hud.abre = function(que)
+	if que == "robux" then Paneles.abre("tienda", "robux") else Paneles.alterna(que) end
+end
 
 -- Acciones: las mismas para tecla, mando y botón de pantalla
 local function mira(): Vector3
@@ -30,11 +34,12 @@ for t, f in {
 	R = function() Red.Pide:FireServer("herramienta", "R", mira()) end,
 	T = function() Red.Pide:FireServer("herramienta", "T", mira()) end,
 	G = function() Red.Pide:FireServer("herramienta", "G", mira()) end,
+	H = function() Red.Pide:FireServer("herramienta", "H", mira()) end,
 	Y = function() Red.Pide:FireServer("herramienta", "Y", mira()) end,
 	B = function() Red.Pide:FireServer("conducir") end,
 	V = function() Red.Pide:FireServer("montar") end,
 } do Hud.acciones[t] = f end
-local MANDO = { F = Enum.KeyCode.ButtonR2, Q = Enum.KeyCode.ButtonL1, R = Enum.KeyCode.ButtonR1, B = Enum.KeyCode.DPadUp, V = Enum.KeyCode.DPadRight, T = Enum.KeyCode.DPadLeft, G = Enum.KeyCode.DPadDown, Y = Enum.KeyCode.ButtonY }
+local MANDO = { F = Enum.KeyCode.ButtonB, Q = Enum.KeyCode.ButtonL1, R = Enum.KeyCode.ButtonR1, B = Enum.KeyCode.DPadUp, V = Enum.KeyCode.DPadRight, T = Enum.KeyCode.DPadLeft, G = Enum.KeyCode.DPadDown, Y = Enum.KeyCode.ButtonY, H = Enum.KeyCode.ButtonR3 }
 for t, f in Hud.acciones do
 	ContextActionService:BindAction("Accion" .. t, function(_, estado)
 		if estado ~= Enum.UserInputState.Begin or not Ui.estado or not Ui.estado.bando then return Enum.ContextActionResult.Pass end
@@ -96,6 +101,8 @@ local AVISOS: { [string]: (...any) -> any } = {
 	arresto = function(quien, premio) Hud.nota(`Has detenido a {quien}: +{Config.num(premio)}`, "bien") end,
 	frontera = function(bien) Hud.nota(if bien then "Ha colado. Tu barrera está subiendo: pasa rápido" else "Esos papeles son de cartón. ¡Corre!", if bien then "bien" else "mal") end,
 	fiesta = function() Hud.nota("¡La ciudad entera ha recuperado el color!", "bien") end,
+	acierto = Hud.acierto,
+	herido = Hud.herido,
 	impulso = Conducir.impulso,
 	burbujas = Conducir.vuela,
 	marca = function(j, t) Mundo.marca(j, t, C.coral) end,
@@ -119,9 +126,22 @@ Red.Aviso.OnClientEvent:Connect(function(que, ...)
 	if f then f(...) end
 end)
 
+-- La mochila de Roblox no se usa, y el chat baja a la esquina para no tapar el dinero
+task.spawn(function()
+	for _ = 1, 10 do
+		if pcall(function() game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) end) then break end
+		task.wait(1)
+	end
+end)
+local chat = game:GetService("TextChatService"):FindFirstChildOfClass("ChatWindowConfiguration")
+if chat then chat.VerticalAlignment, chat.HeightScale = Enum.VerticalAlignment.Bottom, 0.7 end
+
 Mundo.empieza()
+Coches.empieza()
 RunService.RenderStepped:Connect(function(dt)
 	Hud.paso()
+	Disparo.paso()
+	Coches.paso(dt)
 	Mundo.paso(dt)
 	local p = yo.Character
 	local r = p and p:FindFirstChild("HumanoidRootPart")

@@ -1,4 +1,4 @@
--- Piezas de interfaz: cartel oficial de papel gris con tinta, y color solo donde importa.
+-- Piezas de interfaz: paneles claros y sobrios, línea fina, y color solo donde importa.
 local TweenService = game:GetService("TweenService")
 local Compartido = game:GetService("ReplicatedStorage").Compartido
 local Config = require(Compartido.Config)
@@ -7,13 +7,13 @@ local Sombreros = require(Compartido.Sombreros)
 local Ui = {}
 local rgb = Color3.fromRGB
 Ui.C = {
-	tinta = rgb(30, 32, 48), papel = rgb(245, 242, 234), papel2 = rgb(228, 224, 214), gris = rgb(96, 98, 114), blanco = rgb(255, 255, 255),
-	coral = rgb(255, 90, 95), verde = rgb(24, 158, 104), oro = rgb(255, 196, 50), azul = rgb(48, 104, 232), noche = rgb(24, 26, 40),
+	tinta = rgb(18, 21, 28), papel = rgb(244, 246, 248), papel2 = rgb(222, 226, 232), gris = rgb(88, 96, 110), blanco = rgb(255, 255, 255),
+	coral = rgb(236, 92, 92), verde = rgb(52, 178, 124), oro = rgb(232, 184, 76), azul = rgb(74, 136, 236), noche = rgb(18, 21, 28),
 }
 local C = Ui.C
-Ui.TITULO = Font.new("rbxasset://fonts/families/FredokaOne.json")
-Ui.TEXTO = Font.new("rbxasset://fonts/families/Nunito.json", Enum.FontWeight.Bold)
-Ui.FUERTE = Font.new("rbxasset://fonts/families/Nunito.json", Enum.FontWeight.ExtraBold)
+Ui.TITULO = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+Ui.TEXTO = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Medium)
+Ui.FUERTE = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.Bold)
 
 function Ui.crea(clase: string, props: { [string]: any }, padre: Instance?): any
 	local x = Instance.new(clase)
@@ -25,10 +25,10 @@ function Ui.crea(clase: string, props: { [string]: any }, padre: Instance?): any
 end
 local crea = Ui.crea
 function Ui.redondo(x: Instance, r: number)
-	crea("UICorner", { CornerRadius = UDim.new(0, r) }, x)
+	crea("UICorner", { CornerRadius = UDim.new(0, if r >= 16 then r else r * 0.6) }, x)
 end
 function Ui.borde(x: Instance, color: Color3, g: number)
-	return crea("UIStroke", { Color = color, Thickness = g, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, x)
+	return crea("UIStroke", { Color = color, Thickness = math.max(1, g * 0.4), Transparency = 0.35, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, x)
 end
 function Ui.margen(x: Instance, h: number, v: number)
 	crea("UIPadding", { PaddingLeft = UDim.new(0, h), PaddingRight = UDim.new(0, h), PaddingTop = UDim.new(0, v), PaddingBottom = UDim.new(0, v) }, x)
@@ -111,6 +111,16 @@ function Ui.retrato(padre: Instance?, id: string, pos: UDim2, tam: UDim2, oculta
 	return v
 end
 
+-- Un coche o un arma en 3D. "pinta" recibe pon() y crea las piezas.
+function Ui.modelo(padre: Instance?, pos: UDim2, tam: UDim2, ojo: Vector3, mira: Vector3, pinta: (any) -> ()): any
+	local v = crea("ViewportFrame", { Position = pos, Size = tam, BackgroundTransparency = 1, Ambient = rgb(170, 170, 185), LightColor = rgb(255, 246, 230), LightDirection = Vector3.new(0.5, -0.8, 1) }, padre)
+	v.CurrentCamera = crea("Camera", { FieldOfView = 32, CFrame = CFrame.lookAt(ojo, mira) }, v)
+	pinta(function(cf: CFrame, t: Vector3, color: Color3, material: Enum.Material?, forma: Enum.PartType?, nombre: string?)
+		return crea("Part", { Name = nombre or "Pieza", Anchored = true, CFrame = cf, Size = t, Color = color, Shape = forma or Enum.PartType.Block, Material = material or Enum.Material.SmoothPlastic }, v)
+	end)
+	return v
+end
+
 -- Estado del jugador y avisos entre módulos
 Ui.estado = nil :: any
 local oyentes: { (any) -> () } = {}
@@ -134,7 +144,7 @@ function Ui.escala(padre: Instance, ancho: number, alto: number, min: number, ma
 	local cam = workspace.CurrentCamera
 	local function mide()
 		local v = cam.ViewportSize
-		e.Scale = math.clamp(math.min(v.X / ancho, v.Y / alto), min, max)
+		e.Scale = math.clamp(math.min(v.X / ancho, (v.Y - 58) / alto), min, max)
 	end
 	cam:GetPropertyChangedSignal("ViewportSize"):Connect(mide)
 	mide()

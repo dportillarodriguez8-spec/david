@@ -128,7 +128,7 @@ function Habilidades.usa(s: any, dir: any)
 	local c = Sesion.clase(s)
 	local r, h = Sesion.raiz(s)
 	local t = os.clock()
-	if not c or not r or not h or not s.bando or Sesion.enCarcel(s) or (s.recarga.F or 0) > t then return end
+	if not c or not r or not h or not s.bando or Sesion.enCarcel(s) or s.quieto > t or (s.recarga.F or 0) > t then return end
 	local d = if typeof(dir) == "Vector3" and dir == dir and dir.Magnitude < 10 then plano(dir) else plano(r.CFrame.LookVector)
 	local espera = c.recarga * (1 - Sesion.mod(s, "recarga"))
 	s.recarga.F = t + espera
