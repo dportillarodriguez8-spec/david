@@ -176,7 +176,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
             vec3 ti=vec3(.21,.165,.115)*ft(vQ/3.,7.);
             float s=vi.r+vi.b+vi.a+1e-4;vec3 cv=(as*vi.r+ac*vi.b+ti*vi.a)/s;
             float bord=clamp(vi.r*vi.b*4.,0.,1.);cv=mix(cv,vec3(.40,.385,.36),bord*.55);
-            cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);via=clamp(vi.r+vi.b*.7,0.,1.);
+            cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);via=clamp(max(vi.r,vi.g*.8)+vi.b*.9,0.,1.);
             float op=smoothstep(.12,.88,tot)*mix(.55,1.,cerca);col=mix(col,cv,op);rug=mix(rug,mix(.93,mix(pa.b*.8,.55,vi.g),c2),op);n=normalize(mix(n,normalize(vN)+vec3(pa.r*2.-1.,0.,pa.g*2.-1.)*.42*c2,op));}}
           // pista
           vec2 q=vP.xz-PA;float s=dot(q,PD),x=q.x*PD.y-q.y*PD.x,ax=abs(x);
@@ -200,7 +200,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
         #endif
         vec3 L=LUZD;
         float nl=max(dot(n,L),0.)*(agua<1.?sombra(vP,normalize(vN)):1.),cont=pow(clamp(n.y,0.,1.),2.);
-        vec3 tierra=col*(LUZ_CIELO*.46*(.55+.6*cont)+LUZ_SOL*3.5*nl+luzLocal(vP,n)*3.14159);
+        vec3 tierra=col*(LUZ_CIELO*.46*(.55+.6*cont)+LUZ_SOL*3.5*nl+luzLocal(vP,n)*3.14159*(1.-.5*moj));
         { // especular GGX del sol
           vec3 vv=normalize(-vFogW),hv=normalize(vv+normalize(vec3(ASTRO.x,max(ASTRO.y,.2),ASTRO.z)));float al=rug*rug,nh=max(dot(n,hv),0.),nv=max(dot(n,vv),.02),dd=nh*nh*(al*al-1.)+1.;
           float D=al*al/(3.1416*dd*dd),F=.04+.96*pow(1.-max(dot(vv,hv),0.),5.);tierra+=LUZ_SOL*3.*nl*D*F*.25/max(nv+nl-nv*nl,.08)*(1.-agua);

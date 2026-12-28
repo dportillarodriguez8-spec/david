@@ -30,7 +30,7 @@ const Atmos = {
   },
   // mezcla dos formas y escribe la tabla: brillo del cielo, tinte nocturno y velo gris de las nubes de lluvia
   escribe(A, B, k, S, ll = 0) {
-    const N = 96 * 64, D = this.dat ??= new Uint16Array(N * 4), g = S / .3, H = THREE.DataUtils.toHalfFloat, no = clamp01((.05 - S) / .045); for (let i = 0; i < N; i++) { const r = A.f[i * 3] + (B.f[i * 3] - A.f[i * 3]) * k, v = A.f[i * 3 + 1] + (B.f[i * 3 + 1] - A.f[i * 3 + 1]) * k, a = A.f[i * 3 + 2] + (B.f[i * 3 + 2] - A.f[i * 3 + 2]) * k, e = (i / 96 | 0) / 63, gr = .30 * (.72 + .5 * e) * .8; D[i * 4] = H(((r + (gr - r) * ll) * (1 - no * .55)) * g + no * .0016); D[i * 4 + 1] = H(((v + (gr * 1.06 - v) * ll) * (1 - no * .3)) * g + no * .0030); D[i * 4 + 2] = H((a + (gr * 1.07 - a) * ll) * g + no * .0068); D[i * 4 + 3] = 15360; }
+    const N = 96 * 64, D = this.dat ??= new Uint16Array(N * 4), g = S / .3, H = THREE.DataUtils.toHalfFloat, no = clamp01((.05 - S) / .045); for (let i = 0; i < N; i++) { const r = A.f[i * 3] + (B.f[i * 3] - A.f[i * 3]) * k, v = A.f[i * 3 + 1] + (B.f[i * 3 + 1] - A.f[i * 3 + 1]) * k, a = A.f[i * 3 + 2] + (B.f[i * 3 + 2] - A.f[i * 3 + 2]) * k, e = (i / 96 | 0) / 63, gr = .30 * (.72 + .5 * e) * .8; D[i * 4] = H(((r + (gr - r) * ll) * (1 - no * .86)) * g + no * .0016); D[i * 4 + 1] = H(((v + (gr * 1.06 - v) * ll) * (1 - no * .5)) * g + no * .0030); D[i * 4 + 2] = H((a + (gr * 1.07 - a) * ll) * g + no * .0068); D[i * 4 + 3] = 15360; }
     if (this.lut) { this.lut.needsUpdate = true; return; }
     const W = 96, H2 = 64, t = new THREE.DataTexture(D, W, H2, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.lut = t;
   }
