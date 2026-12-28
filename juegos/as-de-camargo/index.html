@@ -48,7 +48,7 @@ label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}in
   <div id="carga" role="status">Cargando</div>
   <details><summary>Controles y ajustes</summary>
     <dl><dt>Flechas/WASD</dt><dd>Pilotar (↓ sube el morro)</dd><dt>Mayús</dt><dd>Turbo</dd><dt>Z</dt><dd>Freno</dd><dt>Espacio</dt><dd>Cañón</dd><dt>X</dt><dd>Misil, con el blanco fijado</dd><dt>C</dt><dd>Bengalas</dd><dt>Q / E</dt><dd>Tonel, para esquivar</dd><dt>T</dt><dd>Cambiar de blanco</dd><dt>V</dt><dd>Cambiar de vista</dd><dt>P / N / M</dt><dd>Pausa, sonido, música</dd></dl>
-    <label><input type="checkbox" id="o-asistido">Pilotaje asistido (nivela solo)</label><label><input type="checkbox" id="o-invertir">Invertir arriba y abajo</label><label><input type="checkbox" id="o-musica">Música</label>
+    <label><input type="checkbox" id="o-asistido">Pilotaje asistido (nivela solo)</label><label><input type="checkbox" id="o-invertir">Invertir arriba y abajo</label><label><input type="checkbox" id="o-musica">Música</label><label><input type="checkbox" id="o-desenfoque">Desenfoque de movimiento</label>
     <label>Gráficos <select id="o-calidad"><option value="alta">Altos</option><option value="media">Ligeros</option></select></label>
   </details>
   <p class="cred">Relieve real con la altura exagerada un 35 %. Contiene datos Copernicus Sentinel modificados (2025), ESA WorldCover 2021, Mapzen Terrain Tiles y Overture Maps, © colaboradores de OpenStreetMap. No es apto para navegar.</p>
@@ -57,5 +57,5 @@ label{display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}in
 <div id="tactil" hidden><div id="palanca"><div id="pomo"></div></div><button class="f" data-b="canon">CAÑÓN</button><button class="m" data-a="misil">MISIL</button><button class="t" data-b="turbo">TURBO</button><button class="z" data-b="freno">FRENO</button><button class="c" data-a="bengala">BENGA-<br>LAS</button><button class="b" data-a="tonelD">TONEL</button></div>
 <div id="pausa" class="caja" hidden><div><h2>Pausa</h2><div class="modos"><button id="seguir">Seguir volando</button><button id="reini">Empezar de nuevo</button><button id="salir">Salir al menú</button></div></div></div>
 <div id="fin" class="caja" hidden><div><h2 id="finT"></h2><p id="finP"></p><p id="finD"></p><div class="modos"><button id="otra">Volar otra vez</button><button id="menu2">Volver al menú</button></div></div></div>
-<script src="three.min.js"></script><script src="datos.js"></script><script src="mundo.js"></script><script src="aviones.js"></script><script src="audio.js"></script><script src="hud.js"></script><script src="juego.js"></script>
+<script src="three.min.js"></script><script src="datos.js"></script><script src="atmosfera.js"></script><script src="texturas.js"></script><script src="tendidos.js"></script><script src="geometria.js"></script><script src="post.js"></script><script src="nubes.js"></script><script src="mar.js"></script><script src="mundo.js"></script><script src="aviones.js"></script><script src="particulas.js"></script><script src="audio.js"></script><script src="hud.js"></script><script src="juego.js"></script>
 </body></html>

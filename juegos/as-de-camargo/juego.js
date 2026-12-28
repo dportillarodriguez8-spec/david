@@ -2,7 +2,7 @@
 const $ = i => document.getElementById(i), V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), EJE = { x: V(1), y: V(0, 1), z: V(0, 0, 1) };
 const TACTIL = matchMedia('(pointer:coarse)').matches;
 const guarda = { leer(k, d) { try { const v = localStorage.getItem('asdecamargo.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, poner(k, v) { try { localStorage.setItem('asdecamargo.' + k, JSON.stringify(v)); } catch { } } };
-const op = Object.assign({ asistido: true, invertir: false, calidad: TACTIL ? 'media' : 'alta', musica: true }, guarda.leer('op', {}));
+const op = (o => { if (o.desenfoque === null) o.desenfoque = o.calidad === 'alta'; return o; })(Object.assign({ asistido: true, invertir: false, calidad: TACTIL ? 'media' : 'alta', musica: true, desenfoque: null }, guarda.leer('op', {})));
 
 const J = { estado: 'carga', modo: null, t: 0, puntos: 0, derribos: 0, bandidos: [], misiles: [], balas: [], bengalas: [], vista: 0, sacude: 0, lento: 1 };
 const ent = { p: 0, r: 0, g: 0, turbo: false, freno: false, canon: false }, tec = {};
@@ -41,10 +41,10 @@ function accion(a) {
 }
 
 // ---------- escena ----------
-const lienzo = $('escena'), render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
+const lienzo = $('escena'), render = new THREE.WebGLRenderer({ canvas: lienzo, antialias: false, powerPreference: 'high-performance' });
 render.toneMapping = THREE.NoToneMapping; let escala = Math.min(devicePixelRatio || 1, op.calidad === 'alta' ? 2 : 1.25);
 const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(62, 1, 2, 62000); let ANCHO = 1, ALTO = 1;
-function medir() { ANCHO = innerWidth; ALTO = innerHeight; render.setPixelRatio(escala); render.setSize(ANCHO, ALTO, false); cam.aspect = ANCHO / ALTO; cam.updateProjectionMatrix(); if (Humo.alto) Humo.alto.value = ALTO * escala * .8; HUD.medir(); }
+function medir() { ANCHO = innerWidth; ALTO = innerHeight; render.setPixelRatio(escala); render.setSize(ANCHO, ALTO, false); cam.aspect = ANCHO / ALTO; cam.updateProjectionMatrix(); Post.medir(); if (Humo.alto) Humo.alto.value = ALTO * escala * .8; HUD.medir(); }
 let aros = [], cintas = [], balasM, sombra;
 
 function guiar(e, dir, giro, dt) { // orienta una nave hacia dir alabeando en el viraje
@@ -93,7 +93,7 @@ function volar(dt) {
     if (yo.pos.y > 5200) giraM(V().crossVectors(yo.fwd, EJE.y).normalize(), -.8 * dt * Math.max(0, yo.fwd.y + .1));
     const suelo = altura(yo.pos.x, yo.pos.z), h = yo.pos.y - suelo;
     if (h < 2.4) { if (enPista(yo.pos.x, yo.pos.z) && yo.fwd.y * yo.vel > -16 && yo.up.y > .86 && yo.vel < 175) { yo.suelo = true; orientar(yo.q, V(yo.fwd.x, 0, yo.fwd.z).normalize(), 0); Audio80.golpe(); J.sacude = .5; radio('Torre', 'Toma confirmada. Frena con ' + (TACTIL ? 'FRENO' : 'Z') + '.', 4); } else morir(suelo < 1 ? 'Al agua' : 'Contra el terreno'); }
-    else if (h < 95 && yo.vel > 200 && J.modo) { J.rasante = (J.rasante || 0) + dt; J.puntos += dt * 120; if (suelo < 1 && h < 30) for (let i = 0; i < 2; i++) Humo.echar(V(yo.pos.x + azar(-6, 6), 1, yo.pos.z + azar(-6, 6)), azar(-9, 9), azar(6, 22), azar(-9, 9), .7, .6, .56, .5, 1.1, 3, 15); } else J.rasante = 0;
+    else if (h < 95 && yo.vel > 200 && J.modo) { J.rasante = (J.rasante || 0) + dt; J.puntos += dt * 120; if (suelo < 1 && h < 34) { const a = V(yo.pos.x, 1, yo.pos.z); Humo.emitir('agua', a, a.clone().addScaledVector(yo.fwd, -yo.vel * dt), 0, 12, 0, 13, 14, .8, 1); } } else J.rasante = 0;
   }
   yo.recarga += dt; if (yo.municion < 6 && yo.recarga > 9) { yo.municion++; yo.recarga = 0; } yo.recB += dt; if (yo.beng < 4 && yo.recB > 10) { yo.beng++; yo.recB = 0; }
   if (ent.canon && !yo.suelo) { yo.cad = (yo.cad || 0) - dt; while (yo.cad <= 0) { yo.cad += .055; const lado = (yo.lc = -(yo.lc || 1)) * .6; const d = yo.fwd.clone(); if (J.adel && J.adel.ang < .075) d.copy(J.adel.p).sub(yo.pos).normalize(); d.x += azar(-.003, .003); d.y += azar(-.003, .003); d.z += azar(-.003, .003); bala(yo.pos.clone().addScaledVector(yo.fwd, 9).addScaledVector(yo.der, lado), d.normalize().multiplyScalar(1250 + yo.vel), true); Audio80.canon(); J.sacude = Math.max(J.sacude, .10); } } else yo.cad = 0;
@@ -126,8 +126,8 @@ const _bm = new THREE.Matrix4(), _bq = new THREE.Quaternion(), _uno = V(1, 1, 1)
 function armas(dt) {
   let n = 0; J.balas = J.balas.filter(b => {
     b.t -= dt; if (b.t < 0) return false;
-    if (b.mia) { for (const e of J.bandidos) if (!e.muerto && toca(b.p, b.v, dt, e.pos, 13)) { danar(e, e.as ? 6 : 11); for (let i = 0; i < 4; i++) Humo.echar(e.pos, azar(-40, 40), azar(-40, 40), azar(-40, 40), 3, 1.6, .5, 0, .3, 3, 6); J.acierto = .15; return false; } } else if (!yo.muerto && toca(b.p, b.v, dt, yo.pos, 5)) { herir(5, 'Derribado a cañonazos'); return false; }
-    b.p.addScaledVector(b.v, dt); const h = altura(b.p.x, b.p.z); if (b.p.y < h) { Humo.echar(b.p, 0, 18, 0, .4, .35, .3, .6, .7, 2, 10); return false; }
+    if (b.mia) { for (const e of J.bandidos) if (!e.muerto && toca(b.p, b.v, dt, e.pos, 13)) { danar(e, e.as ? 6 : 11); Humo.emitir('chispa', e.pos, e.pos, e.fwd.x * e.vel * .6, e.fwd.y * e.vel * .6, e.fwd.z * e.vel * .6, 70, 26); J.acierto = .15; return false; } } else if (!yo.muerto && toca(b.p, b.v, dt, yo.pos, 5)) { herir(5, 'Derribado a cañonazos'); return false; }
+    b.p.addScaledVector(b.v, dt); const h = altura(b.p.x, b.p.z); if (b.p.y < h) { b.p.y = Math.max(h, 0) + .5; Humo.emitir(h < 1 ? 'agua' : 'polvo', b.p, b.p, 0, 16, 0, 9, 14, .7, 1); return false; }
     if (n < 300) { _bq.setFromUnitVectors(EJE.z, _s.copy(b.v).normalize()); _bm.compose(b.p, _bq, _uno); balasM.setMatrixAt(n++, _bm); } return true;
   }); balasM.count = n; balasM.instanceMatrix.needsUpdate = true;
   J.misiles = J.misiles.filter(m => {
@@ -135,11 +135,11 @@ function armas(dt) {
     if (m.obj && !m.obj.muerto) { const d = m.obj.pos.distanceTo(m.pos), tt = d / m.vel, q = m.obj.pos.clone().addScaledVector(m.obj.fwd, m.obj.vel * Math.min(tt, 1.6)).sub(m.pos).normalize(), an = m.fwd.angleTo(q);
       if (an > 1.75 && d > 80 && !m.mio) m.obj = null; else { let gi = m.mio ? 1.5 : 1.05; if (!m.mio && yo.tonel && d < 700) gi = .15; const e = V().crossVectors(m.fwd, q); if (e.lengthSq() > 1e-9) m.fwd.applyAxisAngle(e.normalize(), Math.min(an, gi * dt)).normalize(); }
       if (m.obj && toca(m.pos, V().copy(m.fwd).multiplyScalar(m.vel), dt, m.obj.pos, m.mio ? 18 : 10)) { Humo.explosion(m.pos, .7); if (m.mio) danar(m.obj, m.obj.as ? 50 : 100); else herir(38, 'Alcanzado por un misil'); Audio80.explosion(m.pos.distanceTo(cam.position)); m.fin = true; } } else if (m.enganado) m.fwd.y -= dt * .3;
-    const a = m.pos.clone(); m.pos.addScaledVector(m.fwd, m.vel * dt); const pasos = Math.max(1, Math.ceil(m.vel * dt / 6)); for (let i = 0; i < pasos; i++) Humo.estela(_p.lerpVectors(a, m.pos, i / pasos), m.mio ? 1 : .55);
+    const a = m.pos.clone(); m.pos.addScaledVector(m.fwd, m.vel * dt); Humo.emitir('estela', a, m.pos, 0, 0, 0, 2.5, m.vel * dt / 1.1); Humo.emitir('chispa', a, m.pos, -m.fwd.x * 60, -m.fwd.y * 60, -m.fwd.z * 60, 14, 5, .6);
     if (m.pos.y < altura(m.pos.x, m.pos.z)) { Humo.explosion(m.pos, .8); m.fin = true; } m.m.position.copy(m.pos); orientar(m.q, m.fwd, 0); m.m.quaternion.copy(m.q);
     if (m.fin || m.t < 0) { escena.remove(m.m); return false; } return true;
   });
-  J.bengalas = J.bengalas.filter(b => { b.e += dt; if (b.e < 0) { b.p.copy(yo.pos); return true; } b.t -= dt; b.v.y -= 14 * dt; b.v.multiplyScalar(Math.exp(-dt * .9)); b.p.addScaledVector(b.v, dt); Humo.echar(b.p, 0, 0, 0, 3, 1.7, .7, 0, .12, 9, 5); Humo.echar(b.p, 0, 2, 0, .6, .5, .45, .5, 1.5, 1.5, 8); return b.t > 0; });
+  J.bengalas = J.bengalas.filter(b => { b.e += dt; if (b.e < 0) { b.p.copy(yo.pos); return true; } b.t -= dt; b.v.y -= 14 * dt; b.v.multiplyScalar(Math.exp(-dt * .9)); b.p.addScaledVector(b.v, dt); Humo.emitir('bengala', b.p, b.p, b.v.x, b.v.y, b.v.z, 0, 1 / Humo.f); Humo.emitir('estela', b.p, b.p, b.v.x * .3, 2, b.v.z * .3, 3, 3, .6); Humo.emitir('chispa', b.p, b.p, b.v.x, b.v.y, b.v.z, 16, 2, .5); return b.t > 0; });
 }
 
 // ---------- enemigos ----------
@@ -148,7 +148,7 @@ function oleada(n, as) { const L = []; const f = V(yo.fwd.x, 0, yo.fwd.z).normal
 function danar(b, d) { if (b.muerto) return; b.vida -= d; if (d < 50 && b.est !== 'evade') { b.est = 'evade'; b.te = azar(2, 3.5); } if (b.vida > 0) return; b.muerto = .01; b.cae = azar(1.2, 2.6); J.derribos++; J.puntos += b.as ? 3000 : 1000; Humo.explosion(b.pos, 1.1); Audio80.explosion(b.pos.distanceTo(cam.position)); J.sacude = Math.max(J.sacude, clamp(1 - b.pos.distanceTo(yo.pos) / 900, 0, .8)); aviso(b.as ? 'As derribado +3000' : 'Derribado +1000'); if (Math.random() < .6) radio('Cabarga', ['Blanco derribado. Buen disparo.', '¡Uno menos! Se ha visto desde Muriedas.', 'Impacto confirmado.', 'Eso ha sonado en todo el valle.'][azar(4) | 0], 3); }
 function enemigos(dt) {
   J.bandidos = J.bandidos.filter(b => {
-    if (b.muerto) { b.muerto += dt; b.fwd.y = lerp(b.fwd.y, -.7, dt * .8); b.fwd.normalize(); b.pos.addScaledVector(b.fwd, b.vel * dt); b.alabeo += dt * 5; orientar(b.q, b.fwd, b.alabeo); b.o.position.copy(b.pos); b.o.quaternion.copy(b.q); for (let i = 0; i < 3; i++) { Humo.echar(b.pos, azar(-5, 5), azar(0, 8), azar(-5, 5), .06, .05, .05, .85, 3.5, 5, 30); Humo.echar(b.pos, 0, 0, 0, 2.4, .9, .2, 0, .35, 9, 5); } b.c.anadir(b.pos, 0, cam); if (b.muerto > b.cae || b.pos.y < altura(b.pos.x, b.pos.z) + 3) { Humo.explosion(b.pos, 1.6); Audio80.explosion(b.pos.distanceTo(cam.position)); escena.remove(b.o); b.c.quitar(); return false; } return true; }
+    if (b.muerto) { b.muerto += dt; b.fwd.y = lerp(b.fwd.y, -.7, dt * .8); b.fwd.normalize(); b.pos.addScaledVector(b.fwd, b.vel * dt); b.alabeo += dt * 5; orientar(b.q, b.fwd, b.alabeo); b.o.position.copy(b.pos); b.o.quaternion.copy(b.q); { const a = b.pos.clone().addScaledVector(b.fwd, -b.vel * dt); Humo.emitir('humo', a, b.pos, 0, 3, 0, 7, 12, .6); Humo.emitir('fuego', a, b.pos, b.fwd.x * b.vel * .5, b.fwd.y * b.vel * .5, b.fwd.z * b.vel * .5, 9, 14, .4); Humo.emitir('chispa', a, b.pos, 0, 0, 0, 30, 4, .7); } b.c.anadir(b.pos, 0, cam); if (b.muerto > b.cae || b.pos.y < altura(b.pos.x, b.pos.z) + 3) { Humo.explosion(b.pos, 1.6); Audio80.explosion(b.pos.distanceTo(cam.position)); escena.remove(b.o); b.c.quitar(); return false; } return true; }
     const h = V().subVectors(yo.pos, b.pos), d = h.length(); h.divideScalar(d); const cola = yo.fwd.dot(h) < -.8 && d < 1700 && b.fwd.dot(yo.fwd) > .2; b.te -= dt; b.mis -= dt; let dir, giro = b.giro, meta = 215;
     if (b.alerta && (b.alerta.fin || b.alerta.t < 0)) b.alerta = null; if (b.te < 0) { b.te = azar(3, 6); b.est = cola ? 'evade' : b.est === 'evade' || Math.random() < .75 ? 'ataque' : 'abre'; b.des.set(azar(-1, 1), azar(-.4, .6), azar(-1, 1)); } if (d < 260 && b.est === 'ataque') { b.est = 'abre'; b.te = azar(2, 4); }
     if (yo.muerto) b.est = 'abre';
@@ -157,7 +157,7 @@ function enemigos(dt) {
     dir.normalize(); const ad = Math.max(altura(b.pos.x + b.fwd.x * 500, b.pos.z + b.fwd.z * 500), altura(b.pos.x + b.fwd.x * 1000, b.pos.z + b.fwd.z * 1000), altura(b.pos.x, b.pos.z)), hs = b.pos.y - ad; if (hs < 190) { dir.y = Math.max(dir.y, clamp((190 - hs) / 130, .1, 1.1)); giro = Math.max(giro, .9); dir.normalize(); } if (b.pos.y > 2600) dir.y = Math.min(dir.y, -.2); if (Math.max(Math.abs(b.pos.x), Math.abs(b.pos.z)) > 10200) dir.set(-b.pos.x, 0, -b.pos.z).normalize();
     for (const o of J.bandidos) if (o !== b && o.pos.distanceTo(b.pos) < 160) dir.addScaledVector(V().subVectors(b.pos, o.pos).normalize(), .8).normalize();
     guiar(b, dir, giro, dt); b.vel += (meta - b.vel) * dt * .6; b.pos.addScaledVector(b.fwd, b.vel * dt); b.pos.y = Math.max(b.pos.y, altura(b.pos.x, b.pos.z) + 25); b.o.position.copy(b.pos); b.o.quaternion.copy(b.q); b.c.anadir(b.pos, .22, cam);
-    if (b.vida < 55) Humo.echar(b.pos, 0, 4, 0, .2, .18, .18, .5, 2, 3, 14); const an = b.fwd.angleTo(h);
+    if (b.vida < 55) Humo.emitir('humo', b.pos, b.pos, 0, 3, 0, 4, 2, .3); const an = b.fwd.angleTo(h);
     if (!yo.muerto && b.est === 'ataque' && !b.alerta && J.t > 4) {
       if (b.mis < 0 && d > 900 && d < 3800 && an < .32 && !misilEnemigo()) { b.mis = azar(b.as ? 7 : 11, b.as ? 12 : 19); nuevoMisil(b.pos.clone().addScaledVector(b.fwd, 12), b.fwd, b.vel, yo, false); radio('Cabarga', '¡Misil! ¡Bengalas y vira!', 2.5); }
       if (d < 950 && an < .11) { b.raf -= dt; if (b.raf < 0) { b.raf = .13; const q = V().subVectors(yo.pos.clone().addScaledVector(yo.fwd, yo.vel * d / 1450), b.pos).normalize(), e = b.as ? .011 : .017; q.add(V(azar(-e, e), azar(-e, e), azar(-e, e))).normalize(); bala(b.pos.clone().addScaledVector(b.fwd, 11), q.multiplyScalar(1250 + b.vel), false); } }
@@ -167,9 +167,9 @@ function enemigos(dt) {
 
 // ---------- aros ----------
 const RUTA = [[430500, 4809350, 190], [428491, 4808950, 170], [427034, 4806500, 170], [426400, 4804500, 210], [427852, 4802976, 170], [430058, 4805300, 150], [431693, 4806900, 130], [433400, 4805400, 120], [436920, 4803500, 130], [436900, 4808200, 110], [435000, 4810300, 110], [437300, 4812700, 90]];
-function ponerAros() { quitarAros(); const L = RUTA.map(([e, n, h]) => { const p = UTM(e, n); p.y = altura(p.x, p.z) + h; return p; }); L.forEach((p, i) => { const a = L[i - 1] || UTM(432501, 4808995).setY(p.y), b = L[i + 1] || p, f = V().subVectors(b, a).setY(0).normalize(); const o = new THREE.Mesh(new THREE.TorusGeometry(80, 3.2, 10, 56), new THREE.MeshBasicMaterial({ color: 0xff7a24, transparent: true, opacity: .4 })); o.position.copy(p); o.lookAt(p.clone().add(f)); escena.add(o); aros.push({ p, f, o }); }); J.aro = 0; }
+function ponerAros() { quitarAros(); const L = RUTA.map(([e, n, h]) => { const p = UTM(e, n); p.y = altura(p.x, p.z) + h; return p; }); L.forEach((p, i) => { const a = L[i - 1] || UTM(432501, 4808995).setY(p.y), b = L[i + 1] || p, f = V().subVectors(b, a).setY(0).normalize(); const o = new THREE.Mesh(new THREE.TorusGeometry(80, 3.2, 10, 56), new THREE.MeshBasicMaterial({ color: 0xff7a24, transparent: true, opacity: .4 })); o.position.copy(p); o.lookAt(p.clone().add(f)); escena.add(capaFX(o)); aros.push({ p, f, o }); }); J.aro = 0; }
 function quitarAros() { aros.forEach(a => escena.remove(a.o)); aros = []; }
-function mirarAros() { const a = aros[J.aro]; if (!a) return false; aros.forEach((x, i) => { x.o.visible = i >= J.aro && i < J.aro + 3; const s = i === J.aro; x.o.material.opacity = s ? 1 : .35; x.o.material.color.setRGB(s ? 3 : 1, s ? 1.25 : .4, s ? .25 : .15); x.o.rotation.z += .01; }); const s = V().subVectors(yo.pos, a.p).dot(a.f), v = yo.pos.distanceTo(a.p); if (a.s !== undefined && Math.sign(s) !== Math.sign(a.s) && v < 90) { a.o.visible = false; J.aro++; J.puntos += 200; Audio80.anillo(); aviso('Aro ' + J.aro + ' de ' + aros.length); } else if (a.s < 0 && s >= 0 && v < 700) { a.o.visible = false; J.aro++; if (J.modo === 'crono') J.crono += 5; aviso(J.modo === 'crono' ? 'Aro perdido: +5 s' : 'Aro perdido'); } a.s = s; return J.aro >= aros.length; }
+function mirarAros() { const a = aros[J.aro]; if (!a) return false; aros.forEach((x, i) => { x.o.visible = i >= J.aro && i < J.aro + 3; const s = i === J.aro; x.o.material.opacity = s ? 1 : .35; x.o.material.color.setRGB(s ? 4.5 : 1, s ? 1.6 : .4, s ? .3 : .15); x.o.rotation.z += .01; }); const s = V().subVectors(yo.pos, a.p).dot(a.f), v = yo.pos.distanceTo(a.p); if (a.s !== undefined && Math.sign(s) !== Math.sign(a.s) && v < 90) { a.o.visible = false; J.aro++; J.puntos += 200; Audio80.anillo(); aviso('Aro ' + J.aro + ' de ' + aros.length); } else if (a.s < 0 && s >= 0 && v < 700) { a.o.visible = false; J.aro++; if (J.modo === 'crono') J.crono += 5; aviso(J.modo === 'crono' ? 'Aro perdido: +5 s' : 'Aro perdido'); } a.s = s; return J.aro >= aros.length; }
 
 // ---------- misiones ----------
 const T = (t, k) => TACTIL ? t : k;
@@ -226,6 +226,7 @@ let wp = 0; const CIRC = [[430500, 4808200], [428000, 4806500], [430500, 4804800
 function prepararMenu() { const p = UTM(434600, 4808300); p.y = 380; colocar(p, V(-1, 0, .05), 170); wp = 0; yo.alabeo = 0; J.t = 0; }
 
 // ---------- bucle ----------
+const dibujar = dt => Post.pintar(escena, cam, dt, J.vista === 1 && J.estado === 'juego' || yo.muerto ? 3 : cam.position.distanceTo(yo.pos) + 12);
 let ant = 0, media = 16, cuenta = 0;
 function paso(dt) {
   J.t += dt; const jugando = J.estado === 'juego';
@@ -236,13 +237,13 @@ function paso(dt) {
   if (!yo.muerto) cintas.forEach((c, i) => c.anadir(yo.obj.puntas[i].getWorldPosition(V()), jugando ? clamp((yo.g - 3) / 4, 0, .6) : .25, cam));
   const h = agl(); sombra.visible = !yo.muerto && h < 260 && !yo.suelo || yo.suelo; if (sombra.visible) { sombra.position.set(yo.pos.x, Math.max(.3, altura(yo.pos.x, yo.pos.z)) + .5, yo.pos.z); sombra.rotation.set(0, Math.atan2(-yo.fwd.x, -yo.fwd.z), 0); sombra.children[0].material.opacity = .5 * (1 - h / 260); }
   if (jugando) { Audio80.motor(!yo.muerto, yo.vel, ent.turbo); J.dolor = Math.max(0, J.dolor - dt * 1.4); }
-  if (Mundo.porta) Mundo.porta.position.y = Math.sin(J.t * .5) * .8; Mundo.actualizar(dt, cam); Humo.subir();
+  Mundo.actualizar(dt, cam); Humo.simular(dt);
 }
 function cuadro(t) {
   requestAnimationFrame(cuadro); const real = Math.min(100, t - ant); ant = t; const dt = real / 1000; if (J.estado === 'carga') return;
   if (J.estado !== 'pausa' && J.estado !== 'fin') { const n = Math.max(1, Math.ceil(dt / .034)); for (let i = 0; i < n; i++) paso(dt / n); }
-  render.render(escena, cam); if (!$('juego').hidden) HUD.pintar(dt);
-  media = lerp(media, real, .05); if (++cuenta > 90) { cuenta = 0; const min = .6; if (media > 27 && escala > min) { escala = Math.max(min, escala * .82); medir(); } } // resolución adaptable
+  dibujar(J.estado === 'pausa' || J.estado === 'fin' ? 0 : dt); if (!$('juego').hidden) HUD.pintar(dt);
+  media = lerp(media, real, .05); if (++cuenta > 90) { cuenta = 0; const min = .6; if (media > 27 && escala > min) { escala = Math.max(min, escala * .82); medir(); } else if (media > 30 && Post.alta && Post.fn < 4) { Post.fn = 4; medir(); } } // resolución adaptable
 }
 
 // ---------- arranque ----------
@@ -251,15 +252,15 @@ async function arrancar() {
   const est = t => { $('carga').textContent = t; }; est('Cargando el satélite');
   const [sat, mas] = await Promise.all([cargarTex('satelite.jpg'), cargarTex('mascara.png')]); sat.colorSpace = THREE.SRGBColorSpace; for (const t of [sat, mas]) { t.flipY = false; t.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy()); }
   est('Levantando 40.691 edificios'); await new Promise(r => setTimeout(r, 40));
-  Mundo.crear(escena, { sat, mas }, op.calidad, render); Humo.crear(escena); yo.obj = crearCaza(); escena.add(yo.obj); cintas = [new Cinta(escena), new Cinta(escena)];
-  balasM = new THREE.InstancedMesh(new THREE.BoxGeometry(.28, .28, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.6, .8), fog: false }), 300); balasM.frustumCulled = false; balasM.count = 0; escena.add(balasM);
+  Mundo.crear(escena, { sat, mas }, op.calidad, render); Post.crear(render, op.calidad); Humo.crear(escena, render, op.calidad); yo.obj = crearCaza(); escena.add(yo.obj); cintas = [new Cinta(escena), new Cinta(escena)];
+  balasM = new THREE.InstancedMesh(new THREE.BoxGeometry(.28, .28, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 4.4, 1.3), fog: false }), 300); balasM.frustumCulled = false; balasM.count = 0; escena.add(capaFX(balasM));
   sombra = new THREE.Group(); const so = new THREE.Mesh(new THREE.PlaneGeometry(17, 21), new THREE.MeshBasicMaterial({ map: texSuave(), color: 0, transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 })); so.rotation.x = -Math.PI / 2; sombra.add(so); escena.add(sombra);
   prepararMenu(); records(); medir(); addEventListener('resize', medir); J.estado = 'menu'; $('carga').hidden = true; document.querySelectorAll('[data-modo]').forEach(b => { b.disabled = false; });
 }
 document.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { b.blur(); empezar(b.dataset.modo); }));
 $('seguir').onclick = () => { Audio80.iniciar(); pausar(false); }; $('reini').onclick = $('otra').onclick = () => empezar(J.modo); $('salir').onclick = $('menu2').onclick = alMenu; $('bpausa').onclick = () => pausar(true);
-for (const k of ['asistido', 'invertir', 'musica']) { const c = $('o-' + k); c.checked = op[k]; c.onchange = () => { op[k] = c.checked; guarda.poner('op', op); if (k === 'musica') Audio80.ponMusica(op.musica); }; }
-$('o-calidad').value = op.calidad; $('o-calidad').onchange = e => { op.calidad = e.target.value; guarda.poner('op', op); location.reload(); };
+for (const k of ['asistido', 'invertir', 'musica', 'desenfoque']) { const c = $('o-' + k); c.checked = op[k]; c.onchange = () => { op[k] = c.checked; guarda.poner('op', op); if (k === 'musica') Audio80.ponMusica(op.musica); if (k === 'desenfoque') Post.medir(); }; }
+$('o-calidad').value = op.calidad; $('o-calidad').onchange = e => { op.calidad = e.target.value; op.desenfoque = op.calidad === 'alta'; guarda.poner('op', op); location.reload(); };
 { // táctil
   const z = $('palanca'), pomo = $('pomo'); const mover = e => { const r = z.getBoundingClientRect(), R = r.width * .36; let x = (e.clientX - r.left - r.width / 2) / R, y = (e.clientY - r.top - r.height / 2) / R; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } pal.x = x * Math.abs(x) ** .4; pal.y = y * Math.abs(y) ** .4; pomo.style.transform = `translate(${x * R}px,${y * R}px)`; };
   z.addEventListener('pointerdown', e => { pal.id = e.pointerId; z.setPointerCapture(e.pointerId); mover(e); }); z.addEventListener('pointermove', e => { if (e.pointerId === pal.id) mover(e); }); const sol = e => { if (e.pointerId === pal.id) { pal.id = null; pal.x = pal.y = 0; pomo.style.transform = ''; } }; z.addEventListener('pointerup', sol); z.addEventListener('pointercancel', sol);
