@@ -27,10 +27,10 @@ const Sombras = {
 };
 const GL_SOMBRA = `
 uniform highp sampler2DShadow sm0,sm1;uniform mat4 sM0,sM1;uniform vec2 sF;
-float pcf(highp sampler2DShadow s,vec3 p,float e,float r){vec2 a=vec2(cos(r),sin(r))*e,b=vec2(-a.y,a.x);return (texture(s,vec3(p.xy+a,p.z))+texture(s,vec3(p.xy-a,p.z))+texture(s,vec3(p.xy+b,p.z))+texture(s,vec3(p.xy-b,p.z)))*.25;}
+float pcf(highp sampler2DShadow s,vec3 p,float e){float r=0.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o=vec2(i,j);r+=texture(s,vec3(p.xy+o*e,p.z))*(2.-abs(o.x))*(2.-abs(o.y));}return r/16.;}
 float sombra(vec3 w,vec3 n){
-  float r=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),s=1.;
-  vec3 q=(sM1*vec4(w+n*2.2,1.)).xyz;float k=sF.y*smoothstep(.5,.40,max(abs(q.x-.5),abs(q.y-.5)));if(k>0.)s=mix(1.,pcf(sm1,vec3(q.xy,q.z-.0004),1./2048.,r),k);
-  q=(sM0*vec4(w+n*.45,1.)).xyz;k=sF.x*smoothstep(.5,.44,max(abs(q.x-.5),abs(q.y-.5)));if(k>0.)s=mix(s,pcf(sm0,vec3(q.xy,q.z-.00008),1.1/2048.,r),k);
+  float s=1.;
+  vec3 q=(sM1*vec4(w+n*2.2,1.)).xyz;float k=sF.y*smoothstep(.5,.40,max(abs(q.x-.5),abs(q.y-.5)));if(k>0.)s=mix(1.,pcf(sm1,vec3(q.xy,q.z-.0004),1./2048.),k);
+  q=(sM0*vec4(w+n*.45,1.)).xyz;k=sF.x*smoothstep(.5,.44,max(abs(q.x-.5),abs(q.y-.5)));if(k>0.)s=mix(s,pcf(sm0,vec3(q.xy,q.z-.00008),1.2/2048.),k);
   return s;
 }`;

@@ -250,7 +250,7 @@ function cuadro(t) {
 function cargarTex(u) { return new Promise((ok, mal) => new THREE.TextureLoader().load(u, ok, undefined, () => mal(new Error('No se pudo cargar ' + u)))); }
 async function arrancar() {
   const est = t => { $('carga').textContent = t; }; est('Cargando el satélite');
-  const [sat, mas] = await Promise.all([cargarTex('satelite.jpg'), cargarTex('mascara.png')]); sat.colorSpace = THREE.SRGBColorSpace; for (const t of [sat, mas]) { t.flipY = false; t.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy()); }
+  const [sat, mas, mat, rel, hoj] = await Promise.all(['satelite.jpg', 'mascara.png', 'materiales.jpg', 'relieves.jpg', 'hojas.png'].map(cargarTex)); est('Preparando materiales'); await new Promise(r => setTimeout(r, 20)); PBR.cargar(mat.image, rel.image, hoj, op.calidad === 'alta'); sat.colorSpace = THREE.SRGBColorSpace; for (const t of [sat, mas]) { t.flipY = false; t.anisotropy = Math.min(8, render.capabilities.getMaxAnisotropy()); }
   est('Levantando 40.691 edificios'); await new Promise(r => setTimeout(r, 40));
   Mundo.crear(escena, { sat, mas }, op.calidad, render); Post.crear(render, op.calidad); Humo.crear(escena, render, op.calidad); yo.obj = crearCaza(); escena.add(yo.obj); cintas = [new Cinta(escena), new Cinta(escena)];
   balasM = new THREE.InstancedMesh(new THREE.BoxGeometry(.28, .28, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(9, 4.4, 1.3), fog: false }), 300); balasM.frustumCulled = false; balasM.count = 0; escena.add(capaFX(balasM));

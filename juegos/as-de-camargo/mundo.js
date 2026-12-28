@@ -94,12 +94,12 @@ Mundo.crear = function (escena, tex, calidad, render) {
   Vias.crear(escena, render, calidad);
   // ---- terreno ----
   const matT = ext => new THREE.ShaderMaterial({
-    uniforms: { sat: { value: tex.sat }, mas: { value: tex.mas }, t: T, lutCielo: lutU, pbr: { value: PBR.tex }, ...Vias.uni, dens: { value: this.densidad() } },
+    uniforms: { sat: { value: tex.sat }, mas: { value: tex.mas }, t: T, lutCielo: lutU, pbr: { value: PBR.tex }, foto: { value: PBR.foto }, ...Vias.uni, dens: { value: this.densidad() } },
     defines: ext ? { EXT: 1 } : {},
     vertexShader: `varying vec3 vP,vN,vFogW;void main(){vP=position;vN=normal;vec3 w=position;if(w.y<.3)w.y-=6.; // el fondo queda bajo las olas
       vec4 mvPosition=viewMatrix*vec4(w,1.);vFogW=w-cameraPosition;gl_Position=projectionMatrix*mvPosition;}`,
-    fragmentShader: GL_CIELO + GL_RUIDO + GL_AGUA + GL_VIAS + GL_SOMBRA + 'uniform sampler2D dens;' + `
-      uniform sampler2D sat,mas;uniform highp sampler2DArray pbr;uniform float t;varying vec3 vP,vN,vFogW;
+    fragmentShader: GL_CIELO + GL_RUIDO + GL_AGUA + GL_VIAS + GL_SOMBRA + GL_FOTO + 'uniform sampler2D dens;' + `
+      uniform sampler2D sat,mas;uniform float t;varying vec3 vP,vN,vFogW;
       const vec2 PA=vec2(${PISTA.a.x},${PISTA.a.z}),PD=vec2(${PISTA.dir.x},${PISTA.dir.z});const float PL=${PISTA.largo.toFixed(1)};
       float caja(float v,float a,float b){return step(a,v)*step(v,b);}
       void main(){
@@ -120,32 +120,34 @@ Mundo.crear = function (escena, tex, calidad, render) {
           vec3 mar=mix(vec3(.010,.040,.065),col*.55,.65);
           // material según el satélite, la pendiente y la zona urbana
           float verde=smoothstep(.0,.035,col.g-max(col.r,col.b)*1.02),roca=smoothstep(.86,.74,n.y),urb=m.b*(1.-verde);
-          vec4 a1=texture(pbr,vec3(vP.xz/7.,7.)),a2=texture(pbr,vec3(vP.zx/7.,5.)),a3=texture(pbr,vec3(vP.xz/6.,4.)),a4=texture(pbr,vec3(vP.xz/26.,6.)),lej=texture(pbr,vec3(vP.zx/83.,5.));
+          vec4 a1=texture(pbr,vec3(vP.xz/4.5,7.)),a2=texture(pbr,vec3(vP.zx/2.6,5.)),a3=texture(pbr,vec3(vP.xz/4.,7.)),a4=texture(pbr,vec3(vP.xz/13.,6.)),lej=texture(pbr,vec3(vP.zx/83.,5.));
           vec4 pb=mix(mix(mix(a1,a2,verde),a3,urb),a4,roca);float c2=1.-smoothstep(150.,1400.,dist);
-          col*=mix(1.,pb.a*2.,.85*c2)*mix(1.,.45+lej.a*1.1,cerca*(1.-urb*.7));rug=mix(.92,pb.b,c2);
-          vec2 pn=(pb.rg*2.-1.)*c2+(lej.rg*2.-1.)*.6*cerca*(1.-urb);n=normalize(n+vec3(pn.x,0.,pn.y)*.55*(1.-agua));
+          col*=mix(1.,.45+lej.a*1.1,cerca*(1.-urb*.7));rug=mix(.92,pb.b,c2);
+          vec2 pn=(pb.rg*2.-1.)*c2+(lej.rg*2.-1.)*.6*cerca*(1.-urb);n=normalize(n+vec3(pn.x,0.,pn.y)*mix(.55,.28,verde)*(1.-agua));
           col=mix(col,dot(col,vec3(.3,.55,.15))*vec3(.84,1.08,.46),verde*.6);
           // prados del norte: la imagen es de julio y sale más seca de lo que se ve desde el aire
           {float lu=dot(col,vec3(.3,.55,.15));col=mix(col,min(lu,.19)*vec3(.74,1.12,.40)*(.82+.5*ruido(vP.xz*.012)),.74*(1.-m.b*.6)*(1.-verde)*(.35+.65*smoothstep(.5,.3,lu))*smoothstep(1.,4.,vP.y)*(1.-roca));}
+          // detalle fotográfico: hierba, tierra o roca, con dos escalas para que no se note la repetición
+          {float hv=clamp(smoothstep(.0,.05,col.g-max(col.r,col.b)*1.01),0.,1.);vec3 dt=mix(mix(ft(vP.xz/4.5,7.),mix(ft(vP.zx/2.6,5.),ft(vP.xz*mat2(.8,-.6,.6,.8)/3.9,5.),smoothstep(.35,.65,ruido(vP.xz*.11))),hv),ft(vP.xz/13.,6.),roca);col*=mix(vec3(1.),dt,mix(.95,.6,hv)*(1.-smoothstep(250.,1700.,dist)));}
           col*=mix(1.,.72,m.g*cerca);
           // suelo de los núcleos: plazas y patios pavimentados en el casco, jardines entre las casas
           {float den=texture2D(dens,(vP.xz+10240.)/20480.).r,pav=m.b*smoothstep(.10,.26,den),jar=m.b*(1.-pav)*(1.-verde);
             float r1=ruido(vP.xz*.035),r2=ruido(vP.xz*.6);col=mix(col,mix(vec3(.050,.082,.026),vec3(.105,.125,.045),r1)*(.75+.5*r2),jar*.72*smoothstep(.02,.07,den));
-            vec2 lo=abs(fract(vP.xz/1.2)-.5);float ju=smoothstep(.46,.49,max(lo.x,lo.y))*(1.-smoothstep(40.,200.,dist));col=mix(col,mix(vec3(.205,.20,.19),vec3(.13,.128,.127),smoothstep(.42,.6,r1))*(.8+.35*r2)*(1.-.3*ju),pav*.9);}
+            col=mix(col,mix(vec3(.215,.21,.20)*ft(vP.xz/4.8,11.),vec3(.115,.113,.112)*ft(vP.xz/3.,4.),smoothstep(.46,.52,r1))*(.86+.24*r2),pav*.94);}
           // calles, aceras, caminos y vías de tren
           {vec4 vi=vias(vP.xz);float tot=max(vi.r,max(vi.b,vi.a));if(tot>.004){
-            vec4 pa=mix(vec4(.5,.5,.85,.5),texture(pbr,vec3(vP.xz/3.4,4.)),c2);float par=ruido(vP.xz*.09)*.35+ruido(vP.xz*.55)*.15;
-            vec3 as=vec3(.082,.080,.084)*(.72+par)*(pa.a*1.5+.25);
-            vec2 lo=abs(fract(vP.xz/.62)-.5);float ju=smoothstep(.44,.49,max(lo.x,lo.y))*(1.-smoothstep(40.,160.,dist));vec3 ac=vec3(.27,.255,.235)*(.8+par)*(pa.a+.5)*(1.-.35*ju);
-            vec3 ti=vec3(.20,.165,.12)*(a1.a+.5);
+            vec4 pa=mix(vec4(.5,.5,.85,.5),texture(pbr,vec3(vP.xz/2.3,4.)),c2);float par=ruido(vP.xz*.09)*.35+ruido(vP.xz*.55)*.15;
+            vec3 as=vec3(.071,.073,.079)*(.74+par)*ft(vP.xz/2.3,4.)*(.7+.6*texture(pbr,vec3(vP.zx/17.,10.)).a);
+            vec3 ac=vec3(.27,.258,.24)*(.80+par)*ft(vP.xz/2.4,11.);pa=mix(pa,texture(pbr,vec3(vP.xz/2.4,11.)),clamp(vi.b,0.,1.)*c2);
+            vec3 ti=vec3(.21,.165,.115)*ft(vP.xz/3.,7.);
             float s=vi.r+vi.b+vi.a+1e-4;vec3 cv=(as*vi.r+ac*vi.b+ti*vi.a)/s;
             float bord=clamp(vi.r*vi.b*4.,0.,1.);cv=mix(cv,vec3(.40,.385,.36),bord*.55);
             cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);
-            float op=smoothstep(.05,.75,tot)*mix(.55,1.,cerca);col=mix(col,cv,op);rug=mix(rug,mix(.93,mix(pa.b*.8,.55,vi.g),c2),op);n=normalize(mix(n,normalize(vN)+vec3(pa.r*2.-1.,0.,pa.g*2.-1.)*.22*c2,op));}}
+            float op=smoothstep(.12,.88,tot)*mix(.55,1.,cerca);col=mix(col,cv,op);rug=mix(rug,mix(.93,mix(pa.b*.8,.55,vi.g),c2),op);n=normalize(mix(n,normalize(vN)+vec3(pa.r*2.-1.,0.,pa.g*2.-1.)*.42*c2,op));}}
           // pista
           vec2 q=vP.xz-PA;float s=dot(q,PD),x=q.x*PD.y-q.y*PD.x,ax=abs(x);
           if(ax<34.&&s>-70.&&s<PL+70.){
-            vec4 pa=texture(pbr,vec3(vP.xz/5.,4.));vec3 as=vec3(.075,.075,.082)*(.75+.35*ruido(vP.xz*vec2(.6,.6)))*mix(1.,pa.a*2.,c2);
+            vec4 pa=texture(pbr,vec3(vP.xz/2.6,4.));vec3 as=vec3(.078,.078,.084)*(.75+.35*ruido(vP.xz*vec2(.6,.6)))*ft(vP.xz/2.6,4.);
             float bor=smoothstep(23.6,23.,ax)*step(-60.,s)*step(s,PL+60.);rug=mix(rug,pa.b*.62,bor);n=normalize(mix(n,vec3((pa.r*2.-1.)*.35*c2,1.,(pa.g*2.-1.)*.35*c2),bor));float gr=smoothstep(12.,0.,ax)*smoothstep(500.,120.,min(s,PL-s));as*=1.-.45*gr;
             float e=min(s,PL-s),k=0.;
             k=max(k,caja(ax,0.,.6)*step(.45,fract(s/50.))*step(110.,e));
