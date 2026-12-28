@@ -23,7 +23,7 @@ const PBR = { AVION: 0, REVOCO: 1, TEJA: 2, CHAPA: 3, HORMIGON: 4, HIERBA: 5, RO
   },
   // pintura del avión: proyección lateral y cenital mezcladas en espacio de objeto
   avion(m, metal = .15) {
-    m.onBeforeCompile = s => { s.uniforms.pbr = { value: this.tex };
+    m.onBeforeCompile = s => { Object.assign(s.uniforms, Sombras.uni); s.uniforms.pbr = { value: this.tex };
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb,vOn;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOb=position;vOn=normal;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb,vOn;uniform highp sampler2DArray pbr;uniform mat3 normalMatrix;')
         .replace('#include <color_fragment>', `#include <color_fragment>
@@ -34,26 +34,53 @@ const PBR = { AVION: 0, REVOCO: 1, TEJA: 2, CHAPA: 3, HORMIGON: 4, HIERBA: 5, RO
         .replace('#include <normal_fragment_maps>', `{vec2 a=(pc.rg*2.-1.)*(1.-wp),b=(pl.rg*2.-1.)*wp;normal=normalize(normal+normalMatrix*vec3(a.y,b.y,a.x+b.x)*.45);}`); };
     m.customProgramCacheKey = () => 'avion' + metal; return m;
   },
-  edificio(m) {
-    m.onBeforeCompile = s => { s.uniforms.pbr = { value: this.tex };
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ,vM;varying float vS,vW,vC;')
-        .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vec3 es=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vQ=position*es;vM=normal;vS=instanceMatrix[3].x;
-        vW=step(.8,color.r);vC=vW>.5?1.:(color.r>.45&&color.g<.3)?2.:color.r>.6?3.:4.;`);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ,vM;varying float vS,vW,vC;uniform highp sampler2DArray pbr;' + GL_RUIDO)
+  // follaje: borde de hojas recortado con ruido, volumen redondeado y luz a través de la copa
+  arbol(m) {
+    m.onBeforeCompile = s => { Object.assign(s.uniforms, Sombras.uni);
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vT;varying float vF;').replace('#include <beginnormal_vertex>', 'vF=step(color.r,1.05);vec3 objectNormal=mix(normal,normalize(normal*.55+normalize(vec3(position.x,(position.y-1.3)*.55+.25,position.z))),vF);')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvT=position*length(instanceMatrix[1].xyz)+instanceMatrix[3].xyz*.37;');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vT;varying float vF;' + GL_RUIDO)
         .replace('#include <color_fragment>', `#include <color_fragment>
-        float d0=length(vFogW),capa=floor(vC+.5);bool pared=abs(vM.y)<.05;
+        float dA=length(vFogW),cA=1.-smoothstep(250.,900.,dA);vec3 z0=vT;float hj=(ruido(z0.xy*2.1+z0.z)+ruido(z0.zy*2.1+z0.x+7.))*.5,hf=(ruido(z0.xy*6.3+z0.z*2.)+ruido(z0.zy*6.3+z0.x*2.))*.5,gA=mix(hj,hf,.55);
+        if(vF>.5){float v=abs(dot(normalize(vNormal),normalize(vViewPosition)));if(cA>0.&&gA<(.60-v*.75)*cA+.02)discard;diffuseColor.rgb*=mix(1.,.35+1.5*gA*gA+.35*gA,max(cA,.25))*1.12;}`)
+        .replace('#include <normal_fragment_maps>', 'if(vF>.5)normal=normalize(normal+(vec3(hf,hj,gA)-.5)*1.3*cA);')
+        .replace('#include <emissivemap_fragment>', '{vec3 rA=normalize(vFogW);totalEmissiveRadiance+=vF*diffuseColor.rgb*LUZ_SOL*.9*pow(max(dot(rA,SOL),0.),4.)*gA;}'); };
+    m.customProgramCacheKey = () => 'arbol'; return m;
+  },
+  edificio(m) {
+    m.onBeforeCompile = s => { Object.assign(s.uniforms, Sombras.uni); s.uniforms.pbr = { value: this.tex };
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ,vM;flat varying float vS,vA;varying float vW,vC;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec3 es=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vQ=position*es;vM=normal;vS=instanceMatrix[3].x;vA=es.y;
+        vW=step(.8,color.r);vC=vW>.5?1.:(color.r>.45&&color.g<.3)?2.:color.r>.6?3.:4.;`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ,vM;flat varying float vS,vA;varying float vW,vC;uniform highp sampler2DArray pbr;' + GL_RUIDO)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        float tienda=0.,d0=length(vFogW),capa=floor(vC+.5);if(capa>2.5&&capa<3.5&&vA>12.)capa=4.;bool pared=abs(vM.y)<.05;
         vec2 uq=pared?(abs(vM.x)>.5?vQ.zy:vQ.xy):(abs(vM.x)>abs(vM.z)?vQ.zx:vQ.xz);float esc=capa<1.5?5.:capa<2.5?3.6:capa<3.5?6.:4.;
         vec4 pb=texture(pbr,vec3(uq/esc,capa));diffuseColor.rgb*=mix(1.,pb.a*2.,.9);
         float vid=0.;vec2 cv=vec2(0.);if(vW>.5&&pared&&vQ.y>.4&&d0<3500.){vec2 q=uq/vec2(3.2,3.1),f=fract(q);cv=floor(q);
-          vid=step(.28,f.x)*step(f.x,.72)*step(.3,f.y)*step(f.y,.78)*(1.-smoothstep(1500.,3500.,d0));
+          vec2 aa=fwidth(q)*.6+.004,w0=smoothstep(vec2(.28,.3)-aa,vec2(.28,.3)+aa,f)*(1.-smoothstep(vec2(.72,.78)-aa,vec2(.72,.78)+aa,f));vid=mix(w0.x*w0.y,.2,smoothstep(.35,.9,max(aa.x,aa.y)))*(1.-smoothstep(1500.,3500.,d0));
           float mar=step(.25,f.x)*step(f.x,.75)*step(.26,f.y)*step(f.y,.81)-step(.28,f.x)*step(f.x,.72)*step(.3,f.y)*step(f.y,.78);
-          diffuseColor.rgb*=1.+.25*mar*(1.-smoothstep(300.,900.,d0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.035,.045,.055),vid);}`)
-        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(pb.b,.10,vid);')
-        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(capa>2.5&&capa<3.5?.45:0.,.35,vid);')
+          diffuseColor.rgb*=1.+.25*mar*(1.-smoothstep(300.,900.,d0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.34,.40),vid);
+          float cer=1.-smoothstep(500.,1400.,d0),h1=h21(cv*1.7+floor(vS)),h2=h21(cv*2.3+floor(vS)+9.);
+          // persianas a distinta altura, cajón en sombra y alféizar
+          float per=vid*step(.42,h2)*step(.78-.48*h1*h1,f.y);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.62,.58,.50),vec3(.30,.17,.09),step(.8,fract(vS*.37)))*(.82+.18*step(.35,fract(f.y*19.))),per*cer);vid*=1.-per*cer;
+          vid*=1.-.75*cer*max(smoothstep(.02,.008,abs(f.x-.5)),0.);
+          diffuseColor.rgb*=1.-.45*cer*smoothstep(.71,.77,f.y)*step(.28,f.x)*step(f.x,.72)*step(f.y,.80);
+          diffuseColor.rgb*=1.+.35*cer*step(.25,f.x)*step(f.x,.75)*step(.255,f.y)*step(f.y,.295);
+          if(vA>13.){diffuseColor.rgb*=1.-.22*cer*smoothstep(.035,.015,abs(f.y-.02)); // canto de forjado
+            // bajos comerciales con escaparate y toldo
+            float b=step(vQ.y,4.);vec2 l=vec2(fract(uq.x/6.4),vQ.y);float tx=floor(uq.x/6.4),esc2=b*step(.06,l.x)*step(l.x,.94)*step(.9,l.y)*step(l.y,3.2),tol=b*step(3.2,l.y)*step(l.y,3.75)*step(.04,l.x)*step(l.x,.96);
+            float g=h21(vec2(tx,floor(vS)));vid=mix(vid,0.,b);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.33,.30),b*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.12,.14),esc2);
+            diffuseColor.rgb=mix(diffuseColor.rgb,g<.25?vec3(.30,.05,.04):g<.5?vec3(.05,.16,.10):g<.75?vec3(.06,.11,.24):vec3(.55,.50,.42),tol);tienda=esc2*step(.35,g)*(.4+1.2*ruido(uq*vec2(1.7,2.4)+vS))*(1.-smoothstep(900.,2500.,d0));}
+          // chorretones bajo las ventanas y humedad en el zócalo
+          diffuseColor.rgb*=1.-.16*cer*ruido(vec2(uq.x*2.4,vQ.y*.22+vS))*(1.-vid);diffuseColor.rgb*=mix(.66,1.,smoothstep(0.,2.6,vQ.y+ruido(uq*.8)*.9));}
+          if(capa>1.5&&capa<2.5)diffuseColor.rgb*=.72+.5*ruido(uq*.35+vS)+.18*(h21(floor(uq*vec2(3.3,2.2)))-.5);`)
+        .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(pb.b,.16,vid);')
+        .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=mix(capa>2.5&&capa<3.5?.45:0.,.92,vid);')
         .replace('#include <normal_fragment_maps>', `{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(uq),s1=dFdy(uq);vec3 a=cross(q1,normal),b=cross(normal,q0);
           vec3 tt=a*s0.x+b*s1.x,bb=a*s0.y+b*s1.y;float dt=max(dot(tt,tt),dot(bb,bb));if(dt>0.){vec2 pn=(pb.rg*2.-1.)*(1.-vid)*(1.-smoothstep(300.,1200.,d0));normal=normalize(normal-(tt*pn.x+bb*pn.y)*inversesqrt(dt));}}`)
-        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(2.7,1.15,.32)*vid*step(.80,h21(cv+floor(vS)));'); };
+        .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=vec3(2.7,1.15,.32)*(vid*step(.87,h21(cv+floor(vS)))*(.35+.65*h21(cv*3.1+floor(vS))))+vec3(.40,.27,.15)*tienda;'); };
     m.customProgramCacheKey = () => 'edificio'; return m;
   }
 };

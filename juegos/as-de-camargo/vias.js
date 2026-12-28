@@ -1,0 +1,112 @@
+'use strict';
+// Red viaria real. Se decodifica como grafo (nodos y aristas, listo para tráfico), se dibuja en tres
+// mapas cenitales que siguen a la cámara y el terreno los usa para asfaltar, enlosar y pintar.
+// Arista en CALLES.red: tipo u8, marcas u8, ancho u8 (dm), segmentos u8, nombre u16, puntos u16 (x,z en 0,32 m)
+const VIA = { AUTOPISTA: 0, TRONCAL: 1, ENLACE: 2, PRIMARIA: 3, SECUNDARIA: 4, TERCIARIA: 5, RESIDENCIAL: 6, CONVIVENCIA: 7, LOCAL: 8, SERVICIO: 9, PEATONAL: 10, SENDA: 11, PISTA: 12, FERROCARRIL: 13, CEBRA: 14, BICI: 15 };
+const MARCA = { IDA: 1, VUELTA: 2, PUENTE: 4, URBANA: 8, DETALLE: 16, TIERRA: 32 };
+const Vias = {
+  aristas: [], nodos: new Map(), rejilla: new Map(),
+  leer() {
+    const d = new DataView(bytes(CALLES.red)); let o = 0; const clave = (x, z) => Math.round(x * 3.125) * 100003 + Math.round(z * 3.125);
+    while (o < d.byteLength) {
+      const t = d.getUint8(o), f = d.getUint8(o + 1), w = d.getUint8(o + 2) / 10, n = d.getUint8(o + 3) + 1, nom = d.getUint16(o + 4, true), p = new Float32Array(n * 2), s = new Float32Array(n); o += 6;
+      for (let i = 0; i < n; i++, o += 4) { p[i * 2] = d.getUint16(o, true) / 3.125 - MITAD; p[i * 2 + 1] = d.getUint16(o + 2, true) / 3.125 - MITAD; if (i) s[i] = s[i - 1] + Math.hypot(p[i * 2] - p[i * 2 - 2], p[i * 2 + 1] - p[i * 2 - 1]); }
+      const e = { id: this.aristas.length, t, f, w, nom, p, s, L: s[n - 1] }; this.aristas.push(e); if (t === VIA.CEBRA) continue;
+      for (const [k, i] of [['a', 0], ['b', n - 1]]) { const c = clave(p[i * 2], p[i * 2 + 1]); let q = this.nodos.get(c); if (!q) this.nodos.set(c, q = { x: p[i * 2], z: p[i * 2 + 1], ar: [] }); q.ar.push(e.id); e[k] = q; }
+      if (t <= 10 && nom) for (let i = 0; i < n; i++) { const c = ((p[i * 2] + MITAD) >> 7) * 256 + ((p[i * 2 + 1] + MITAD) >> 7); let r = this.rejilla.get(c); if (!r) this.rejilla.set(c, r = new Set()); r.add(e.id); }
+    }
+  },
+  // Para vehículos: posición y rumbo a s metros del inicio de una arista
+  punto(e, s) { let i = 1; while (i < e.s.length - 1 && e.s[i] < s) i++; const L = e.s[i] - e.s[i - 1] || 1, k = clamp((s - e.s[i - 1]) / L, 0, 1), p = e.p, dx = (p[i * 2] - p[i * 2 - 2]) / L, dz = (p[i * 2 + 1] - p[i * 2 - 1]) / L; return { x: p[i * 2 - 2] + dx * L * k, z: p[i * 2 - 1] + dz * L * k, dx, dz }; },
+  // Calles por las que se puede seguir al salir de una arista por su nodo final, respetando el sentido
+  salidas(e, nodo) { return nodo.ar.map(i => this.aristas[i]).filter(q => q !== e && q.t <= 9 && !(q.f & MARCA.IDA && q.b === nodo) && !(q.f & MARCA.VUELTA && q.a === nodo)); },
+  cercana(x, z) { let m = 45, r = null; const ci = (x + MITAD) >> 7, cj = (z + MITAD) >> 7; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) for (const id of this.rejilla.get((ci + a) * 256 + cj + b) || []) { const e = this.aristas[id], p = e.p; for (let i = 2; i < p.length; i += 2) { const vx = p[i] - p[i - 2], vz = p[i + 1] - p[i - 1], t = clamp(((x - p[i - 2]) * vx + (z - p[i - 1]) * vz) / (vx * vx + vz * vz || 1), 0, 1), d = Math.hypot(x - p[i - 2] - vx * t, z - p[i - 1] - vz * t); if (d < m) { m = d; r = e; } } } return r; },
+  cruce: n => n.ar.filter(i => Vias.aristas[i].t <= 8).length > 2,
+  crear(escena, render, calidad) {
+    this.leer(); this.r = render; this.sc = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 200); this.cam.up.set(0, 0, -1);
+    const cel = new Map(), de = (x, z) => { const k = ((x + MITAD) >> 10) * 64 + ((z + MITAD) >> 10); return cel.get(k) || cel.set(k, { p: [], a: [], b: [], i: [] }).get(k); };
+    for (const e of this.aristas) {
+      if (e.f & MARCA.PUENTE && e.t !== VIA.SENDA) continue; const { p, s, L } = e, n = s.length, G = de(p[0], p[1]), ac = e.f & MARCA.URBANA ? (e.f & MARCA.DETALLE ? 2.2 : 1.6) : 0, H = e.w / 2 + ac, b0 = G.p.length / 3, j = (e.a && this.cruce(e.a) ? 1 : 0) + (e.b && this.cruce(e.b) ? 2 : 0);
+      for (let i = 0; i < n; i++) {
+        let ax = 0, az = 0, bx = 0, bz = 0; if (i) { const l = s[i] - s[i - 1] || 1; ax = (p[i * 2] - p[i * 2 - 2]) / l; az = (p[i * 2 + 1] - p[i * 2 - 1]) / l; } if (i < n - 1) { const l = s[i + 1] - s[i] || 1; bx = (p[i * 2 + 2] - p[i * 2]) / l; bz = (p[i * 2 + 3] - p[i * 2 + 1]) / l; }
+        if (!i) { ax = bx; az = bz; } if (i === n - 1) { bx = ax; bz = az; } let nx = -(az + bz), nz = ax + bx; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; const m = Math.min(2, 1 / Math.max(.3, -nx * az + nz * ax));
+        for (const k of [-1, 1]) { G.p.push(p[i * 2] + nx * H * m * k, 0, p[i * 2 + 1] + nz * H * m * k); G.a.push(H * k, s[i], L, e.w / 2); G.b.push(e.t, e.f, j); }
+        if (i) { const q = b0 + i * 2; G.i.push(q - 2, q - 1, q, q - 1, q + 1, q); }
+      }
+    }
+    for (const q of this.nodos.values()) { const V8 = q.ar.map(i => this.aristas[i]).filter(e => e.t <= 9 && !(e.f & MARCA.PUENTE)); if (V8.length < 2) continue; const ur = this.cruce(q), W = V8.map(e => e.w).sort((a, b) => b - a), R = (ur ? W[0] : W[1]) / 2, G = de(q.x, q.z), c = G.p.length / 3; // disco que cierra la junta; en los cruces borra las líneas
+      G.p.push(q.x, 0, q.z); G.a.push(0, 0, 0, R); G.b.push(ur ? 20 : 21, 0, 0); for (let i = 0; i < 14; i++) { const a = i / 14 * 6.2832; G.p.push(q.x + Math.cos(a) * R, 0, q.z + Math.sin(a) * R); G.a.push(0, 0, 0, R); G.b.push(ur ? 20 : 21, 0, 0); G.i.push(c, c + 1 + i, c + 1 + (i + 1) % 14); } }
+    // salida: R asfalto, G pintura, B acera o losa, A tierra o balasto. La profundidad ordena las capas
+    this.mat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { px: { value: 1 } }, blending: THREE.NoBlending,
+      vertexShader: 'attribute vec4 a;attribute vec3 b;varying vec4 A;flat varying vec3 T;void main(){A=a;T=b;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}',
+      fragmentShader: `uniform float px;varying vec4 A;flat varying vec3 T;
+        float raya(float d,float h){return clamp((h+px*.5-abs(d))/px,0.,1.)*min(1.,2.*h/px+.35);}
+        void main(){int k=int(T.x+.5),f=int(T.y+.5),j=int(T.z+.5);float t=A.x,s=A.y,L=A.z,h=A.w,at=abs(t);vec4 c=vec4(1.,0.,0.,0.);float z=.6-(9.-min(T.x,9.))*.01;
+          if(k>=20){gl_FragDepth=k==20?.45:.62;gl_FragColor=c;return;}
+          if(k==14){gl_FragDepth=.30;if(px>1.5)discard;gl_FragColor=vec4(1.,smoothstep(.25,.25+px*1.2,abs(fract(s)-.5)*1.+.0)*.9,0.,0.);return;}
+          if(at>h&&k<=9){gl_FragDepth=.80;gl_FragColor=vec4(0.,0.,1.,0.);return;}
+          if(k==10||k==11){gl_FragDepth=k==10?.74:.78;gl_FragColor=(f&32)!=0?vec4(0.,0.,0.,.85):vec4(0.,0.,1.,0.);return;}
+          if(k==12||(f&32)!=0){gl_FragDepth=.77;gl_FragColor=vec4(0.,0.,0.,k==12?(.55+.45*smoothstep(.35,.7,at)):.9);return;}
+          if(k==13){gl_FragDepth=.50;float v=raya(at-.72,.07),tr=step(.62,fract(s/.65))*step(at,1.3)*step(px,.4);gl_FragColor=vec4(tr*.5,v,0.,1.-v);return;}
+          if(k==15){gl_FragDepth=.70;gl_FragColor=vec4(.75,raya(t,.05)*step(.5,fract(s/3.)),.25,0.);return;}
+          float da=(j&1)!=0?s:1e3,db=(j&2)!=0?L-s:1e3,dj=min(da,db),libre=step(7.,dj),pin=0.;bool uni=(f&3)!=0||k==0,ur=(f&8)!=0,det=(f&16)!=0;
+          float disc=smoothstep(px*.5,0.,abs(fract(s/9.)-.2)*9.-1.75);
+          if(px<3.){
+            if(!uni&&k<=5)pin=max(pin,raya(t,.075)*(dj<28.?1.:disc)*libre);
+            if(!uni&&k==1)pin=max(pin,raya(at-3.4,.06)*disc);
+            if(uni&&h>2.9)pin=max(pin,raya(t,.06)*disc*libre);
+            if(k<=5&&!ur)pin=max(pin,raya(at-h+.35,k<=1?.10:.075)*step(5.,dj));
+            if(det&&ur&&k>=5&&k<=8&&h>2.9&&!uni){float b=h-2.05;if(t>0.&&dj>10.){pin=max(pin,raya(t-b,.05)*step(.35,fract(s/1.2)));if(t>b)pin=max(pin,raya((fract(s/5.2)-.5)*5.2,.06));}} // aparcamiento
+            if(ur&&k>=3&&k<=8){float u=(f&1)!=0?db:(f&2)!=0?da:(t>0.?db:da);pin=max(pin,raya(u-5.2,.2)*step(at,h-.3)*step(L*0.+12.,L));} // línea de detención
+          }
+          gl_FragDepth=z;gl_FragColor=vec4(1.,pin,0.,0.);}` });
+    for (const G of cel.values()) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute('a', new THREE.Float32BufferAttribute(G.a, 4)); g.setAttribute('b', new THREE.Float32BufferAttribute(G.b, 3)); g.setIndex(G.i); this.sc.add(new THREE.Mesh(g, this.mat)); }
+    const N = calidad === 'alta' ? 2048 : 1024; this.niv = [380, 1900, 9600].map(S => { const rt = new THREE.WebGLRenderTarget(N, N, { samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); rt.texture.anisotropy = 8; return { S, rt, c: new THREE.Vector3(1e6, 1e6, S), N }; });
+    this.uni = { v0: { value: this.niv[0].rt.texture }, v1: { value: this.niv[1].rt.texture }, v2: { value: this.niv[2].rt.texture }, vc: { value: this.niv.map(n => n.c) } };
+    this.puentes(escena); this.mobiliario(escena, calidad); this.hitos(escena);
+  },
+  actualizar(cam) {
+    const f = _s.set(0, 0, -1).applyQuaternion(cam.quaternion), l = Math.hypot(f.x, f.z) || 1, h = Math.max(0, cam.position.y - altura(cam.position.x, cam.position.z));
+    let hecho = false; this.niv.forEach((n, i) => { if (h > n.S * 1.6) return; const x = cam.position.x + f.x / l * n.S * .33, z = cam.position.z + f.z / l * n.S * .33; if (Math.max(Math.abs(x - n.c.x), Math.abs(z - n.c.y)) < n.S * .11 || (hecho && n.c.x < 9e5)) return; hecho = true;
+      const p = n.S / n.N * 8; n.c.x = Math.round(x / p) * p; n.c.y = Math.round(z / p) * p; const c = this.cam, H = n.S / 2; c.left = c.bottom = -H; c.right = c.top = H; c.updateProjectionMatrix(); c.position.set(n.c.x, 100, n.c.y); c.lookAt(n.c.x, 0, n.c.y); this.mat.uniforms.px.value = n.S / n.N;
+      const r = this.r, a = r.getRenderTarget(), ac = r.autoClear, col = r.getClearColor(new THREE.Color()), al = r.getClearAlpha(); r.setClearColor(0, 0); r.autoClear = true; r.setRenderTarget(n.rt); r.render(this.sc, c); r.setRenderTarget(a); r.autoClear = ac; r.setClearColor(col, al); });
+  },
+  puentes(escena) {
+    const M = new Malla(), as = [.105, .105, .115], ho = [.52, .50, .47], bl = [.8, .78, .72], es = q => q.ar.filter(i => this.aristas[i].f & MARCA.PUENTE && this.aristas[i].t !== VIA.SENDA).length > 1, y0 = q => Math.max(0, altura(q.x, q.z)) + (es(q) ? 5.5 : .15);
+    for (const e of this.aristas) { if (!(e.f & MARCA.PUENTE) || e.t === VIA.SENDA || e.L < 4) continue; const ya = y0(e.a), yb = y0(e.b), fl = es(e.a) || es(e.b) ? 0 : Math.min(5.5, e.L * .09), n = Math.max(2, Math.ceil(e.L / 7)), h = e.w / 2 + .5, F = []; let pil = 12;
+      for (let i = 0; i <= n; i++) { const s = e.L * i / n, q = this.punto(e, s), y = Math.max(lerp(ya, yb, i / n) + fl * Math.sin(Math.PI * i / n), Math.max(0, altura(q.x, q.z)) + .15), nx = -q.dz, nz = q.dx, P = (t, d) => [q.x + nx * t, y + d, q.z + nz * t]; F.push({ P, y, q }); if (s > pil && s < e.L - 8) { pil += 26; const g = altura(q.x, q.z) - 7; if (y - g > 9) for (const t of e.w > 7 ? [-h * .55, h * .55] : [0]) M.barra(ho, [q.x + nx * t, g, q.z + nz * t], [q.x + nx * t, y - 1, q.z + nz * t], .8); } }
+      for (let i = 1; i <= n; i++) { const a = F[i - 1].P, b = F[i].P; M.cara(e.t >= 10 && e.t < 13 ? ho : as, a(-h, 0), b(-h, 0), b(h, 0), a(h, 0)); if (e.t <= 5 && !(e.f & 3) && i % 2) M.cara(bl, a(-.08, .05), b(-.08, .05), b(.08, .05), a(.08, .05));
+        for (const k of [-1, 1]) M.cara(ho, a(h * k, -1.3), b(h * k, -1.3), b(h * k, .95), a(h * k, .95)).cara(ho, a(h * k - .3 * k, 0), b(h * k - .3 * k, 0), b(h * k - .3 * k, .95), a(h * k - .3 * k, .95)).cara(ho, a(h * k, .95), b(h * k, .95), b(h * k - .3 * k, .95), a(h * k - .3 * k, .95)); M.cara(ho, a(-h, -1.3), b(-h, -1.3), b(h, -1.3), a(h, -1.3)); } }
+    // normales hacia arriba en el tablero: material de dos caras
+    escena.add(new THREE.Mesh(M.fin(), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+  },
+  mobiliario(escena, calidad) {
+    const L = [], hay = new Set(), k = (x, z) => ((x + MITAD) / 45 | 0) * 1000 + ((z + MITAD) / 45 | 0); for (let i = 0; i < CALLES.farolas.length; i += 2) { const x = CALLES.farolas[i], z = CALLES.farolas[i + 1]; hay.add(k(x, z)); L.push([x, z, (x * 13 + z * 7) % 6.28]); }
+    const A = []; for (const e of this.aristas) { if (!(e.f & MARCA.URBANA) || !(e.f & MARCA.DETALLE) || e.f & MARCA.PUENTE || e.t > 8) continue; let lado = 1;
+      for (let s = 9; s < e.L - 6; s += 30) { const q = this.punto(e, s), t = (e.w / 2 + .7) * (lado = -lado), x = q.x - q.dz * t, z = q.z + q.dx * t; if (!hay.has(k(x, z))) L.push([x, z, Math.atan2(q.dx * lado, -q.dz * lado) + Math.PI]); }
+      if (e.t >= 3 && e.t <= 5) for (let s = 15; s < e.L - 9; s += 13) { const q = this.punto(e, s); for (const l of [-1, 1]) { const t = (e.w / 2 + 1.5) * l; if ((q.x * 3.1 + q.z * 5.7 + l * 9 & 7) < 5) A.push([q.x - q.dz * t, q.z + q.dx * t]); } } }
+    const caña = new Malla(), g = [.20, .21, .22]; caña.barra(g, [0, -.5, 0], [0, 7.4, 0], .09).barra(g, [0, 7.4, 0], [0, 7.8, 1.5], .06).caja([.9, .8, .6], -.16, 7.72, 1.2, .16, 7.86, 2);
+    const inst = (P, geo, mat, lim, pon) => { const c = new Map(); for (const q of P) { const i = (q[0] >> 10) * 64 + (q[1] >> 10); (c.get(i) || c.set(i, []).get(i)).push(q); } for (const Q of c.values()) { const m = new THREE.InstancedMesh(geo, mat, Q.length); Q.forEach((q, i) => pon(m, q, i)); m.computeBoundingSphere(); m.userData.lim = lim; escena.add(proyecta(m)); Mundo.celdas.push(m); } };
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), U = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(), e3 = new THREE.Vector3(), co = new THREE.Color();
+    inst(L, caña.fin(), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), calidad === 'alta' ? 1300 : 600, (m, q, i) => m.setMatrixAt(i, M.compose(p.set(q[0], altura(q[0], q[1]), q[1]), Q.setFromAxisAngle(EJE.y, q[2]), U)));
+    inst(A, Geo.arboles()[0][calidad === 'alta' ? 0 : 1], PBR.arbol(new THREE.MeshLambertMaterial({ vertexColors: true })), calidad === 'alta' ? 2200 : 900, (m, q, i) => { const e = 1.9 + (q[0] * 7 & 7) * .11, v = .8 + (q[1] * 5 & 7) * .06; m.setMatrixAt(i, M.compose(p.set(q[0], altura(q[0], q[1]) + .9, q[1]), Q.setFromAxisAngle(EJE.y, q[0]), e3.set(e, e * 1.25, e))); m.setColorAt(i, co.setRGB(.10 * v, .16 * v, .05 * v)); });
+    const lu = []; for (const q of L) lu.push(q[0] + Math.sin(q[2]) * 1.6, altura(q[0], q[1]) + 7.6, q[1] + Math.cos(q[2]) * 1.6); const gl = new THREE.BufferGeometry(); gl.setAttribute('position', new THREE.Float32BufferAttribute(lu, 3));
+    escena.add(capaFX(new THREE.Points(gl, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { alto: Humo.alto || (Humo.alto = { value: 800 }) }, vertexShader: 'uniform float alto;varying float k;void main(){vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;float s=2.2*alto/max(1.,-v.z);gl_PointSize=clamp(s,1.6,40.);k=min(1.,s*.8+.12)*exp(v.z/5200.);}', fragmentShader: 'varying float k;void main(){float r=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(4.2,2.1,.75)*exp(-r*r*5.)*step(r,1.)*k,1.);}' })))); this.nf = L.length; this.na = A.length;
+  },
+  hitos(escena) {
+    // iglesias en su sitio y con su orientación: nave, contrafuertes, ábside y torre campanario
+    const m = [.58, .53, .45], o = [.44, .40, .34], t = [.52, .21, .12], n = [.03, .03, .04], h = .5, I = new Malla().caja(m, -.42, -.4, -.5, .5, h, .5).cara(m, [.5, h, .5], [.5, h, -.5], [.5, .82, 0]).cara(m, [-.42, h, -.5], [-.42, h, .5], [-.42, .82, 0]).cara(t, [-.44, h - .03, .55], [.53, h - .03, .55], [.53, .83, 0], [-.44, .83, 0]).cara(t, [.53, h - .03, -.55], [-.44, h - .03, -.55], [-.44, .83, 0], [.53, .83, 0]);
+    for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { const x = -.2 + i * .2; I.caja(o, x - .015, -.4, s > 0 ? .5 : -.6, x + .015, .42, s > 0 ? .6 : -.5); I.cara(n, ...(s > 0 ? [[x + .07, .16, .505], [x + .12, .16, .505], [x + .12, .38, .505], [x + .095, .42, .505], [x + .07, .38, .505]] : [[x + .12, .16, -.505], [x + .07, .16, -.505], [x + .07, .38, -.505], [x + .095, .42, -.505], [x + .12, .38, -.505]])); }
+    I.caja(m, -.62, -.4, -.24, -.40, 1.25, .24).caja(o, -.63, .86, -.26, -.39, .9, .26).caja(o, -.63, 1.23, -.26, -.39, 1.28, .26).cara(t, [-.63, 1.28, .26], [-.39, 1.28, .26], [-.51, 1.62, 0]).cara(t, [-.39, 1.28, .26], [-.39, 1.28, -.26], [-.51, 1.62, 0]).cara(t, [-.39, 1.28, -.26], [-.63, 1.28, -.26], [-.51, 1.62, 0]).cara(t, [-.63, 1.28, -.26], [-.63, 1.28, .26], [-.51, 1.62, 0]);
+    for (const s of [-1, 1]) for (const x of [-.56, -.49]) I.cara(n, ...(s > 0 ? [[x, .96, .245], [x + .035, .96, .245], [x + .035, 1.16, .245], [x, 1.16, .245]] : [[x + .035, .96, -.245], [x, .96, -.245], [x, 1.16, -.245], [x + .035, 1.16, -.245]])); I.cara(n, [-.625, .96, -.09], [-.625, .96, .09], [-.625, 1.16, .09], [-.625, 1.16, -.09]).barra(n, [-.51, 1.6, 0], [-.51, 1.76, 0], .006);
+    const L = CALLES.iglesias, im = new THREE.InstancedMesh(I.fin(), PBR.edificio(new THREE.MeshStandardMaterial({ vertexColors: true, envMap: Mundo.entorno, envMapIntensity: .55 })), L.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), c = new THREE.Color();
+    L.forEach(([x, z, a, b, r], i) => { im.setMatrixAt(i, M.compose(new THREE.Vector3(x, altura(x, z), z), Q.setFromAxisAngle(EJE.y, r), new THREE.Vector3(a * 1.05, clamp(b * 1.25, 12, 27), b * 1.06))); im.setColorAt(i, c.setRGB(1, .97, .92)); }); im.computeBoundingSphere(); escena.add(proyecta(im));
+    // Centro Botín: dos volúmenes redondeados sobre pilares, asomados a la bahía
+    const cb = new THREE.Group(), ma = new THREE.MeshStandardMaterial({ color: 0xdfe3e6, roughness: .22, metalness: .55, envMap: Mundo.entorno, side: THREE.DoubleSide }), vi = new THREE.MeshStandardMaterial({ color: 0x8ea4b3, roughness: .12, metalness: .95, envMap: Mundo.entorno, side: THREE.DoubleSide });
+    for (const [x, l, w] of [[-15, 34, 12], [15, 29, 9.5]]) { cb.add(new THREE.Mesh(loft([[-l, x, 15, w * .86, 6.2, 3.4], [-l * .8, x, 15, w, 7.6, 3.4], [l * .8, x, 15, w, 7.6, 3.4], [l, x, 15, w * .86, 6.2, 3.4]], 30), ma)); for (const s of [-1, 1]) { const v = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.6, 11), vi); v.position.set(x, 15, s * (l + .02)); cb.add(v); } for (const z of [-.7, -.2, .3, .75]) for (const q of [-.6, .6]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 12, 8), ma); p.position.set(x + q * w, 3, z * l); cb.add(p); } }
+    const q = UTM(434933, 4812237); cb.position.set(q.x, Math.max(1, altura(q.x, q.z)), q.z); cb.rotation.y = .32; escena.add(proyecta(cb));
+  }
+};
+const GL_VIAS = `uniform sampler2D v0,v1,v2;uniform vec3 vc[3];
+vec4 nivel(sampler2D m,vec3 c,vec2 p,out float k){vec2 u=vec2(p.x-c.x,c.y-p.y)/c.z;k=smoothstep(.5,.44,max(abs(u.x),abs(u.y)));return texture2D(m,u+.5);}
+vec4 vias(vec2 p){float a,b,c;vec4 x=nivel(v0,vc[0],p,a),y=nivel(v1,vc[1],p,b),z=nivel(v2,vc[2],p,c);return mix(mix(z*c,y,b),x,a);}`;

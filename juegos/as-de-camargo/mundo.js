@@ -49,7 +49,8 @@ const GL_NIEBLA = 'gl_FragColor.rgb=bruma(gl_FragColor.rgb,vFogW);';
 // Los materiales estándar de three usan la misma niebla y el mismo revelado que el terreno
 THREE.ShaderChunk.fog_pars_vertex = 'varying vec3 vFogW;';
 THREE.ShaderChunk.fog_vertex = 'vFogW=(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;';
-THREE.ShaderChunk.fog_pars_fragment = 'varying vec3 vFogW;' + GL_CIELO;
+THREE.ShaderChunk.fog_pars_fragment = 'varying vec3 vFogW;' + GL_CIELO + GL_SOMBRA;
+THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begin.replace('getDirectionalLightInfo( directionalLight, directLight );', '$&\n#ifdef USE_FOG\ndirectLight.color *= sombra( vFogW + cameraPosition, normalize( ( vec4( geometryNormal, 0. ) * viewMatrix ).xyz ) );\n#endif');
 THREE.ShaderChunk.fog_fragment = '';
 THREE.ShaderChunk.tonemapping_fragment = `#ifdef USE_FOG
 ${GL_NIEBLA}
@@ -66,6 +67,7 @@ Mundo.crear = function (escena, tex, calidad, render) {
   const T = this.tiempo; this.escena = escena; this.calidad = calidad;
   escena.fog = new THREE.Fog(0xffffff, 1, 1e5); // solo activa USE_FOG
 
+  Sombras.crear(render, calidad);
   // ---- cielo ----
   const domo = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { lutCielo: lutU },
@@ -87,15 +89,16 @@ Mundo.crear = function (escena, tex, calidad, render) {
 
   escena.add(new THREE.HemisphereLight(new THREE.Color(...Atmos.luzCielo.map(v => v * .72)), 0x5b5a3c, 1.0));
   const sol = new THREE.DirectionalLight(new THREE.Color(...Atmos.luzSol), 3.8);
-  sol.position.copy(SOL).setY(.38); escena.add(sol);
+  sol.position.copy(SOL_LUZ); escena.add(sol);
 
+  Vias.crear(escena, render, calidad);
   // ---- terreno ----
   const matT = ext => new THREE.ShaderMaterial({
-    uniforms: { sat: { value: tex.sat }, mas: { value: tex.mas }, t: T, lutCielo: lutU, pbr: { value: PBR.tex } },
+    uniforms: { sat: { value: tex.sat }, mas: { value: tex.mas }, t: T, lutCielo: lutU, pbr: { value: PBR.tex }, ...Vias.uni, dens: { value: this.densidad() } },
     defines: ext ? { EXT: 1 } : {},
     vertexShader: `varying vec3 vP,vN,vFogW;void main(){vP=position;vN=normal;vec3 w=position;if(w.y<.3)w.y-=6.; // el fondo queda bajo las olas
       vec4 mvPosition=viewMatrix*vec4(w,1.);vFogW=w-cameraPosition;gl_Position=projectionMatrix*mvPosition;}`,
-    fragmentShader: GL_CIELO + GL_RUIDO + GL_AGUA + `
+    fragmentShader: GL_CIELO + GL_RUIDO + GL_AGUA + GL_VIAS + GL_SOMBRA + 'uniform sampler2D dens;' + `
       uniform sampler2D sat,mas;uniform highp sampler2DArray pbr;uniform float t;varying vec3 vP,vN,vFogW;
       const vec2 PA=vec2(${PISTA.a.x},${PISTA.a.z}),PD=vec2(${PISTA.dir.x},${PISTA.dir.z});const float PL=${PISTA.largo.toFixed(1)};
       float caja(float v,float a,float b){return step(a,v)*step(v,b);}
@@ -121,7 +124,24 @@ Mundo.crear = function (escena, tex, calidad, render) {
           vec4 pb=mix(mix(mix(a1,a2,verde),a3,urb),a4,roca);float c2=1.-smoothstep(150.,1400.,dist);
           col*=mix(1.,pb.a*2.,.85*c2)*mix(1.,.45+lej.a*1.1,cerca*(1.-urb*.7));rug=mix(.92,pb.b,c2);
           vec2 pn=(pb.rg*2.-1.)*c2+(lej.rg*2.-1.)*.6*cerca*(1.-urb);n=normalize(n+vec3(pn.x,0.,pn.y)*.55*(1.-agua));
+          col=mix(col,dot(col,vec3(.3,.55,.15))*vec3(.84,1.08,.46),verde*.6);
+          // prados del norte: la imagen es de julio y sale más seca de lo que se ve desde el aire
+          {float lu=dot(col,vec3(.3,.55,.15));col=mix(col,min(lu,.19)*vec3(.74,1.12,.40)*(.82+.5*ruido(vP.xz*.012)),.74*(1.-m.b*.6)*(1.-verde)*(.35+.65*smoothstep(.5,.3,lu))*smoothstep(1.,4.,vP.y)*(1.-roca));}
           col*=mix(1.,.72,m.g*cerca);
+          // suelo de los núcleos: plazas y patios pavimentados en el casco, jardines entre las casas
+          {float den=texture2D(dens,(vP.xz+10240.)/20480.).r,pav=m.b*smoothstep(.10,.26,den),jar=m.b*(1.-pav)*(1.-verde);
+            float r1=ruido(vP.xz*.035),r2=ruido(vP.xz*.6);col=mix(col,mix(vec3(.050,.082,.026),vec3(.105,.125,.045),r1)*(.75+.5*r2),jar*.72*smoothstep(.02,.07,den));
+            vec2 lo=abs(fract(vP.xz/1.2)-.5);float ju=smoothstep(.46,.49,max(lo.x,lo.y))*(1.-smoothstep(40.,200.,dist));col=mix(col,mix(vec3(.205,.20,.19),vec3(.13,.128,.127),smoothstep(.42,.6,r1))*(.8+.35*r2)*(1.-.3*ju),pav*.9);}
+          // calles, aceras, caminos y vías de tren
+          {vec4 vi=vias(vP.xz);float tot=max(vi.r,max(vi.b,vi.a));if(tot>.004){
+            vec4 pa=mix(vec4(.5,.5,.85,.5),texture(pbr,vec3(vP.xz/3.4,4.)),c2);float par=ruido(vP.xz*.09)*.35+ruido(vP.xz*.55)*.15;
+            vec3 as=vec3(.082,.080,.084)*(.72+par)*(pa.a*1.5+.25);
+            vec2 lo=abs(fract(vP.xz/.62)-.5);float ju=smoothstep(.44,.49,max(lo.x,lo.y))*(1.-smoothstep(40.,160.,dist));vec3 ac=vec3(.27,.255,.235)*(.8+par)*(pa.a+.5)*(1.-.35*ju);
+            vec3 ti=vec3(.20,.165,.12)*(a1.a+.5);
+            float s=vi.r+vi.b+vi.a+1e-4;vec3 cv=(as*vi.r+ac*vi.b+ti*vi.a)/s;
+            float bord=clamp(vi.r*vi.b*4.,0.,1.);cv=mix(cv,vec3(.40,.385,.36),bord*.55);
+            cv=mix(cv,vec3(.66,.64,.59)*(.75+.4*par),clamp(vi.g,0.,1.)*.9);
+            float op=smoothstep(.05,.75,tot)*mix(.55,1.,cerca);col=mix(col,cv,op);rug=mix(rug,mix(.93,mix(pa.b*.8,.55,vi.g),c2),op);n=normalize(mix(n,normalize(vN)+vec3(pa.r*2.-1.,0.,pa.g*2.-1.)*.22*c2,op));}}
           // pista
           vec2 q=vP.xz-PA;float s=dot(q,PD),x=q.x*PD.y-q.y*PD.x,ax=abs(x);
           if(ax<34.&&s>-70.&&s<PL+70.){
@@ -137,8 +157,8 @@ Mundo.crear = function (escena, tex, calidad, render) {
             col=mix(col,as,bor);
           }
         #endif
-        vec3 L=normalize(vec3(SOL.x,.40,SOL.z));
-        float nl=max(dot(n,L),0.),cont=pow(clamp(n.y,0.,1.),2.);
+        vec3 L=vec3(${SOL_LUZ.toArray().map(v => v.toFixed(5)).join(',')});
+        float nl=max(dot(n,L),0.)*(agua<1.?sombra(vP,normalize(vN)):1.),cont=pow(clamp(n.y,0.,1.),2.);
         vec3 tierra=col*(LUZ_CIELO*.46*(.55+.6*cont)+LUZ_SOL*3.5*nl);
         { // especular GGX del sol
           vec3 vv=normalize(-vFogW),hv=normalize(vv+normalize(vec3(SOL.x,.2,SOL.z)));float al=rug*rug,nh=max(dot(n,hv),0.),nv=max(dot(n,vv),.02),dd=nh*nh*(al*al-1.)+1.;
@@ -174,10 +194,20 @@ Mundo.crear = function (escena, tex, calidad, render) {
 };
 
 // ---------- edificios (huellas reales) ----------
+// Superficie construida por parcela de 40 m: separa el casco urbano de las casas con jardín
+Mundo.densidad = function () {
+  const N = 512, D = new Float32Array(N * N), dv = new DataView(bytes(DATOS.edificios));
+  for (let o = 0; o < dv.byteLength; o += 8) { const i = Math.min(N - 1, dv.getUint16(o, true) / 120 | 0), j = Math.min(N - 1, dv.getUint16(o + 2, true) / 120 | 0), h = dv.getUint8(o + 7) / 2; D[j * N + i] += dv.getUint8(o + 4) * dv.getUint8(o + 5) / 1600 * (h > 8.5 ? 1 : .3); }
+  let A = D; for (let k = 0; k < 2; k++) { const B = new Float32Array(N * N); for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { let s = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) s += A[(j + a) * N + i + b]; B[j * N + i] = s / 9; } A = B; }
+  const U = new Uint8Array(N * N * 4); A.forEach((v, i) => { U[i * 4] = Math.min(255, v * 255); U[i * 4 + 3] = 255; });
+  const t = new THREE.DataTexture(U, N, N); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+};
 Mundo.edificios = function (escena) {
+  const cb = UTM(434933, 4812237), propios = [[cb.x, cb.z, 48], ...CALLES.iglesias.map(g => [g[0], g[1], g[2] * .42])];
   const dv = new DataView(bytes(DATOS.edificios)), n = dv.byteLength / 8, cel = new Map();
   for (let i = 0; i < n; i++) {
     const o = i * 8, e = { x: dv.getUint16(o, true) / 3 - MITAD, z: dv.getUint16(o + 2, true) / 3 - MITAD, a: dv.getUint8(o + 4), b: dv.getUint8(o + 5), r: dv.getUint8(o + 6) / 256 * Math.PI, h: dv.getUint8(o + 7) / 2 };
+    if (propios.some(p => Math.hypot(p[0] - e.x, p[1] - e.z) < p[2])) continue;
     const pl = Geo.tipoEdificio(e), k = (((e.x + MITAD) / 2048) | 0) + ',' + (((e.z + MITAD) / 2048) | 0) + ',' + pl;
     (cel.get(k) || cel.set(k, []).get(k)).push(e);
   }
@@ -187,9 +217,9 @@ Mundo.edificios = function (escena) {
     const pl = +k.split(',')[2], im = new THREE.InstancedMesh(gs[pl], mat, L.length);
     L.forEach((e, i) => {
       M.compose(new THREE.Vector3(e.x, altura(e.x, e.z) - .3, e.z), Q.setFromAxisAngle(Y, e.r), new THREE.Vector3(e.a, e.h * (pl > 2 ? 1 : 1.15), e.b)); im.setMatrixAt(i, M);
-      const v = azar(.72, 1.12); col.setRGB(v * azar(.95, 1.08), v, v * azar(.86, 1.04)); im.setColorAt(i, col);
+      const v = azar(.72, 1.12), q = azar(0, 1); col.setRGB(v * azar(.95, 1.08), v * (q < .18 ? .86 : 1), v * (q < .18 ? .68 : q < .4 ? .84 : azar(.92, 1.04))); im.setColorAt(i, col);
     });
-    im.computeBoundingSphere(); escena.add(im); this.celdas.push(im);
+    im.computeBoundingSphere(); escena.add(proyecta(im)); this.celdas.push(im);
   }
 };
 
@@ -240,11 +270,15 @@ Mundo.hitos = function (escena) {
 Mundo.prepararArboles = function (img) {
   const c = document.createElement('canvas'); c.width = c.height = 2048; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
   const d = x.getImageData(0, 0, 2048, 2048).data; this.bosque = new Uint8Array(2048 * 2048); for (let i = 0; i < this.bosque.length; i++) this.bosque[i] = d[i * 4 + 1] > 127 && d[i * 4] < 40 ? 1 : 0;
-  this.especies = Geo.arboles(); this.matArbol = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); this.libres = [];
+  // ni dentro de las casas ni en mitad de la calzada
+  const quita = (x, z) => { const i = (x + MITAD) / 10 | 0, j = (z + MITAD) / 10 | 0; if (i >= 0 && j >= 0 && i < 2048 && j < 2048) this.bosque[j * 2048 + i] = 0; };
+  for (let d = new DataView(bytes(DATOS.edificios)), o = 0; o < d.byteLength; o += 8) { const x = d.getUint16(o, true) / 3 - MITAD, z = d.getUint16(o + 2, true) / 3 - MITAD, a = d.getUint8(o + 4) / 2 + 3.5, b = d.getUint8(o + 5) / 2 + 3.5, r = d.getUint8(o + 6) / 256 * Math.PI, c = Math.cos(r), s = Math.sin(r); for (let u = -a; u <= a; u += Math.min(7, a)) for (let v = -b; v <= b; v += Math.min(7, b)) quita(x + u * c + v * s, z - u * s + v * c); }
+  for (const e of Vias.aristas) if (e.t < 10 || e.t === VIA.FERROCARRIL) for (let s = 0; s < e.L; s += 6) { const q = Vias.punto(e, s); for (const k of [-3, 3]) quita(q.x - q.dz * k, q.z + q.dx * k); }
+  this.especies = Geo.arboles(); this.matArbol = PBR.arbol(new THREE.MeshLambertMaterial({ vertexColors: true })); this.libres = [];
 };
 Mundo.detalle = function (g, cerca) { if (g.cerca === cerca) return; g.cerca = cerca; g.children.forEach((m, i) => { m.geometry = this.especies[i][cerca ? 0 : 1]; }); };
 Mundo.celdaArboles = function (ci, cj, cerca) {
-  let g = this.libres.pop(); if (!g) { g = new THREE.Group(); for (const e of this.especies) g.add(new THREE.InstancedMesh(e[1], this.matArbol, 330)); }
+  let g = this.libres.pop(); if (!g) { g = new THREE.Group(); for (const e of this.especies) g.add(new THREE.InstancedMesh(e[1], this.matArbol, 330)); proyecta(g); }
   const n = [0, 0, 0]; let tot = 0, s = (ci * 7919 + cj * 104729) >>> 0;
   const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296, M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), E = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), c = new THREE.Color(), dens = this.calidad === 'alta' ? .46 : .2;
   for (let j = 0; j < 26 && tot < 330; j++) for (let i = 0; i < 26 && tot < 330; i++) {
@@ -255,7 +289,7 @@ Mundo.celdaArboles = function (ci, cj, cerca) {
     M.compose(P.set(x, y - .3, z), Q.setFromAxisAngle(Y, r() * 6.28), E.set(e, e * (.85 + r() * .45), e)); const m = g.children[k]; m.setMatrixAt(n[k], M); m.setColorAt(n[k]++, c.setRGB(C[0] * v + r() * .02, C[1] * v, C[2] * v)); tot++;
   }
   g.children.forEach((m, i) => { m.count = n[i]; m.visible = n[i] > 0; if (n[i]) { m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; m.computeBoundingSphere(); } });
-  g.cerca = undefined; this.detalle(g, cerca); this.escena.add(g); return g;
+  g.cerca = undefined; this.detalle(g, cerca); this.escena.add(g); Sombras.sucio = true; return g;
 };
 Mundo.nubes = function (escena, calidad) {
   const q = new THREE.InstancedBufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); q.setIndex([0, 1, 2, 0, 2, 3]);
@@ -274,12 +308,12 @@ Mundo.nubes = function (escena, calidad) {
   m.frustumCulled = false; m.renderOrder = 5; escena.add(capaFX(m));
 };
 Mundo.actualizar = function (dt, cam) {
-  this.tiempo.value += dt; Mar.actualizar(cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
+  this.tiempo.value += dt; Mar.actualizar(cam); Vias.actualizar(cam); for (const b of [this.ferry, this.porta]) Mar.flotar(b, ...b.userData); this.reloj = (this.reloj || 0) - dt; if (this.reloj > 0) return; this.reloj = .15;
   const lim = this.calidad === 'alta' ? 9000 : 5000;
   for (const c of this.celdas) c.visible = c.boundingSphere.center.distanceTo(cam.position) - c.boundingSphere.radius < Math.min(lim, c.userData.lim || lim);
   const R = this.calidad === 'alta' ? 7 : 4, ci = Math.floor((cam.position.x + MITAD) / 260), cj = Math.floor((cam.position.z + MITAD) / 260), alto = cam.position.y > 1500, DET = this.calidad === 'alta' ? 2.3 : 1;
   for (const [k, im] of this.arboles) { const [a, b] = k.split(',').map(Number); if (Math.hypot(a - ci, b - cj) > R + 1.5) { this.escena.remove(im); this.libres.push(im); this.arboles.delete(k); } else this.detalle(im, !alto && Math.hypot(a - ci, b - cj) <= DET); }
-  if (alto) return; let cupo = this.arboles.size < 20 ? 200 : 14;
+  Sombras.actualizar(cam, this.escena); if (alto) return; let cupo = this.arboles.size < 20 ? 200 : 14;
   for (let r = 0; r <= R && cupo; r++) for (let j = -r; j <= r && cupo; j++) for (let i = -r; i <= r && cupo; i++) {
     if (Math.max(Math.abs(i), Math.abs(j)) !== r || Math.hypot(i, j) > R) continue; const k = (ci + i) + ',' + (cj + j);
     if (!this.arboles.has(k)) { this.arboles.set(k, this.celdaArboles(ci + i, cj + j, Math.hypot(i, j) <= DET)); cupo--; }

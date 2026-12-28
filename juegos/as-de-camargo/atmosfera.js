@@ -1,7 +1,7 @@
 'use strict';
 // Dispersión atmosférica simple de Rayleigh y Mie con absorción de ozono, integrada una vez en CPU
 // (el sol no se mueve) y guardada en una tabla que consultan el cielo, la bruma, el mar y los reflejos.
-const SOL = (() => { const az = 292 * Math.PI / 180, el = 4.2 * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); })();
+const SOL = (() => { const az = 292 * Math.PI / 180, el = 8 * Math.PI / 180; return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); })();
 const Atmos = {
   RT: 6371e3, RA: 6451e3, BR: [5.8e-6, 13.5e-6, 33.1e-6], BM: 1.1e-5, BO: [.65e-6, 1.88e-6, .085e-6], HR: 8000, HM: 1200, G: .76,
   salida(y, mu, R) { const r = this.RT + y; return -r * mu + Math.sqrt(Math.max(0, r * r * (mu * mu - 1) + R * R)); },
