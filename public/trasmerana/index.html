@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Trasmerana Bar</title>
+<meta name="description" content="Bar en Revilla de Camargo. Calle El Carmen, 5. Teléfono 678 09 63 44.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;600&display=swap">
+<style>
+:root{--d:"Bungee";--b:"Rubik"}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--b),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-family:var(--d),Georgia,serif;font-weight:var(--dw,400);line-height:1;text-wrap:balance}h2{font-size:clamp(38px,6.4vw,88px)}
+a{color:inherit;text-underline-offset:.2em}button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}[hidden]{display:none!important}
+::selection{background:var(--fg);color:var(--bg)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ancho{width:min(1240px,100% - 40px);margin-inline:auto}section{position:relative}.b{padding-block:clamp(72px,9vw,136px)}
+.cab{position:absolute;inset:0 0 auto;z-index:9}.cab .ancho{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}.cab a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.cab .m{font:var(--dw,400) clamp(16px,4.6vw,22px)/1.1 var(--d),serif;white-space:nowrap}.cab a:last-child{font-weight:700;white-space:nowrap}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:2px 24px;font-weight:700;text-decoration:none;border-radius:var(--r,8px);background:var(--ac);color:var(--on);transition:filter .2s,transform .15s}.boton:hover{filter:brightness(1.08)}.boton:active{transform:translateY(2px)}.boton.l{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,90px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}form .t{grid-column:1/-1}label{display:block;font-weight:700;margin-bottom:6px}input,select{width:100%;height:54px;padding:0 14px;font-size:17px;border:2px solid var(--fg);border-radius:var(--r,8px);background:var(--campo,#fff);color:var(--ct,#111)}
+.nota{align-self:start}.nota .f{font-size:21px;line-height:1.4;margin-bottom:20px}.nota .boton{width:100%;margin-top:10px}.nota .av{margin-top:14px}
+.pie{padding:44px 0 52px;background:var(--pb,var(--bg));color:var(--pf,var(--fg));font-size:16px}.pie .ancho{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}.pie p{max-width:46ch}.pie a{display:inline-flex;align-items:center;min-height:44px}.pie details{flex-basis:100%;font-size:14px}.pie summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+@media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+:root{--bg:#7fd3f7;--fg:#0c2b1a;--ac:#e2342b;--on:#fff;--r:10px;--pb:#0f5a34;--pf:#fff}
+#bolera{height:100svh;min-height:640px;max-height:1000px;overflow:clip;touch-action:pan-y}#cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+#bolera .c{position:absolute;left:0;right:0;top:78px;text-align:center;pointer-events:none;padding:0 16px}h1{font-size:clamp(34px,6.6vw,98px);line-height:.95}#bolera .c p{font-size:clamp(17px,1.7vw,21px);font-weight:600;margin:12px auto 0;max-width:34ch}
+.tira{position:absolute;left:0;right:0;bottom:26px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:0 16px}.tira output{font:400 30px/54px var(--d);background:#fff;color:var(--fg);padding:0 18px;border-radius:10px;min-width:88px;text-align:center}.tira .g{background:var(--fg)}
+#casa{background:#0f5a34;color:#fff}#casa .dos{align-items:end}#casa p{font-size:20px;max-width:36ch}#casa .boton{margin-top:20px}#mesa{background:#ffd23e}#mesa h2{margin-bottom:40px}
+</style></head><body>
+<header class="cab"><div class="ancho"><a class="m" href="#top">Trasmerana Bar</a><a href="tel:+34678096344">678 09 63 44</a></div></header>
+<main id="top">
+<section id="bolera"><canvas id="cv" aria-hidden="true"></canvas><div class="c"><h1>Nueve bolos y una caña</h1><p id="dice" aria-live="polite">Pulsa la bolera para tirar hacia ahí.</p></div><div class="tira"><button class="boton" type="button" id="tirar">Tirar la bola</button><output id="pts">0</output><a class="boton g" href="#mesa">Guardar mesa</a></div></section>
+<section class="b" id="casa"><div class="ancho dos"><h2>El bar está en Revilla</h2><div><p>Calle El Carmen, 5, Revilla de Camargo. Llama antes si venís muchos y os decimos qué hay ese día.</p><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Trasmerana+Bar+Calle+El+Carmen%2C+5+Revilla+de+Camargo">Cómo llegar</a></div></div></section>
+<section class="b" id="mesa"><div class="ancho"><h2>Guarda mesa</h2><div class="dos"><form><div class="t"><label for="dia">Día</label><select id="dia"></select></div><div><label for="hora">Hora</label><select id="hora"><option>13:30</option><option selected>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option></select></div><div><label for="gente">Personas</label><select id="gente"></select></div><div class="t"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name"></div></form><div class="nota"><p class="f" id="frase"></p><a class="boton" href="tel:+34678096344">Llamar al 678 09 63 44</a><button class="boton l" type="button" id="copia">Copiar los datos</button><p class="av" id="av" role="status">Aquí no se envía nada. Se confirma por teléfono.</p></div></div></div></section>
+</main>
+<footer class="pie"><div class="ancho"><p>Calle El Carmen, 5<br>Revilla de Camargo, Cantabria<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Trasmerana+Bar+Calle+El+Carmen%2C+5+Revilla+de+Camargo">Cómo llegar</a></p><p>Esto es una propuesta de web, todavía no la oficial de Trasmerana Bar. Los datos salen de directorios públicos y hay que confirmarlos.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+<script>
+{const NOMBRE="Trasmerana Bar";
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// el formulario no envía nada: prepara la frase para llamar o copiar
+function Nota(frase){const f=document.querySelector('form'),p=()=>$('frase').textContent=frase();f.oninput=p;f.onsubmit=e=>e.preventDefault();$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(NOMBRE+'. '+frase());$('av').textContent='Copiado. Falta llamar para confirmarlo.'}catch{$('av').textContent='Aquí no se puede copiar. Llama y lo cuentas.'}};p();return p}
+const nom=()=>$('nombre').value.trim()?`, a nombre de ${$('nombre').value.trim()}`:'';
+function Dias(n=12){const a=new Date();$('dia').innerHTML=Array.from({length:n},(_,k)=>`<option>${new Date(a.getFullYear(),a.getMonth(),a.getDate()+k).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</option>`).join('')}
+$('gente').innerHTML=Array.from({length:12},(_,i)=>`<option${i==1?' selected':''}>${i+1}</option>`).join('');Dias();let ult=0;const av=Nota(()=>`Mesa para ${$('gente').value}, ${$('dia').value} a las ${$('hora').value}${nom()}.`);
+try{const c=$('cv'),R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),K=new THREE.PerspectiveCamera(38,1,.1,80);S.fog=new THREE.Fog(0x7fd3f7,16,34);S.add(new THREE.HemisphereLight(0xe8f8ff,0xb98a4a,1.9));const L=new THREE.DirectionalLight(0xfff0cc,3);L.position.set(-6,10,5);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-9,right:9,top:9,bottom:-9});S.add(L);
+const mat=(q,r=.7)=>new THREE.MeshStandardMaterial({color:q,roughness:r}),mal=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;S.add(o);return o};
+// bolera de arena con tablones y pradera
+const gr=(a,b,n)=>{const k=document.createElement('canvas');k.width=k.height=256;const x=k.getContext('2d');x.fillStyle=a;x.fillRect(0,0,256,256);for(let i=0;i<n;i++){x.fillStyle=b[i%b.length];x.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t};
+const ar=gr('#dba562',['#c98f4c','#e9bb7c','#b97f3f'],9000);ar.repeat.set(4,10);const ye=gr('#2f9a4a',['#278540','#3fb25b','#1f7436'],9000);ye.repeat.set(20,20);
+mal(new THREE.PlaneGeometry(80,80).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:ye,roughness:1}),0,-.02,0);mal(new THREE.PlaneGeometry(7,22).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({map:ar,roughness:1}),0,0,-1);
+for(const s of[-1,1])mal(new THREE.BoxGeometry(.18,.5,22),mat(0x8a5426),s*3.6,.25,-1);mal(new THREE.BoxGeometry(7.4,.9,.2),mat(0x8a5426),0,.45,-12);
+const g=new THREE.LatheGeometry([[0,0],[.13,0],[.14,.05],[.115,.4],[.10,.8],[.115,1],[.085,1.06],[.10,1.14],[.10,1.24],[.06,1.31],[0,1.33]].map(p=>new THREE.Vector2(...p)),28),mb=mat(0xf0cf95,.5),mc=mat(0xe2342b,.5),B=[];
+for(let i=0;i<9;i++){const o=new THREE.Group(),m=new THREE.Mesh(g,mb),a=new THREE.Mesh(new THREE.CylinderGeometry(.119,.117,.1,28),mc);a.position.y=.9;for(const q of[m,a]){q.castShadow=true;o.add(q)}S.add(o);B.push({o,x0:(i%3-1)*.92,z0:-3.4+((i/3|0)-1)*.92})}
+const bola=mal(new THREE.SphereGeometry(.27,36,24),mat(0x5b2f16,.35),.8,.27,1.4);let V=null,T=0,fin=0;
+function planta(){for(const b of B){b.x=b.x0;b.z=b.z0;b.q=0;b.w=0;b.d=null;b.o.position.set(b.x,0,b.z);b.o.quaternion.identity()}bola.position.set(.8,.27,1.4);V=null;$('pts').textContent=0}
+function cae(b,dx,dz,f){if(b.d)return;const n=Math.hypot(dx,dz)||1;b.d=[dx/n,dz/n];b.w=2+f*.5;b.f=f}
+const eje=new THREE.Vector3();
+function paso(dt){if(V){bola.position.x+=V[0]*dt;bola.position.z+=V[1]*dt;bola.rotation.x+=V[1]*dt/.27;for(const b of B){const dx=b.x-bola.position.x,dz=b.z-bola.position.z;if(!b.d&&Math.hypot(dx,dz)<.42){cae(b,dx*2.6+(Math.random()-.5)*.9,-.45,6);V[0]-=dx*3.2+(Math.random()-.5)*1.1;V[1]*=.94}}if(Math.abs(bola.position.x)>3.2)V[0]*=-.5;if(bola.position.z<-11.6){V=null}}
+for(const b of B)if(b.d&&b.q<Math.PI/2){b.w+=9*dt;b.q=Math.min(Math.PI/2,b.q+b.w*dt);const k=b.f*.12*dt*(1-b.q/2);b.x+=b.d[0]*k*3;b.z+=b.d[1]*k*3;const l=1.25*Math.sin(b.q),tx=b.x+b.d[0]*l,tz=b.z+b.d[1]*l;for(const o of B)if(!o.d&&Math.hypot(o.x-tx,o.z-tz)<.46)cae(o,b.d[0]+(o.x-tx)*1.5+(Math.random()-.5)*.7,b.d[1]+(o.z-tz),4);b.o.position.set(b.x,.12*Math.sin(b.q),b.z);b.o.quaternion.setFromAxisAngle(eje.set(b.d[1],0,-b.d[0]),b.q)}
+$('pts').textContent=B.filter(b=>b.d).length}
+const dice=n=>n===9?'Los nueve. Esta la pagan los demás.':n>5?`${n} bolos. Aquí se ha jugado antes.`:n?`${n} ${n>1?'bolos':'bolo'}. La siguiente sale mejor.`:'Ninguno. Eso se arregla con otra ronda.';
+function tira(tx){planta();const a=tx-bola.position.x;V=[a*1.9,-9];T=0;ani()}
+let vivo=0,ta=0;function ani(){cancelAnimationFrame(vivo);ta=performance.now();const f=t=>{let dt=Math.min(.05,(t-ta)/1000);ta=t;T+=dt;for(let i=0;i<4;i++)paso(dt/4);R.render(S,K);if(T<2.8)vivo=requestAnimationFrame(f);else $('dice').textContent=dice(B.filter(b=>b.d).length)};vivo=requestAnimationFrame(f)}
+$('tirar').onclick=()=>tira((Math.random()-.5)*1.5);const ra=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,1,0),0),pt=new THREE.Vector3();
+c.onclick=e=>{const r=c.getBoundingClientRect();ra.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),K);if(ra.ray.intersectPlane(pl,pt)){const k=4.8/(1.4-Math.min(pt.z,.2));tira(Math.max(-2.6,Math.min(2.6,.8+(pt.x-.8)*k)))}};
+function mide(){const w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);K.aspect=w/h;const m=w<h;K.fov=m?46:34;K.position.set(0,m?3.5:2.7,m?5.6:4.6);K.lookAt(0,m?1.15:1.25,-3.4);K.updateProjectionMatrix();R.render(S,K)}planta();mide();addEventListener('resize',mide);
+if(!quieto)setTimeout(()=>{V||tira(-.12)},1100)}catch(e){$('dice').textContent='Un bar de Revilla para parar un rato.';document.querySelector('.tira').querySelectorAll('button,output').forEach(b=>b.hidden=true)}
+
+window.ok=1}
+</script></body></html>

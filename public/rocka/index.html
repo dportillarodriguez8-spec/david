@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Barbería Rocka</title>
+<meta name="description" content="Barbería en Muriedas, Camargo. Calle Eulogio Fernández Barros, 14. Teléfono 685 82 38 22.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Onest:wght@400;700&display=swap">
+<style>
+:root{--d:"Bowlby One";--b:"Onest"}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--b),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-family:var(--d),Georgia,serif;font-weight:var(--dw,400);line-height:1;text-wrap:balance}h2{font-size:clamp(38px,6.4vw,88px)}
+a{color:inherit;text-underline-offset:.2em}button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}[hidden]{display:none!important}
+::selection{background:var(--fg);color:var(--bg)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ancho{width:min(1240px,100% - 40px);margin-inline:auto}section{position:relative}.b{padding-block:clamp(72px,9vw,136px)}
+.cab{position:absolute;inset:0 0 auto;z-index:9}.cab .ancho{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}.cab a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.cab .m{font:var(--dw,400) clamp(16px,4.6vw,22px)/1.1 var(--d),serif;white-space:nowrap}.cab a:last-child{font-weight:700;white-space:nowrap}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:2px 24px;font-weight:700;text-decoration:none;border-radius:var(--r,8px);background:var(--ac);color:var(--on);transition:filter .2s,transform .15s}.boton:hover{filter:brightness(1.08)}.boton:active{transform:translateY(2px)}.boton.l{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,6vw,90px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}form .t{grid-column:1/-1}label{display:block;font-weight:700;margin-bottom:6px}input,select{width:100%;height:54px;padding:0 14px;font-size:17px;border:2px solid var(--fg);border-radius:var(--r,8px);background:var(--campo,#fff);color:var(--ct,#111)}
+.nota{align-self:start}.nota .f{font-size:21px;line-height:1.4;margin-bottom:20px}.nota .boton{width:100%;margin-top:10px}.nota .av{margin-top:14px}
+.pie{padding:44px 0 52px;background:var(--pb,var(--bg));color:var(--pf,var(--fg));font-size:16px}.pie .ancho{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}.pie p{max-width:46ch}.pie a{display:inline-flex;align-items:center;min-height:44px}.pie details{flex-basis:100%;font-size:14px}.pie summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+@media(max-width:800px){.dos{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+:root{--bg:#ff7a59;--fg:#1b0b2e;--ac:#1b0b2e;--on:#fff;--r:0px;--pb:#1b0b2e;--pf:#fff}
+#rapa{height:100svh;min-height:600px;max-height:1000px;overflow:clip;display:grid;place-content:center;text-align:center;padding:80px 0 120px}
+h1{font-size:min(25vw,46vh);line-height:.86;letter-spacing:-.03em}#rapa p{font-size:clamp(19px,2.4vw,30px);font-weight:700;margin-top:20px}
+#vello{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none}#maq{position:absolute;left:0;top:0;width:104px;pointer-events:none;z-index:3;will-change:transform}
+.pie1{position:absolute;left:0;right:0;bottom:26px;z-index:4;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 20px}.pie1 .boton.l{background:var(--bg)}
+.cab{z-index:5}.cab a{background:var(--bg);padding:0 12px}
+#nums{background:#3d1fd1;color:#fff;overflow:hidden}.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:40px 0 0}.nums button{aspect-ratio:3/4;background:var(--bg);color:var(--fg);position:relative;overflow:hidden;font:400 clamp(34px,7vw,96px)/1 var(--d)}.nums canvas{position:absolute;inset:0;width:100%;height:100%}.nums span{position:relative;background:var(--bg);padding:0 .16em}.nums [aria-pressed=true]{outline:6px solid #fff;outline-offset:4px}#tx{font-size:clamp(20px,2.4vw,28px);margin-top:30px;max-width:34ch;min-height:3em}
+@media(max-width:600px){.nums{gap:8px}.nums [aria-pressed=true]{outline-width:4px;outline-offset:2px}}#cita h2{margin-bottom:40px}
+</style></head><body>
+<header class="cab"><div class="ancho"><a class="m" href="#top">Barbería Rocka</a><a href="tel:+34685823822">685 82 38 22</a></div></header>
+<main id="top">
+<section id="rapa"><h1>Rocka</h1><p>Barbería en Muriedas</p><canvas id="vello" aria-hidden="true"></canvas>
+<svg id="maq" viewBox="0 0 104 190" aria-hidden="true"><path d="M20 34h64l6 20-8 118q-2 16-30 16t-30-16L14 54z" fill="#3d1fd1"/><path d="M14 16h76v22H14z" fill="#e9e6f2"/><path d="M14 2h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zm8.900 0h5v16h-5zM85 2h5v16h-5z" fill="#e9e6f2"/><rect x="42" y="76" width="20" height="46" rx="10" fill="#fff"/><circle cx="52" cy="88" r="8" fill="#ff7a59"/></svg>
+<div class="pie1"><a class="boton" href="#cita">Pedir hora</a><button class="boton l" type="button" id="todo">Rapar del todo</button></div></section>
+<section class="b" id="nums"><div class="ancho"><h2>¿Al cuánto te lo dejo?</h2><div class="nums" id="ns" role="group" aria-label="Número de la máquina"></div><p id="tx" aria-live="polite"></p></div></section>
+<section class="b" id="cita"><div class="ancho"><h2>Pide hora</h2><div class="dos"><form><div class="t"><label for="que">Qué toca</label><select id="que"><option>Pelo</option><option>Barba</option><option>Pelo y barba</option></select></div><div><label for="dia">Día</label><select id="dia"></select></div><div><label for="hora">Mejor</label><select id="hora"><option>por la mañana</option><option>por la tarde</option></select></div><div class="t"><label for="nombre">Nombre</label><input id="nombre" autocomplete="name"></div></form><div class="nota"><p class="f" id="frase"></p><a class="boton" href="tel:+34685823822">Llamar al 685 82 38 22</a><button class="boton l" type="button" id="copia">Copiar los datos</button><p class="av" id="av" role="status">Aquí no se envía nada. Se confirma por teléfono.</p></div></div></div></section>
+</main>
+<footer class="pie"><div class="ancho"><p>Calle Eulogio Fernández Barros, 14<br>39600 Muriedas, Camargo, Cantabria<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Barber%C3%ADa+Rocka+Calle+Eulogio+Fern%C3%A1ndez+Barros%2C+14+39600+Muriedas%2C+Camargo">Cómo llegar</a></p><p>Esto es una propuesta de web, todavía no la oficial de Barbería Rocka. Los datos salen de directorios públicos y hay que confirmarlos.</p></div></footer>
+<script>
+{const NOMBRE="Barbería Rocka";
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// el formulario no envía nada: prepara la frase para llamar o copiar
+function Nota(frase){const f=document.querySelector('form'),p=()=>$('frase').textContent=frase();f.oninput=p;f.onsubmit=e=>e.preventDefault();$('copia').onclick=async()=>{try{await navigator.clipboard.writeText(NOMBRE+'. '+frase());$('av').textContent='Copiado. Falta llamar para confirmarlo.'}catch{$('av').textContent='Aquí no se puede copiar. Llama y lo cuentas.'}};p();return p}
+const nom=()=>$('nombre').value.trim()?`, a nombre de ${$('nombre').value.trim()}`:'';
+function Dias(n=12){const a=new Date();$('dia').innerHTML=Array.from({length:n},(_,k)=>`<option>${new Date(a.getFullYear(),a.getMonth(),a.getDate()+k).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}</option>`).join('')}
+const c=$('vello'),x=c.getContext('2d'),mq=$('maq');let W,H,u=null;
+function pelos(x,W,H,n,l){x.lineCap='round';for(let i=0;i<n;i++){const a=Math.random()*W,b=Math.random()*H,g=1.2+Math.sin(a/90)*.5+Math.random()*.9,k=l*(.6+Math.random()*.7);x.strokeStyle=['#1b0b2e','#2b1546','#120620','#3a1f58'][i&3];x.lineWidth=1+Math.random()*1.4;x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(a+Math.cos(g)*k*.6,b+Math.sin(g)*k*.4,a+Math.cos(g+.4)*k,b+Math.sin(g+.4)*k);x.stroke()}}
+function crece(){const d=Math.min(devicePixelRatio,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';pelos(x,W,H,W*H/42,24)}
+// la máquina borra una franja con los dientes marcados
+function pasa(a,b){if(u){x.globalCompositeOperation='destination-out';const n=Math.ceil(Math.hypot(a-u[0],b-u[1])/6)||1;for(let i=1;i<=n;i++){const p=u[0]+(a-u[0])*i/n,q=u[1]+(b-u[1])*i/n;x.fillRect(p-44,q-14,88,52)}}u=[a,b];mq.style.transform=`translate(${a-52}px,${b-16}px)`}
+let au=0;function barre(t0,Y,dur,fin){const f=t=>{t0||=t;const k=Math.min(1,(t-t0)/dur),L=Y.length,j=Math.min(L-1,Math.floor(k*L)),z=k*L-j,y=Y[j]*H;const a=(j%2?1-z:z)*(W+160)-80;if(!u||Math.abs(u[1]-y)>2)u=null;pasa(a,y);if(k<1)au=requestAnimationFrame(f);else{u=null;fin?.()}};au=requestAnimationFrame(f)}
+function franjas(a,b){const s=42/H,o=[];for(let y=a;y<b;y+=s)o.push(y);return o}
+const limpia=()=>{cancelAnimationFrame(au);if(quieto){x.clearRect(0,0,W,H)}else{u=null;barre(0,franjas(.02,1.02),2600,()=>x.clearRect(0,0,W,H))}};
+crece();let w0=W;addEventListener('resize',()=>{if(c.clientWidth!==w0){w0=c.clientWidth;crece();x.clearRect(0,H*.3,W,H*.4)}});
+if(quieto){x.clearRect(0,H*.24,W,H*.46);mq.style.transform=`translate(${W*.72}px,${H*.62}px)`}else setTimeout(()=>barre(0,franjas(.27,.70),2300,()=>{mq.style.transition='transform .6s';mq.style.transform=`translate(${W-(W<700?96:190)}px,${H*.69}px) rotate(14deg)`;setTimeout(()=>mq.style.transition='',700)}),500);
+$('todo').onclick=()=>{if($('todo').dataset.r){crece();u=null;delete $('todo').dataset.r;$('todo').textContent='Rapar del todo'}else{limpia();$('todo').dataset.r=1;$('todo').textContent='Que crezca otra vez'}};
+c.onpointermove=e=>{cancelAnimationFrame(au);const r=c.getBoundingClientRect();pasa(e.clientX-r.left,e.clientY-r.top)};c.onpointerleave=()=>u=null;c.onpointerdown=e=>{u=null;c.onpointermove(e)};
+const N=[['0','Al cero. Se nota la forma de la cabeza y el frío de enero.',0],['1','Unos 3 milímetros. Muy corto, con sombra.',5],['2','Unos 6 milímetros. Corto de toda la vida.',9],['3','Unos 10 milímetros. Cubre bien y no hay que peinarse.',14],['4','Unos 13 milímetros. Aún se puede mover con la mano.',22]];let num=2,av=()=>{};
+$('ns').innerHTML=N.map((n,i)=>`<button type="button" data-i="${i}" aria-label="Número ${n[0]}"><canvas width="240" height="320"></canvas><span>${n[0]}</span></button>`).join('');[...$('ns').children].forEach((b,i)=>N[i][2]&&pelos(b.firstChild.getContext('2d'),240,320,2600,N[i][2]*1.6));
+function pon(i){num=i;$('tx').textContent=N[i][1];[...$('ns').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));av()}$('ns').onclick=e=>{const b=e.target.closest('button');b&&pon(+b.dataset.i)};pon(2);
+Dias();av=Nota(()=>`${$('que').value}, ${$('dia').value} ${$('hora').value}${$('que').value==='Barba'?'':`, al ${N[num][0]}`}${nom()}.`);
+
+window.ok=1}
+</script></body></html>

@@ -22,9 +22,10 @@ const nextConfig = {
   ...(isStatic
     ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
     : {
-        // Web de muestra del Bar Romate (archivos estáticos en public/romate)
+        // Webs de muestra para negocios (archivos estáticos en public/<nombre>)
         async redirects() {
-          return [{ source: "/romate", destination: "/romate/index.html", permanent: false }];
+          const webs = ["romate", "ams", "rocka", "parte", "olga", "penalba", "autobez", "emilio", "tapitas", "trasmerana"];
+          return webs.map((w) => ({ source: `/${w}`, destination: `/${w}/index.html`, permanent: false }));
         },
         async headers() {
           return [
