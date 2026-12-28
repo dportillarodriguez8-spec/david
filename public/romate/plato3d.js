@@ -36,9 +36,11 @@ const Plato3D=(lienzo)=>{
     o.scale.setScalar(2.05);return o;
   }
   const hechos={};let m=null,turno=0;
-  async function carga(p){const yo=++turno,k=await(hechos[p.id]??=({tortilla,gira,infla})[p.f.modo](p));if(yo!==turno)return;m&&e.remove(m);m=k;e.add(m);[rx,ry]=p.pose??[.2,0];pinta()}
+  async function carga(p){const yo=++turno,k=await(hechos[p.id]??=({tortilla,gira,infla})[p.f.modo](p));if(yo!==turno)return;m&&e.remove(m);m=k;e.add(m);[rx,ry]=[bx,by]=p.pose??[.2,0];t0=0;pinta()}
   let rx=.52,ry=0,vx=0,vy=0,z=1,id=0;const qx=new THREE.Quaternion(),qy=new THREE.Quaternion(),X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0);
   function pinta(){const w=lienzo.clientWidth,h=lienzo.clientHeight;if(!w||!m)return;const s=r.getSize(new THREE.Vector2());if(s.x!==w||s.y!==h)r.setSize(w,h,false);c.aspect=w/h;c.position.set(0,0,4.35/z);c.updateProjectionMatrix();m.quaternion.copy(qx.setFromAxisAngle(X,rx)).multiply(qy.setFromAxisAngle(Y,ry));r.render(e,c)}
+  // vaivén suave hasta que alguien lo toca
+  let vai=0,t0=0;function mece(t){if(!m){vai=requestAnimationFrame(mece);return}t0||=t;const k=(t-t0)/1000;[rx,ry]=[bx+Math.sin(k*.7)*.06,by+Math.sin(k*.9)*.38];pinta();vai=requestAnimationFrame(mece)}let bx=.2,by=0;
   function inercia(){ry+=vx;rx+=vy;vx*=.94;vy*=.94;pinta();id=Math.abs(vx)+Math.abs(vy)>.0006?requestAnimationFrame(inercia):0}
-  return{pinta,carga,zoom(n){z=n;pinta()},mueve(dx,dy){vx=dx*.009;vy=dy*.009;ry+=vx;rx+=vy;pinta()},suelta(freno){cancelAnimationFrame(id);if(freno)vx=vy=0;else inercia()},para(){cancelAnimationFrame(id);vx=vy=0}};
+  return{pinta,carga,mece(v){cancelAnimationFrame(vai);vai=0;t0=0;if(v){bx=rx;by=ry;vai=requestAnimationFrame(mece)}},zoom(n){z=n;pinta()},mueve(dx,dy){vx=dx*.009;vy=dy*.009;ry+=vx;rx+=vy;pinta()},suelta(freno){cancelAnimationFrame(id);if(freno)vx=vy=0;else inercia()},para(){cancelAnimationFrame(id);vx=vy=0}};
 };
