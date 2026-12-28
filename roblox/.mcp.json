@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "robloxstudio": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@chrrxs/robloxstudio-mcp@3.7.0", "--auto-install-plugin"]
+    },
+    "Roblox_Studio": {
+      "command": "cmd.exe",
+      "args": ["/c", "%LOCALAPPDATA%\\Roblox\\mcp.bat"]
+    }
+  }
+}
